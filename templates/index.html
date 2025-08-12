@@ -1,0 +1,439 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-en="AgriBids - Farmer's Digital Partner">AgriBids - Farmer's Digital Partner</title>
+
+    <!-- Bootstrap 5 CSS -->
+     <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold text-success" href="index.html">
+                <i class="bi bi-leaf-fill me-2"></i>AgriBids
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <!-- Search Bar -->
+                <div class="navbar-search me-auto ms-3">
+                    <form class="d-flex" role="search">
+                        <div class="input-group">
+                            <input class="form-control search-input" type="search" placeholder="Search products, crops..." aria-label="Search" data-en="Search products, crops..." data-pn="ਉਤਪਾਦ, ਫਸਲਾਂ ਖੋਜੋ..." data-sd="پيداوار، فصل ڳوليو...">
+                            <button class="btn btn-outline-success search-btn" type="submit" aria-label="Search">
+                                <i class="bi bi-search"></i>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="index.html" data-en="Home">Home</a>
+                    </li>
+                    <li class="nav-item dropdown categories-dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="categoriesDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false" data-en="Categories">
+                            Categories
+                        </a>
+                        <ul class="dropdown-menu categories-menu" aria-labelledby="categoriesDropdown">
+                            <li><a class="dropdown-item" href="#" data-en="Wheat">Wheat</a></li>
+                            <li><a class="dropdown-item" href="#" data-en="Rice">Rice</a></li>
+                            <li><a class="dropdown-item" href="#" data-en="Corn/Maize">Corn/Maize</a></li>
+                            <li><a class="dropdown-item" href="#" data-en="Cotton">Cotton</a></li>
+                            <li><a class="dropdown-item" href="#" data-en="Sugarcane">Sugarcane</a></li>
+                            <li><a class="dropdown-item" href="#" data-en="Potato">Potato</a></li>
+                            <li><a class="dropdown-item" href="#" data-en="Onion">Onion</a></li>
+                            <li><a class="dropdown-item" href="#" data-en="Tomato" data-pn="���ਮਾਟਰ" data-sd="ٽماٽر">Tomato</a></li>
+                            <li><a class="dropdown-item" href="#" data-en="Mango">Mango</a></li>
+                            <li><a class="dropdown-item" href="#" data-en="Citrus Fruits" data-pn="ਖੱਟੇ ਫਲ" data-sd="ڳوڙها ميوا">Citrus Fruits</a></li>
+                            <li><a class="dropdown-item" href="#" data-en="Banana" data-pn="ਕੇਲਾ" data-sd="ڪيلو">Banana</a></li>
+                            <li><a class="dropdown-item" href="#" data-en="Lentils" data-pn="ਦਾਲ" data-sd="دال">Lentils</a></li>
+                            <li><a class="dropdown-item" href="#" data-en="Chickpeas" data-pn="ਚਨਾ" data-sd="چڻا">Chickpeas</a></li>
+                            <li><a class="dropdown-item" href="#" data-en="Garlic" data-pn="ਲਸਣ" data-sd="ٿوم">Garlic</a></li>
+                            <li><a class="dropdown-item" href="#" data-en="Ginger" data-pn="ਅਦਰਕ" data-sd="ادرڪ">Ginger</a></li>
+                            <li><a class="dropdown-item" href="#" data-en="Chili Peppers" data-pn="ਮਿਰਚ" data-sd="مرچ">Chili Peppers</a></li>
+                            <li><a class="dropdown-item" href="#" data-en="Dates" data-pn="ਖਜੂਰ" data-sd="کجور">Dates</a></li>
+                            <li><a class="dropdown-item" href="#" data-en="Sesame" data-pn="ਤਿਲ" data-sd="تل">Sesame</a></li>
+                            <li><a class="dropdown-item" href="#" data-en="Sunflower" data-pn="ਸੂਰਜਮੁਖੀ" data-sd="سج ڦل">Sunflower</a></li>
+                            <li><a class="dropdown-item" href="#" data-en="Fodder Crops" data-pn="ਚਾਰਾ ਫਸਲਾਂ" data-sd="چاري فصل">Fodder Crops</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="pages/features.html" data-en="Features">Features</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="pages/crowdfunding.html" data-en="Invest">Invest</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link btn btn-success text-white px-3 ms-2" href="pages/login.html" data-en="Login">Login</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link btn btn-outline-success px-3 ms-2" href="pages/register.html" data-en="Register">Register</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section position-relative">
+        <div id="farmerCarousel" class="carousel slide hero-background-carousel" data-bs-ride="carousel" data-bs-interval="5000">
+            <div class="carousel-indicators">
+                <button type="button" data-bs-target="#farmerCarousel" data-bs-slide-to="0" class="active" aria-current="true"></button>
+                <button type="button" data-bs-target="#farmerCarousel" data-bs-slide-to="1"></button>
+                <button type="button" data-bs-target="#farmerCarousel" data-bs-slide-to="2"></button>
+            </div>
+            <div class="carousel-inner">
+                <div class="carousel-item active">
+                    <img src="https://images.pexels.com/photos/33169129/pexels-photo-33169129.jpeg" class="d-block w-100 hero-background-image" alt="Pakistani Farmer Working in Field">
+                </div>
+                <div class="carousel-item">
+                    <img src="https://images.pexels.com/photos/27420262/pexels-photo-27420262.jpeg" class="d-block w-100 hero-background-image" alt="Farmer Harvesting Crops">
+                </div>
+                <div class="carousel-item">
+                    <img src="https://images.pexels.com/photos/29944145/pexels-photo-29944145.jpeg" class="d-block w-100 hero-background-image" alt="Modern Farming with Tractor">
+                </div>
+            </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#farmerCarousel" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Previous</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#farmerCarousel" data-bs-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Next</span>
+            </button>
+        </div>
+
+        <!-- Dark Overlay for better text readability -->
+        <div class="hero-dark-overlay position-absolute top-0 start-0 w-100 h-100"></div>
+
+        <!-- Hero Content Overlay -->
+        <div class="hero-overlay position-absolute top-0 start-0 w-100 h-100 d-flex align-items-center">
+            <div class="container">
+                <div class="row">
+                <div class="col-lg-6">
+                    <h1 class="display-4 fw-bold text-dark mb-4" data-en="AgriBids – Farmer's Digital Partner">
+                        AgriBids – Farmer's Digital Partner
+                    </h1>
+                    <p class="lead mb-4" data-en="Connect directly with buyers, get fair prices, and grow your business. No middlemen, just pure profit.">
+                        Connect directly with buyers, get fair prices, and grow your business. No middlemen, just pure profit.
+                    </p>
+
+                    <div class="hero-buttons">
+                        <a href="pages/login.html" class="btn btn-success btn-lg me-3 mb-3" data-en="Login" data-pn="��ਾਗਇਨ" data-sd="لاگ ان">
+                            <i class="bi bi-box-arrow-in-right me-2"></i>Login
+                        </a>
+                        <a href="pages/register.html" class="btn btn-outline-light btn-lg me-3 mb-3" data-en="Register">
+                            <i class="bi bi-person-plus me-2"></i>Register
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    </section>
+
+
+
+    <!-- Products Section -->
+    <section class="products-section py-5">
+        <div class="container">
+            <div class="row text-center mb-5">
+                <div class="col-12">
+                    <h2 class="fw-bold text-success mb-3">Fresh Products</h2>
+                    <p class="lead text-muted">Direct from verified farmers to your doorstep</p>
+                </div>
+            </div>
+
+            <div class="row g-4" id="productsGrid">
+                <!-- Products will be loaded here dynamically -->
+            </div>
+
+            <div class="text-center mt-5">
+                <a href="agribid-shop.html" class="btn btn-success btn-lg">
+                    <i class="bi bi-shop me-2"></i>View All Products
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Key Features -->
+    <section class="features-section py-5">
+        <div class="container">
+            <div class="row text-center mb-5">
+                <div class="col-12">
+                    <h2 class="fw-bold" data-en="Why Choose AgriBids?" data-pn="AgriBids ਕਿਉਂ ਚੁਣੋ?" data-sd="AgriBids ڇو چونڊيو؟">
+                        Why Choose AgriBids?
+                    </h2>
+                </div>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="feature-card text-center p-4 border rounded-3 h-100">
+                        <div class="feature-icon mb-3">
+                            <i class="bi bi-currency-rupee display-4 text-success"></i>
+                        </div>
+                        <h5 data-en="Better Prices" data-pn="ਬਿਹਤਰ ਕੀਮਤਾਂ" data-sd="بهتر قيمتون">Better Prices</h5>
+                        <p data-en="Get 20-30% more profit by selling directly to buyers" data-pn="ਖਰੀਦਦਾਰਾਂ ਨੂੰ ਸਿੱਧਾ ਵੇਚ ਕੇ 20-30% ਜ਼ਿਆਦਾ ਮੁਨਾਫ���ਾ ਪਾਓ" data-sd="خ��يدارن کي سڌو وڪڻي 20-30% وڌيڪ نفعو حاصل ڪريو">
+                            Get 20-30% more profit by selling directly to buyers
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="feature-card text-center p-4 border rounded-3 h-100">
+                        <div class="feature-icon mb-3">
+                            <i class="bi bi-shield-check display-4 text-success"></i>
+                        </div>
+                        <h5 data-en="Secure Payments" data-pn="ਸੁਰੱਖਿਤ ਭੁਗਤਾਨ" data-sd="محفوظ ادائگي">Secure Payments</h5>
+                        <p data-en="Bank, EasyPaisa, JazzCash - All payments guaranteed" data-pn="ਬੈਂਕ, ਈਜ਼ੀਪੈਸਾ, ਜੈਜ�����ੈਸ਼ - ਸਭ ਭੁਗਤਾਨ ਗਾਰੰਟੀਸ਼ੁਦਾ" data-sd="بينڪ، ايزي پئسا، جاز ڪيش - سڀ ادائگيون محفوظ">
+                            Bank, EasyPaisa, JazzCash - All payments guaranteed
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="feature-card text-center p-4 border rounded-3 h-100">
+                        <div class="feature-icon mb-3">
+                            <i class="bi bi-headset display-4 text-success"></i>
+                        </div>
+                        <h5 data-en="24/7 Support" data-pn="24/7 ਸਹਾਇਤਾ" data-sd="24/7 مدد">24/7 Support</h5>
+                        <p data-en="WhatsApp helpline in your local language" data-pn="ਤੁਹਾਡੀ ਸਥਾਨਕ ਭਾਸ਼ਾ ਵਿੱਚ ਵਾਟਸਐਪ ਹੈਲਪਲਾਈਨ" data-sd="توهان جي مقامي ٻولي ۾ واٽس ايپ هيلپ لائن">
+                            WhatsApp helpline in your local language
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="how-it-works py-5 bg-light">
+        <div class="container">
+            <div class="row text-center mb-5">
+                <div class="col-12">
+                    <h2 class="fw-bold" data-en="How It Works" data-pn="ਇਹ ਕਿਵੇ�� ਕੰਮ ਕਰਦਾ ਹੈ" data-sd="اهو ڪيئن ڪم ڪري ٿو">
+                        How It Works
+                    </h2>
+                </div>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-md-3 text-center">
+                    <div class="step-number bg-success text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 60px; height: 60px;">
+                        <span class="fw-bold">1</span>
+                    </div>
+                    <h5 data-en="Register" data-pn="ਰਜਿਸਟਰ ਕਰੋ" data-sd="رجسٽر ڪريو">Register</h5>
+                    <p data-en="Simple registration with CNIC" data-pn="ਸ਼ਨਾਖਤੀ ਕਾਰਡ ਨਾਲ ਆਸਾਨ ਰਜਿਸਟਰੇਸ਼ਨ" data-sd="شناختي ڪارڊ س��ن آ��ان رجسٽريشن">
+                        Simple registration with CNIC
+                    </p>
+                </div>
+
+                <div class="col-md-3 text-center">
+                    <div class="step-number bg-success text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 60px; height: 60px;">
+                        <span class="fw-bold">2</span>
+                    </div>
+                    <h5 data-en="Upload Crop" data-pn="ਫਸਲ ਅੱਪਲੋਡ" data-sd="فصل اپ لوڊ">Upload Crop</h5>
+                    <p data-en="Take photos and set your price" data-pn="ਫੋਟੋਆਂ ਲਓ ਅਤੇ ਆਪਣੀ ਕੀਮਤ ਰੱਖੋ" data-sd="تصويرون وٺو ۽ پنهنجي قيمت مقرر ڪريو">
+                        Take photos and set your price
+                    </p>
+                </div>
+
+                <div class="col-md-3 text-center">
+                    <div class="step-number bg-success text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 60px; height: 60px;">
+                        <span class="fw-bold">3</span>
+                    </div>
+                    <h5 data-en="Get Offers" data-pn="ਆਫਰ ਪਾਓ" data-sd="آفرز حاصل ڪريو">Get Offers</h5>
+                    <p data-en="Buyers will contact you directly" data-pn="ਖਰੀਦਦਾਰ ਤੁਹਾਡੇ ਨਾਲ ਸਿੱਧਾ ਸੰਪਰਕ ਕਰਨਗੇ" data-sd="خريدار توهان سان سڌو رابطو ڪندا">
+                        Buyers will contact you directly
+                    </p>
+                </div>
+
+                <div class="col-md-3 text-center">
+                    <div class="step-number bg-success text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 60px; height: 60px;">
+                        <span class="fw-bold">4</span>
+                    </div>
+                    <h5 data-en="Get Paid" data-pn="ਭੁਗਤਾਨ ਪਾਓ" data-sd="ادائگي وٺو">Get Paid</h5>
+                    <p data-en="Secure payment guaranteed" data-pn="ਸੁਰੱਖਿਤ ਭੁਗਤਾਨ ਦੀ ਗਾਰੰਟੀ" data-sd="محفوظ ادائگي جي ضمانت">
+                        Secure payment guaranteed
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Success Stories -->
+    <section class="success-stories py-5">
+        <div class="container">
+            <div class="row text-center mb-5">
+                <div class="col-12">
+                    <h2 class="fw-bold" data-en="Success Stories" data-pn="ਸਫਲਤਾ ਦੀਆਂ ਕਹਾਣੀਆਂ" data-sd="ڪاميابي جون ڪهاڻيون">
+                        Success Stories
+                    </h2>
+                </div>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="testimonial-card p-4 border rounded-3 h-100">
+                        <div class="d-flex align-items-center mb-3">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=60&h=60&fit=crop&crop=face" alt="Farmer" class="rounded-circle me-3" width="60" height="60">
+                            <div>
+                                <h6 class="mb-1">Muhammad Ali</h6>
+                                <small class="text-muted" data-en="Wheat Farmer, Punjab" data-pn="ਕਣਕ ਕਿਸਾਨ, ਪੰਜਾਬ" data-sd="کڻڪ هاري، پنجاب">Wheat Farmer, Punjab</small>
+                            </div>
+                        </div>
+                        <p data-en="I earned 25% more profit this season using AgriBids. Direct buyers gave me better rates than local dealers." data-pn="ਮੈਂ ਇਸ ਸੀਜ਼ਨ ਵਿੱਚ AgriBids ਦੀ ਵਰਤੋਂ ਕਰਕੇ 25% ਜ਼ਿ��ਦਾ ਮੁਨਾਫ਼ਾ ਕਮਾਇਆ। ਸਿੱਧੇ ਖਰੀਦਦਾਰਾਂ ਨੇ ਮੈਨੂੰ ਸਥਾਨਕ ਡੀਲਰਾਂ ਨਾਲੋਂ ਬਿਹਤਰ ਰੇਟ ਦਿੱਤੇ।" data-sd="مون هن موسم ۾ AgriBids استعمال ڪري 25% وڌيڪ نفعو ڪمايو. سڌن خريدارن مون کي مقامي ڊيلرن کان بهتر ريٽ ڏنا.">
+                            I earned 25% more profit this season using AgriBids. Direct buyers gave me better rates than local dealers.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="testimonial-card p-4 border rounded-3 h-100">
+                        <div class="d-flex align-items-center mb-3">
+                            <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=60&h=60&fit=crop&crop=face" alt="Farmer" class="rounded-circle me-3" width="60" height="60">
+                            <div>
+                                <h6 class="mb-1">Ahmed Hassan</h6>
+                                <small class="text-muted" data-en="Rice Farmer, Sindh" data-pn="ਚਾਵਲ ਕਿਸਾਨ, ਸਿੰਧ" data-sd="چانور هاري، سنڌ">Rice Farmer, Sindh</small>
+                            </div>
+                        </div>
+                        <p data-en="The Buy Now Pay Later feature helped me buy quality seeds. My yield increased by 40%!" data-pn="ਹੁਣ ਖਰੀਦੋ ਬਾਅਦ ਵਿੱਚ ਭੁਗਤਾਨ ਦੀ ਸਹੂਲਤ ਨੇ ਮੈਨੂੰ ਚੰਗੇ ਬੀਜ ਖਰੀਦਣ ਵਿੱਚ ਮਦਦ ਕੀਤੀ। ਮੇਰੀ ਪੈਦਾਵਾਰ 40% ਵਧ ਗਈ!" data-sd="هاڻي خريد ڪريو بعد ۾ ادائگي جي سهولت مون کي به��ر ٻج خريدڻ ۾ مدد ڪئي. منهنجي پيداوار 40% وڌي وئي!">
+                            The Buy Now Pay Later feature helped me buy quality seeds. My yield increased by 40%!
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="testimonial-card p-4 border rounded-3 h-100">
+                        <div class="d-flex align-items-center mb-3">
+                            <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=60&h=60&fit=crop&crop=face" alt="Farmer" class="rounded-circle me-3" width="60" height="60">
+                            <div>
+                                <h6 class="mb-1">Fatima Khan</h6>
+                                <small class="text-muted" data-en="Vegetable Farmer, KPK" data-pn="ਸਬਜ਼ੀ ਕਿਸਾਨ, ਕੇ ਪੀ ਕੇ" data-sd="سبزي هاري، ڪي پي ڪي">Vegetable Farmer, KPK</small>
+                            </div>
+                        </div>
+                        <p data-en="WhatsApp support in Urdu made everything easy. I sold all my tomatoes at premium prices!" data-pn="ਉਰਦੂ ਵਿੱਚ ਵਾਟਸਐਪ ਸਹਾਇਤਾ ਨੇ ਸਭ ਕੁਝ ਆਸਾਨ ਬਣਾ ਦਿੱਤਾ। ਮੈਂ ਆਪਣੇ ���ਾਰੇ ਟਮਾਟਰ ਪ੍ਰੀਮੀਅਮ ਕੀਮਤਾਂ 'ਤੇ ਵੇਚੇ!" data-sd="اردو ۾ واٽس ايپ مدد ��ڀ ڪجهه آسان بڻائي ڇڏيو. مون پنهنجا سمورا ٽماٽا پريميئم ريٽن تي وڪرو!">
+                            WhatsApp support in Urdu made everything easy. I sold all my tomatoes at premium prices!
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section bg-success text-white py-5">
+        <div class="container text-center">
+            <h2 class="fw-bold mb-4" data-en="Ready to Increase Your Profits?" data-pn="ਆਪਣਾ ਮੁਨਾਫ਼ਾ ਵਧਾਉਣ ਲਈ ਤਿਆਰ?" data-sd="پنهنجو نفعو وڌائڻ لاءِ تيار؟">
+                Ready to Increase Your Profits?
+            </h2>
+            <p class="lead mb-4" data-en="Join thousands of farmers already earning more with AgriBids" data-pn="ਹਜ਼ਾਰਾਂ ਕਿਸਾਨਾਂ ਨਾਲ ਜੁੜੋ ਜੋ ਪਹਿਲਾਂ ਹੀ AgriBids ਨਾਲ ਜ਼ਿਆਦਾ ਕਮਾ ਰਹੇ ਹਨ" data-sd="هزارين هارين سان شامل ٿيو جيڪي اڳ ۾ ئي AgriBids سان وڌيڪ ڪمائي رهيا آهن">
+                Join thousands of farmers already earning more with AgriBids
+            </p>
+            <a href="pages/farmer-dashboard.html" class="btn btn-light btn-lg" data-en="Start Selling Now" data-pn="ਹੁਣੇ ਵੇਚਣਾ ਸ਼ੁਰੂ ਕਰੋ" data-sd="هاڻي وڪرو شروع ڪريو">
+                <i class="bi bi-rocket-takeoff me-2"></i>Start Selling Now
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-5">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <h5 class="text-success mb-3"><i class="bi bi-leaf-fill me-2"></i>AgriBids</h5>
+                    <p data-en="Pakistan's most trusted agricultural platform connecting farmers directly with buyers." data-pn="ਪਾਕਿਸਤਾਨ ���ਾ ਸਭ ਤੋਂ ਭਰੋਸੇਮੰਦ ਖੇਤੀਬਾੜੀ ਪਲੇਟਫਾਰਮ ਜੋ ਕਿਸਾਨਾਂ ਨੂੰ ਸਿੱਧੇ ਖਰੀਦਦਾਰਾਂ ਨਾਲ ਜੋੜਦਾ ਹੈ।" data-sd="پاڪستان جو سڀ کان قابل اعتماد زرعي پليٽ فارم جيڪو هارين کي سڌو خريدارن سان ڳنڍي ٿو.">
+                        Pakistan's most trusted agricultural platform connecting farmers directly with buyers.
+                    </p>
+                </div>
+
+                <div class="col-md-2">
+                    <h6 data-en="Quick Links" data-pn="ਤੁਰੰਤ ਲਿੰਕ" data-sd="فوري لنڪس">Quick Links</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="pages/features.html" class="text-light text-decoration-none" data-en="Features" data-pn="ਸੇਵਾਵਾਂ" data-sd="خدمتون">Features</a></li>
+                        <li><a href="pages/user-types.html" class="text-light text-decoration-none" data-en="For Users" data-pn="ਵਰਤਣ ਵਾਲਿਆਂ ਲਈ" data-sd="استعمال ڪندڙن لاءِ">For Users</a></li>
+                        <li><a href="pages/advanced-tools.html" class="text-light text-decoration-none" data-en="AI Tools" data-pn="AI ਟੂਲ���" data-sd="AI اوزار">AI Tools</a></li>
+                        <li><a href="pages/crowdfunding.html" class="text-light text-decoration-none" data-en="Invest" data-pn="ਨਿਵੇਸ਼" data-sd="سيڙپڪاري">Invest</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-md-2">
+                    <h6 data-en="Support" data-pn="ਸਹਾਇਤਾ" data-sd="مدد">Support</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-light text-decoration-none" data-en="Help Center" data-pn="ਮਦਦ ਕੇਂਦਰ" data-sd="مدد مرڪز">Help Center</a></li>
+                        <li><a href="#" class="text-light text-decoration-none" data-en="Contact Us" data-pn="ਸਾਡੇ ਨਾਲ ਸੰਪਰਕ" data-sd="اسان سان رابطو">Contact Us</a></li>
+                        <li><a href="#" class="text-light text-decoration-none" data-en="Privacy Policy" data-pn="ਨਿੱਜਤਾ ���ੀਤੀ" data-sd="پرائيويسي پاليسي">Privacy Policy</a></li>
+                        <li><a href="#" class="text-light text-decoration-none" data-en="Terms of Service" data-pn="ਸੇਵਾ ਦੀਆਂ ਸ਼ਰਤਾਂ" data-sd="خدمت جون شرطون">Terms of Service</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-md-4">
+                    <h6 data-en="Contact Information" data-pn="ਸੰਪਰਕ ਜਾਣਕਾਰੀ" data-sd="رابطي جي معلومات">Contact Information</h6>
+                    <p><i class="bi bi-telephone me-2"></i>+92 300 1234567</p>
+                    <p><i class="bi bi-envelope me-2"></i>support@agribids.pk</p>
+                    <p><i class="bi bi-geo-alt me-2"></i>Lahore, Pakistan</p>
+
+                    <div class="social-links mt-3">
+                        <a href="#" class="text-light me-3"><i class="bi bi-facebook fs-4"></i></a>
+                        <a href="#" class="text-light me-3"><i class="bi bi-twitter fs-4"></i></a>
+                        <a href="#" class="text-light me-3"><i class="bi bi-instagram fs-4"></i></a>
+                        <a href="#" class="text-light me-3"><i class="bi bi-whatsapp fs-4"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <hr class="my-4">
+
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <p class="mb-0" data-en="© 2024 AgriBids. All rights reserved." data-pn="© 2024 AgriBids. ਸਾਰੇ ਅਧਿਕਾਰ ਸੁਰੱਖਿਤ ਹਨ।" data-sd="© 2024 AgriBids. سموري حق محفوظ آهن.">
+                        © 2024 AgriBids. All rights reserved.
+                    </p>
+                </div>
+                <div class="col-md-6 text-end">
+                    <small data-en="Made with ❤️ for Pakistani Farmers" data-pn="ਪਾਕਿਸਤਾਨੀ ਕਿਸਾਨਾਂ ਲਈ ❤️ ਨਾਲ ਬਣਾਇਆ ਗਿਆ" data-sd="پاڪستاني هارين لاءِ ❤️ سان ٺاهيو ويو">
+                        Made with ❤️ for Pakistani Farmers
+                    </small>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Floating Button -->
+    <div class="whatsapp-float">
+        <a href="https://wa.me/923001234567" target="_blank" class="btn btn-success rounded-circle d-flex align-items-center justify-content-center" style="width: 60px; height: 60px; position: fixed; bottom: 20px; right: 20px; z-index: 1000;">
+            <i class="bi bi-whatsapp fs-4"></i>
+        </a>
+    </div>
+
+
+</body>
+    <!-- Bootstrap 5 JS -->
+     <script src="{% static 'js/script.js' %}"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+     <script src="{% static 'js/dashboard.js' %}"></script>
+    <script src="{% static 'js/language.js' %}"></script>
+    <script src="{% static 'js/auth.js' %}"></script>
+    <script src="{% static 'js/ecommerce.js' %}"></script>
+    <script src="{% static 'js/main.js' %}"></script>
+</html>

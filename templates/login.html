@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-en="Login - AgriBids" data-ur="لاگ ان - AgriBids" data-pn="ਲਾਗਇਨ - AgriBids" data-sd="لاگ ان - AgriBids">Login - AgriBids</title>
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../css/styles.css">
+
+    <!-- Font for Urdu Support -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Urdu:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="bg-light">
+    <!-- Language Switcher -->
+    <div class="language-switcher">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 text-end py-2">
+                    <div class="dropdown">
+                        <button class="btn btn-sm btn-outline-success dropdown-toggle" type="button" id="languageDropdown" data-bs-toggle="dropdown">
+                            <i class="bi bi-translate"></i> English
+                        </button>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="#" onclick="changeLanguage('en')">English</a></li>
+                            <li><a class="dropdown-item" href="#" onclick="changeLanguage('ur')">اردو</a></li>
+                            <li><a class="dropdown-item" href="#" onclick="changeLanguage('pn')">ਪੰਜਾਬੀ</a></li>
+                            <li><a class="dropdown-item" href="#" onclick="changeLanguage('sd')">سن��ي</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold text-success" href="../index.html">
+                <i class="bi bi-leaf-fill me-2"></i>AgriBids
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="../index.html" data-en="Home" data-ur="ہوم" data-pn="ਘਰ" data-sd="گھر">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="features.html" data-en="Features" data-ur="خدمات" data-pn="ਸੇਵਾਵਾਂ" data-sd="خدمتون">Features</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="register.html" data-en="Register" data-ur="رجسٹر" data-pn="ਰਜਿਸਟਰ" data-sd="رجسٽر">Register</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Login Section -->
+    <section class="login-section py-5">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-10">
+                    <div class="row bg-white rounded-3 shadow-lg overflow-hidden">
+                        <!-- Left Side - Welcome Message -->
+                        <div class="col-lg-6 p-0">
+                            <div class="login-hero-side h-100 d-flex align-items-center justify-content-center position-relative"
+                                 style="background: linear-gradient(135deg, rgba(40, 167, 69, 0.9), rgba(25, 135, 84, 0.9)), url('https://images.pexels.com/photos/33169129/pexels-photo-33169129.jpeg'); background-size: cover; background-position: center; min-height: 600px;">
+                                <div class="text-center text-white p-4">
+                                    <div class="mb-4">
+                                        <i class="bi bi-leaf-fill display-1 text-white"></i>
+                                    </div>
+                                    <h2 class="fw-bold mb-3" data-en="Welcome Back!" data-ur="واپس خوش آمدید!" data-pn="ਫਿਰ ਜੀ ਆਇਆਂ ਨੂੰ!" data-sd="واپس ڀلي ڪري آيا!">Welcome Back!</h2>
+                                    <p class="lead mb-4" data-en="Join thousands of farmers growing their business with AgriBids" data-ur="ہزاروں کسانوں کے ساتھ شام�� ہوں جو AgriBids کے ساتھ اپنا کاروبار بڑھا رہے ہیں" data-pn="ਹਜ਼ਾਰਾਂ ਕਿਸਾਨਾਂ ਨਾਲ ਜੁੜੋ ਜੋ AgriBids ਨਾਲ ਆਪਣਾ ਕਾਰੋਬਾਰ ਵਧਾ ਰਹੇ ਹਨ" data-sd="هزارين هارين سان شامل ٿيو جيڪي AgriBids سان پنهنجو ڪاروبار وڌائي رهيا آهن">
+                                        Join thousands of farmers growing their business with AgriBids
+                                    </p>
+                                    <div class="stats-row">
+                                        <div class="row text-center">
+                                            <div class="col-4">
+                                                <div class="stat-item">
+                                                    <h4 class="fw-bold">50K+</h4>
+                                                    <small data-en="Farmers" data-ur="کسان" data-pn="ਕਿਸਾਨ" data-sd="هاري">Farmers</small>
+                                                </div>
+                                            </div>
+                                            <div class="col-4">
+                                                <div class="stat-item">
+                                                    <h4 class="fw-bold">₨2B+</h4>
+                                                    <small data-en="Traded" data-ur="تجارت" data-pn="ਵਪਾਰ" data-sd="واپار">Traded</small>
+                                                </div>
+                                            </div>
+                                            <div class="col-4">
+                                                <div class="stat-item">
+                                                    <h4 class="fw-bold">100+</h4>
+                                                    <small data-en="Cities" data-ur="شہریں" data-pn="ਸ਼ਹਿਰ" data-sd="شهر">Cities</small>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right Side - Login Form -->
+                        <div class="col-lg-6 p-5">
+                            <div class="login-form-container">
+                                <!-- Header -->
+                                <div class="text-center mb-4">
+                                    <h3 class="fw-bold text-dark mb-2" data-en="Login to Your Account" data-ur="اپنے اکاؤنٹ میں لاگ ان کریں" data-pn="ਆਪਣੇ ਖਾਤੇ ਵਿੱਚ ਲਾਗਇਨ ਕਰੋ" data-sd="پنهنجي اڪائونٽ ۾ لاگ ان ڪريو">Login to Your Account</h3>
+                                    <p class="text-muted" data-en="Enter your credentials to access your dashboard" data-ur="اپنے ڈیش بورڈ تک رسائی حاصل کرنے کے لیے اپنی تفصیلات درج کریں" data-pn="ਆਪਣੇ ਡੈਸ਼ਬੋਰਡ ਤੱਕ ਪਹੁੰਚ ਲਈ ਆਪਣੀ ਜਾਣਕਾਰੀ ਦਰਜ ਕਰੋ" data-sd="پنهنجي ڊيش بورڊ تائين پهچ لاءِ پنهنجا تفصيل داخل ڪريو">Enter your credentials to access your dashboard</p>
+                                </div>
+
+                                <!-- Success/Error Messages -->
+                                {% if success %}
+                                <div class="alert alert-success alert-dismissible fade show" role="alert">
+                                    <i class="bi bi-check-circle-fill me-2"></i>
+                                    {{ success }}
+                                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                                </div>
+                                {% endif %}
+                                
+                                {% if error %}
+                                <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                                    <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                                    {{ error }}
+                                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                                </div>
+                                {% endif %}
+
+
+
+                                <!-- Login Form -->
+                                <form class="login-form needs-validation" method="POST" novalidate>
+                                    {% csrf_token %}
+                                    <!-- Email Input -->
+                                    <div class="mb-3">
+                                        <label for="email" class="form-label fw-semibold" data-en="Email Address" data-ur="ای میل ایڈریس" data-pn="ਈਮੇਲ ਪਤਾ" data-sd="اي ميل ايڊريس">Email Address</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text bg-light">
+                                                <i class="bi bi-person-circle text-success"></i>
+                                            </span>
+                                            <input type="email" class="form-control" id="email" name="email" required
+                                                   placeholder="03001234567 or email@example.com"
+                                                   data-en-placeholder="03001234567 or email@example.com"
+                                                   data-ur-placeholder="03001234567 یا email@example.com"
+                                                   data-pn-placeholder="03001234567 ਜਾਂ email@example.com"
+                                                   data-sd-placeholder="03001234567 يا email@example.com">
+                                            <div class="invalid-feedback">
+                                                <span data-en="Please enter a valid phone number or email" data-ur="برا�� کرم درست فون نمبر یا ای میل درج کریں" data-pn="ਕਿਰਪਾ ਕਰਕੇ ਸਹੀ ਫੋਨ ਨੰਬਰ ਜਾਂ ਈਮੇਲ ਦਰਜ ਕਰੋ" data-sd="مهرباني ڪري صحيح فون نمبر يا اي ميل داخل ڪريو">Please enter a valid phone number or email</span>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Password Input -->
+                                    <div class="mb-3">
+                                        <label for="password" class="form-label fw-semibold" data-en="Password" data-ur="پاس ورڈ" data-pn="ਪਾਸਵਰਡ" data-sd="پاس ورڊ">Password</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text bg-light">
+                                                <i class="bi bi-lock-fill text-success"></i>
+                                            </span>
+                                            <input type="password" class="form-control" id="password" name="password" required
+                                                   data-en-placeholder="Enter your password"
+                                                   data-ur-placeholder="اپنا پاس ورڈ درج کریں"
+                                                   data-pn-placeholder="ਆਪਣਾ ਪਾਸਵਰਡ ਦਰਜ ਕਰੋ"
+                                                   data-sd-placeholder="پنهنجو پاس ورڊ داخل ڪريو"
+                                                   placeholder="Enter your password">
+                                            <button class="btn btn-outline-secondary" type="button" id="togglePassword">
+                                                <i class="bi bi-eye" id="passwordIcon"></i>
+                                            </button>
+                                            <div class="invalid-feedback">
+                                                <span data-en="Password is required" data-ur="پاس ورڈ ضروری ہے" data-pn="ਪਾਸਵਰਡ ਲੋੜੀਂਦਾ ਹੈ" data-sd="پاس ورڊ گهربل آهي">Password is required</span>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Remember Me & Forgot Password -->
+                                    <div class="d-flex justify-content-between align-items-center mb-4">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" id="rememberMe" name="rememberMe">
+                                            <label class="form-check-label text-muted" for="rememberMe" data-en="Remember me" data-ur="مجھے یاد رکھیں" data-pn="ਮੈਨੂੰ ਯਾਦ ਰੱਖੋ" data-sd="مون کي ياد رکو">
+                                                Remember me
+                                            </label>
+                                        </div>
+                                        <a href="#" class="text-success text-decoration-none" data-bs-toggle="modal" data-bs-target="#forgotPasswordModal" data-en="Forgot Password?" data-ur="پاس ورڈ بھول گئے؟" data-pn="ਪਾਸਵਰਡ ਭੁੱਲ ਗਏ?" data-sd="پاس ورڊ وساري ويٺا؟">
+                                            Forgot Password?
+                                        </a>
+                                    </div>
+
+                                    <!-- Login Button -->
+                                    <button type="submit" class="btn btn-success w-100 py-3 fw-semibold mb-3" data-original-text="Login">
+                                        <i class="bi bi-box-arrow-in-right me-2"></i>
+                                        <span data-en="Login" data-ur="لاگ ان" data-pn="ਲਾਗਇਨ" data-sd="لاگ ان">Login</span>
+                                    </button>
+
+                                    <!-- Divider -->
+                                    <div class="text-center mb-3">
+                                        <span class="text-muted" data-en="or continue with" data-ur="یا جاری رکھیں کے ساتھ" data-pn="ਜਾਂ ਜਾਰੀ ਰੱਖੋ" data-sd="يا جاري رکو">or continue with</span>
+                                    </div>
+
+                                    <!-- Social Login -->
+                                    <div class="row mb-4">
+                                        <div class="col-6">
+                                            <button type="button" class="btn btn-outline-secondary w-100 py-2">
+                                                <i class="bi bi-google text-danger me-2"></i>Google
+                                            </button>
+                                        </div>
+                                        <div class="col-6">
+                                            <button type="button" class="btn btn-outline-secondary w-100 py-2">
+                                                <i class="bi bi-facebook text-primary me-2"></i>Facebook
+                                            </button>
+                                        </div>
+                                    </div>
+
+                                    <!-- Register Link -->
+                                    <div class="text-center">
+                                        <span class="text-muted" data-en="Don't have an account?" data-ur="اکاؤنٹ نہیں ہے؟" data-pn="ਖਾਤਾ ਨਹੀਂ ਹੈ?" data-sd="اڪائونٽ نه آهي؟">Don't have an account?</span>
+                                        <a href="register.html" class="text-success fw-semibold text-decoration-none ms-1" data-en="Register Now" data-ur="ابھی رجسٹر کریں" data-pn="ਹੁਣੇ ਰਜਿਸਟਰ ਕਰੋ" data-sd="هاڻي رجسٽر ڪريو">Register Now</a>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Access Cards -->
+            <div class="row mt-5">
+                <div class="col-12 text-center mb-4">
+                    <h4 class="fw-bold text-dark" data-en="Quick Access" data-ur="فوری رسائی" data-pn="ਤੁਰੰਤ ਪਹੁੰਚ" data-sd="فوري پهچ">Quick Access</h4>
+                    <p class="text-muted" data-en="New to AgriBids? Learn more about our services" data-ur="AgriBids میں نئے ہیں؟ ہماری خدمات کے بارے میں مزید جانیں" data-pn="AgriBids ਵਿੱਚ ਨਵੇਂ ਹੋ? ਸਾਡੀਆਂ ਸੇਵਾਵਾਂ ਬਾਰੇ ਹੋਰ ਜਾਣੋ" data-sd="AgriBids ۾ نوان آهيو؟ اسان جي خدمتن بابت وڌيڪ ڄاڻو">New to AgriBids? Learn more about our services</p>
+                </div>
+                <div class="col-lg-4 mb-4">
+                    <div class="card h-100 border-0 shadow-sm hover-lift">
+                        <div class="card-body text-center p-4">
+                            <div class="mb-3">
+                                <i class="bi bi-person-fill-gear display-4 text-success"></i>
+                            </div>
+                            <h5 class="fw-bold mb-2" data-en="For Farmers" data-ur="کسانوں کے لیے" data-pn="ਕ��ਸਾਨਾਂ ਲਈ" data-sd="هارين لاءِ">For Farmers</h5>
+                            <p class="text-muted small" data-en="Sell your crops directly to buyers and get the best prices" data-ur="اپنی فصلیں براہ راست خریداروں کو بیچیں اور بہترین قیمت حاصل کریں" data-pn="ਆਪਣੀਆਂ ਫਸਲਾਂ ਸਿੱਧੇ ਖਰੀਦਦਾਰਾਂ ਨੂੰ ਵੇਚੋ ਅਤੇ ਸਭ ਤੋਂ ਵਧੀਆ ਕੀਮਤ ਪਾਓ" data-sd="پنهنجون فصل سڌو خريدارن کي وڪيو ۽ بهترين قيمت حاصل ڪريو">Sell your crops directly to buyers and get the best prices</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-4">
+                    <div class="card h-100 border-0 shadow-sm hover-lift">
+                        <div class="card-body text-center p-4">
+                            <div class="mb-3">
+                                <i class="bi bi-cart-fill display-4 text-success"></i>
+                            </div>
+                            <h5 class="fw-bold mb-2" data-en="For Buyers" data-ur="خریداروں کے لیے" data-pn="ਖਰੀਦਦਾਰਾਂ ਲਈ" data-sd="خريدارن لاءِ">For Buyers</h5>
+                            <p class="text-muted small" data-en="Source fresh produce directly from verified farmers" data-ur="تصدیق شدہ کسانوں سے براہ راست تازہ پیداوار حاصل کریں" data-pn="ਤਸਦੀਕ਼ਸ਼ੁਦਾ ਕਿਸਾਨਾਂ ਤੋਂ ਸਿੱਧੇ ਤਾਜ਼ੇ ਉਤਪਾਦ ਪ੍ਰਾਪਤ ਕਰੋ" data-sd="تصديق ٿيل هارين کان سڌو تازو پيداوار حاصل ڪريو">Source fresh produce directly from verified farmers</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-4">
+                    <div class="card h-100 border-0 shadow-sm hover-lift">
+                        <div class="card-body text-center p-4">
+                            <div class="mb-3">
+                                <i class="bi bi-cash-coin display-4 text-success"></i>
+                            </div>
+                            <h5 class="fw-bold mb-2" data-en="For Sponsors" data-ur="سپانسرز کے لیے" data-pn="ਸਪਾਂਸਰਾਂ ਲਈ" data-sd="اسپانسرن لاءِ">For Sponsors</h5>
+                            <p class="text-muted small" data-en="Invest in agricultural projects and support farmer growth" data-ur="زرعی منصوبوں میں سرمایہ کاری کریں اور کسانوں کی ترقی میں مدد کریں" data-pn="ਖੇਤੀਬਾੜੀ ਪ੍ਰੋਜੈਕਟਾਂ ਵਿੱਚ ਨਿਵੇਸ਼ ਕਰੋ ਅਤੇ ਕਿਸਾਨਾਂ ਦੇ ਵਿਕਾਸ ਵਿੱਚ ਸਹਾਇਤਾ ਕਰੋ" data-sd="زراعتي منصوبن ۾ سيڙپڪاري ڪريو ۽ هارين جي ترقي ۾ مدد ڪريو">Invest in agricultural projects and support farmer growth</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Forgot Password Modal -->
+    <div class="modal fade" id="forgotPasswordModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header border-0">
+                    <h5 class="modal-title fw-bold" data-en="Reset Password" data-ur="پاس ورڈ ری سیٹ کریں" data-pn="ਪਾਸਵਰਡ ਰੀਸੈੱਟ ਕਰੋ" data-sd="پاس ورڊ ري سيٽ ڪريو">Reset Password</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p class="text-muted mb-4" data-en="Enter your phone number or email to receive a password reset code" data-ur="پاس ورڈ ری سیٹ کوڈ حاصل کرنے کے لیے اپنا فون نمبر یا ای میل درج کریں" data-pn="ਪਾਸਵਰਡ ਰੀਸੈੱਟ ��ੋਡ ਪ੍ਰਾਪਤ ਕਰਨ ਲਈ ਆਪਣਾ ਫੋਨ ਨੰਬਰ ਜਾਂ ਈਮੇਲ ਦਰਜ ਕਰੋ" data-sd="پاس ورڊ ري سيٽ ڪوڊ حاصل ڪرڻ لاءِ پنهنجو فون نمبر يا اي ميل داخل ڪريو">Enter your phone number or email to receive a password reset code</p>
+                    <form class="forgot-password-form">
+                        <div class="mb-3">
+                            <label for="resetEmail" class="form-label" data-en="Phone Number or Email" data-ur="فون نمبر یا ای میل" data-pn="ਫੋਨ ਨੰਬਰ ਜਾਂ ਈਮੇਲ" data-sd="فون نمبر يا اي ميل">Phone Number or Email</label>
+                            <input type="text" class="form-control" id="resetEmail" required placeholder="03001234567 or email@example.com">
+                        </div>
+                        <button type="submit" class="btn btn-success w-100">
+                            <span data-en="Send Reset Code" data-ur="ری سیٹ کوڈ بھیجیں" data-pn="ਰੀਸੈੱਟ ਕੋਡ ਭੇਜੋ" data-sd="ري سيٽ ڪوڊ موڪليو">Send Reset Code</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-light py-4 mt-5">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <div class="d-flex align-items-center">
+                        <i class="bi bi-leaf-fill text-success me-2"></i>
+                        <span class="fw-bold">AgriBids</span>
+                        <span class="ms-2 text-muted">© 2024 All rights reserved</span>
+                    </div>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <a href="#" class="text-light text-decoration-none me-3" data-en="Privacy Policy" data-ur="پرائیویسی پالی��ی" data-pn="ਗੁਪਤਤਾ ਨੀਤੀ" data-sd="پرائيويسي پاليسي">Privacy Policy</a>
+                    <a href="#" class="text-light text-decoration-none me-3" data-en="Terms of Service" data-ur="خدمات کی شرائط" data-pn="ਸੇਵਾ ਦੀਆਂ ਸ਼ਰਤਾਂ" data-sd="خدمت جون شرطون">Terms of Service</a>
+                    <a href="#" class="text-light text-decoration-none" data-en="Support" data-ur="سپورٹ" data-pn="ਸਹਾਇਤਾ" data-sd="مدد">Support</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Float -->
+    <div class="whatsapp-float position-fixed bottom-0 end-0 m-4">
+        <a href="https://wa.me/923001234567" target="_blank" class="btn btn-success rounded-circle p-3 shadow-lg whatsapp-contact" data-phone="+923001234567" data-message="I need help with AgriBids login">
+            <i class="bi bi-whatsapp fs-4"></i>
+        </a>
+    </div>
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Language Support -->
+    <script src="../js/language.js"></script>
+    <!-- Authentication -->
+    <script src="../js/auth.js"></script>
+    <!-- Main JavaScript -->
+    <script src="../js/main.js"></script>
+
+    <script>
+        // Custom notification function for Urdu-English messages
+        function showCustomNotification(message, type = 'info') {
+            // Create notification element
+            const notification = document.createElement('div');
+            notification.className = `alert alert-${type} alert-dismissible fade show position-fixed`;
+            notification.style.cssText = 'top: 20px; right: 20px; z-index: 9999; min-width: 300px; box-shadow: 0 4px 12px rgba(0,0,0,0.15);';
+
+            // Add icon based on type
+            const icon = type === 'success' ? 'bi-check-circle-fill' :
+                        type === 'error' ? 'bi-exclamation-circle-fill' :
+                        'bi-info-circle-fill';
+
+            notification.innerHTML = `
+                <div class="d-flex align-items-center">
+                    <i class="bi ${icon} me-2"></i>
+                    <span>${message}</span>
+                </div>
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            `;
+
+            document.body.appendChild(notification);
+
+            // Auto remove after 5 seconds
+            setTimeout(() => {
+                if (notification.parentElement) {
+                    notification.remove();
+                }
+            }, 5000);
+        }
+
+        // Login page specific JavaScript
+        document.addEventListener('DOMContentLoaded', function() {
+            // Password toggle functionality
+            const togglePassword = document.getElementById('togglePassword');
+            const passwordInput = document.getElementById('password');
+            const passwordIcon = document.getElementById('passwordIcon');
+
+            togglePassword.addEventListener('click', function() {
+                const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+                passwordInput.setAttribute('type', type);
+
+                if (type === 'password') {
+                    passwordIcon.classList.remove('bi-eye-slash');
+                    passwordIcon.classList.add('bi-eye');
+                } else {
+                    passwordIcon.classList.remove('bi-eye');
+                    passwordIcon.classList.add('bi-eye-slash');
+                }
+            });
+
+            // Enhanced form validation
+            const loginForm = document.querySelector('.login-form');
+            loginForm.addEventListener('submit', function(event) {
+                event.preventDefault();
+
+                if (!loginForm.checkValidity()) {
+                    event.stopPropagation();
+                    loginForm.classList.add('was-validated');
+                    return;
+                }
+
+                // Custom validation for phone/email
+                const loginId = document.getElementById('loginId').value;
+                const phoneRegex = /^(\+92|92|0)?3[0-9]{9}$/;
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+                if (!phoneRegex.test(loginId) && !emailRegex.test(loginId)) {
+                    document.getElementById('loginId').setCustomValidity('Please enter a valid Pakistani phone number or email address');
+                    loginForm.classList.add('was-validated');
+                    return;
+                } else {
+                    document.getElementById('loginId').setCustomValidity('');
+                }
+
+                // Get form data
+                const formData = new FormData(loginForm);
+                const submitBtn = loginForm.querySelector('button[type="submit"]');
+
+                // Show loading state
+                if (window.AgriBidsMain) {
+                    window.AgriBidsMain.showLoading(submitBtn);
+                }
+
+                // Simulate login process with validation
+                setTimeout(() => {
+                    const loginId = document.getElementById('loginId').value;
+                    const password = document.getElementById('password').value;
+                    const rememberMe = document.getElementById('rememberMe').checked;
+
+                    // Simple validation - in real app, this would be API call
+                    const validCredentials = {
+                        '03001234567': 'password123',
+                        'farmer@agribids.com': 'password123',
+                        'buyer@agribids.com': 'password123',
+                        'sponsor@agribids.com': 'password123'
+                    };
+
+                    if (validCredentials[loginId] && validCredentials[loginId] === password) {
+                        // Determine user type based on login
+                        let userType = 'farmer';
+                        if (loginId.includes('buyer')) userType = 'buyer';
+                        if (loginId.includes('sponsor')) userType = 'sponsor';
+
+                        // Create user object
+                        const user = {
+                            id: Date.now(),
+                            loginId: loginId,
+                            type: userType,
+                            name: getDisplayName(loginId),
+                            loginTime: new Date().toISOString(),
+                            rememberMe: rememberMe
+                        };
+
+                        // Store user session
+                        if (rememberMe) {
+                            localStorage.setItem('agribids_user', JSON.stringify(user));
+                        } else {
+                            sessionStorage.setItem('agribids_user', JSON.stringify(user));
+                        }
+
+                        // Show success message in Urdu-English
+                        const currentLang = localStorage.getItem('agribids_language') || 'en';
+                        const successMessages = {
+                            'en': 'Login successful! Redirecting to your dashboard...',
+                            'ur': 'لاگ ان کامیاب! آپ کا ڈیش بورڈ لوڈ ہو رہا ہے...',
+                            'pn': 'ਲਾਗਇਨ ਸਫਲ! ਤੁਹਾਡਾ ਡੈਸ਼ਬੋਰਡ ਲੋਡ ਹੋ ਰਿਹਾ ਹੈ...',
+                            'sd': 'لاگ ان ڪامياب! توهان جو ڊيش بورڊ لوڊ ٿي رهيو آهي...'
+                        };
+
+                        showCustomNotification(successMessages[currentLang], 'success');
+
+                        // Redirect to appropriate dashboard
+                        setTimeout(() => {
+                            const dashboardUrls = {
+                                'farmer': 'farmer-dashboard.html',
+                                'buyer': 'farmer-dashboard.html', // Using farmer dashboard as buyer dashboard
+                                'sponsor': 'farmer-dashboard.html' // Using farmer dashboard as sponsor dashboard
+                            };
+
+                            window.location.href = dashboardUrls[userType] || 'farmer-dashboard.html';
+                        }, 2000);
+                    } else {
+                        // Show error message in Urdu-English
+                        const currentLang = localStorage.getItem('agribids_language') || 'en';
+                        const errorMessages = {
+                            'en': 'Invalid Email or Password',
+                            'ur': 'ای میل یا پاسورڈ غلط ہے۔',
+                            'pn': 'ਈਮੇਲ ਜਾਂ ਪਾਸਵਰਡ ਗਲਤ ਹੈ।',
+                            'sd': 'اي ميل يا پاس ورڊ غلط آهي۔'
+                        };
+
+                        showCustomNotification(errorMessages[currentLang], 'error');
+
+                        if (window.AgriBidsMain) {
+                            window.AgriBidsMain.hideLoading(submitBtn);
+                        }
+                    }
+                }, 1500);
+            });
+
+            // Forgot password form
+            const forgotPasswordForm = document.querySelector('.forgot-password-form');
+            forgotPasswordForm.addEventListener('submit', function(event) {
+                event.preventDefault();
+
+                const resetEmail = document.getElementById('resetEmail').value;
+                const submitBtn = forgotPasswordForm.querySelector('button[type="submit"]');
+
+                // Show loading
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = '<span class="loading me-2"></span>Sending...';
+
+                // Simulate sending reset code
+                setTimeout(() => {
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = '<span data-en="Send Reset Code" data-ur="ری سیٹ کوڈ بھیجیں" data-pn="ਰੀਸੈੱਟ ਕੋਡ ਭੇਜੋ" data-sd="ري سيٽ ڪوڊ موڪليو">Send Reset Code</span>';
+
+                    if (window.AgriBidsMain) {
+                        window.AgriBidsMain.showNotification('Reset code sent successfully! Check your phone/email.', 'success');
+                    }
+
+                    // Close modal
+                    const modal = bootstrap.Modal.getInstance(document.getElementById('forgotPasswordModal'));
+                    modal.hide();
+
+                    forgotPasswordForm.reset();
+                }, 2000);
+            });
+
+            // User type selection enhancement
+            const userTypeRadios = document.querySelectorAll('input[name="userType"]');
+            userTypeRadios.forEach(radio => {
+                radio.addEventListener('change', function() {
+                    // Update form placeholder text based on user type
+                    updatePlaceholdersByUserType(this.value);
+                });
+            });
+
+            // Hover effect for cards
+            const cards = document.querySelectorAll('.hover-lift');
+            cards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-5px)';
+                    this.style.transition = 'all 0.3s ease';
+                });
+
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0)';
+                });
+            });
+        });
+
+        // Helper function to get display name from login ID
+        function getDisplayName(loginId) {
+            if (loginId.includes('@')) {
+                return loginId.split('@')[0];
+            } else {
+                return `User ${loginId.slice(-4)}`;
+            }
+        }
+
+        // Update placeholders based on user type
+        function updatePlaceholdersByUserType(userType) {
+            const loginIdInput = document.getElementById('loginId');
+            const currentLang = localStorage.getItem('agribids_language') || 'en';
+
+            const placeholders = {
+                'farmer': {
+                    'en': 'Farmer ID or 03001234567',
+                    'ur': 'کسان آئی ڈی یا 03001234567',
+                    'pn': 'ਕਿਸਾਨ ਆਈਡੀ ਜਾਂ 03001234567',
+                    'sd': 'هاري آئي ڊي يا 03001234567'
+                },
+                'buyer': {
+                    'en': 'Business email or phone',
+                    'ur': 'کاروباری ای میل یا فون',
+                    'pn': 'ਕਾਰੋਬਾਰੀ ਈਮੇਲ ਜਾਂ ਫੋਨ',
+                    'sd': 'ڪاروباري اي ميل يا فون'
+                },
+                'sponsor': {
+                    'en': 'Organization email or phone',
+                    'ur': 'تنظیم کا ای میل یا فون',
+                    'pn': 'ਸੰਸਥਾ ਦਾ ਈਮੇਲ ਜਾਂ ਫੋਨ',
+                    'sd': 'تنظيم جو اي ميل يا فون'
+                }
+            };
+
+            loginIdInput.placeholder = placeholders[userType][currentLang];
+        }
+    </script>
+</body>
+</html>

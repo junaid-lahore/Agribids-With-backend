@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - Agribid</title>
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary-green: #2d6e3e;
+            --secondary-green: #4a9a5e;
+            --light-green: #e8f5e8;
+            --accent-orange: #ff6b35;
+            --text-dark: #2c3e50;
+            --text-muted: #6c757d;
+            --border-color: #e1e8e1;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background: #f8f9fa;
+        }
+
+        .navbar {
+            background: white !important;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            padding: 1rem 0;
+        }
+
+        .navbar-brand {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--primary-green) !important;
+        }
+
+        .checkout-header {
+            background: linear-gradient(135deg, var(--primary-green), var(--secondary-green));
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+        }
+
+        .checkout-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+        }
+
+        .checkout-subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .checkout-container {
+            margin-top: -2rem;
+            position: relative;
+            z-index: 10;
+        }
+
+        .checkout-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-green);
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--light-green);
+        }
+
+        .form-label {
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .form-control, .form-select {
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            padding: 0.8rem 1rem;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-control:focus, .form-select:focus {
+            border-color: var(--primary-green);
+            box-shadow: 0 0 0 0.2rem rgba(45, 110, 62, 0.25);
+        }
+
+        .order-summary {
+            background: var(--light-green);
+            border-radius: 15px;
+            padding: 2rem;
+            height: fit-content;
+            position: sticky;
+            top: 20px;
+        }
+
+        .order-item {
+            display: flex;
+            align-items: center;
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .order-item:last-child {
+            border-bottom: none;
+        }
+
+        .item-image {
+            width: 60px;
+            height: 60px;
+            border-radius: 8px;
+            object-fit: cover;
+            margin-right: 1rem;
+        }
+
+        .item-details {
+            flex: 1;
+        }
+
+        .item-name {
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .item-name-urdu {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 0.25rem;
+        }
+
+        .item-quantity {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .item-price {
+            font-weight: 700;
+            color: var(--primary-green);
+        }
+
+        .quantity-controls {
+            display: flex;
+            align-items: center;
+            margin: 0.5rem 0;
+        }
+
+        .quantity-btn {
+            background: white;
+            border: 1px solid var(--border-color);
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .quantity-btn:hover {
+            background: var(--primary-green);
+            color: white;
+            border-color: var(--primary-green);
+        }
+
+        .quantity-display {
+            margin: 0 10px;
+            font-weight: 600;
+        }
+
+        .order-totals {
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 2px solid white;
+        }
+
+        .total-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+        }
+
+        .total-row.final {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: var(--primary-green);
+            border-top: 1px solid var(--border-color);
+            padding-top: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .btn-order {
+            background: var(--primary-green);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            font-size: 1.2rem;
+            font-weight: 700;
+            border-radius: 8px;
+            width: 100%;
+            margin-top: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .btn-order:hover {
+            background: var(--secondary-green);
+            transform: translateY(-2px);
+        }
+
+        .btn-back {
+            background: white;
+            color: var(--primary-green);
+            border: 2px solid var(--primary-green);
+            padding: 0.8rem 2rem;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 8px;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+            margin-bottom: 2rem;
+        }
+
+        .btn-back:hover {
+            background: var(--primary-green);
+            color: white;
+        }
+
+        .empty-cart {
+            text-align: center;
+            padding: 4rem 2rem;
+        }
+
+        .empty-cart i {
+            font-size: 4rem;
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+        }
+
+        .animate-fadeIn {
+            animation: fadeIn 0.8s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .order-success {
+            text-align: center;
+            padding: 4rem 2rem;
+            display: none;
+        }
+
+        .success-icon {
+            font-size: 5rem;
+            color: var(--primary-green);
+            margin-bottom: 2rem;
+        }
+
+        .success-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--primary-green);
+            margin-bottom: 1rem;
+        }
+
+        .success-message {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .checkout-title {
+                font-size: 2rem;
+            }
+
+            .checkout-card {
+                padding: 1rem;
+            }
+
+            .order-summary {
+                position: static;
+                margin-top: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="agribid-shop.html">
+                <i class="bi bi-leaf-fill me-2"></i>Agribid
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="agribid-shop.html">دکان | Shop</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">کیٹگریز | Categories</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">ہمارے بارے میں | About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">رابطہ | Contact</a>
+                    </li>
+                </ul>
+
+                <div class="d-flex align-items-center">
+                    <button class="btn btn-primary">
+                        <i class="bi bi-person-plus me-2"></i>اکاؤنٹ | Account
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Checkout Header -->
+    <div class="checkout-header">
+        <div class="container">
+            <h1 class="checkout-title">آرڈر مکمل کریں | Complete Your Order</h1>
+            <p class="checkout-subtitle">محفوظ اور تیز ڈیلیوری | Safe and Fast Delivery</p>
+        </div>
+    </div>
+
+    <!-- Checkout Content -->
+    <div class="container checkout-container" id="checkoutContent">
+        <a href="agribid-shop.html" class="btn-back animate-fadeIn">
+            <i class="bi bi-arrow-left me-2"></i>
+            واپس خریداری | Continue Shopping
+        </a>
+
+        <div class="row">
+            <!-- Customer Information Form -->
+            <div class="col-lg-7">
+                <div class="checkout-card animate-fadeIn">
+                    <h2 class="section-title">
+                        <i class="bi bi-person-circle me-2"></i>
+                        گاہک کی معلومات | Customer Information
+                    </h2>
+
+                    <form id="checkoutForm">
+                        <div class="row">
+                            <div class="col-md-12 mb-3">
+                                <label for="fullName" class="form-label">مکمل نام | Full Name</label>
+                                <input type="text" class="form-control" id="fullName" name="fullName"
+                                       placeholder="آپ کا مکمل نام | Your full name" required>
+                            </div>
+
+                            <div class="col-md-12 mb-3">
+                                <label for="phoneNumber" class="form-label">فون نمبر | Phone Number</label>
+                                <input type="tel" class="form-control" id="phoneNumber" name="phoneNumber"
+                                       placeholder="+92 300 1234567" required>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label for="city" class="form-label">شہر | City</label>
+                                <select class="form-select" id="city" name="city" required>
+                                    <option value="">شہر منتخب کریں | Select City</option>
+                                    <option value="karachi">کراچی | Karachi</option>
+                                    <option value="lahore">لاہور | Lahore</option>
+                                    <option value="islamabad">اسلام آباد | Islamabad</option>
+                                    <option value="faisalabad">فیصل آباد | Faisalabad</option>
+                                    <option value="multan">ملتان | Multan</option>
+                                    <option value="peshawar">پشاور | Peshawar</option>
+                                    <option value="quetta">کوئٹہ | Quetta</option>
+                                    <option value="sialkot">سیالکوٹ | Sialkot</option>
+                                    <option value="gujranwala">گوجرانوالہ | Gujranwala</option>
+                                    <option value="other">دیگر | Other</option>
+                                </select>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label for="landmark" class="form-label">مشہور جگہ | Landmark/Famous Place</label>
+                                <input type="text" class="form-control" id="landmark" name="landmark"
+                                       placeholder="جیسے: ایئرپورٹ، ہسپتال | e.g: Airport, Hospital">
+                            </div>
+
+                            <div class="col-md-12 mb-3">
+                                <label for="fullAddress" class="form-label">مکمل پتہ | Full Address</label>
+                                <textarea class="form-control" id="fullAddress" name="fullAddress" rows="3"
+                                          placeholder="اپنا مکمل پتہ درج کریں | Enter your complete address" required></textarea>
+                            </div>
+
+                            <div class="col-md-12 mb-3">
+                                <label for="deliveryNotes" class="form-label">ڈیلیوری کے نوٹس | Delivery Notes (اختیاری | Optional)</label>
+                                <textarea class="form-control" id="deliveryNotes" name="deliveryNotes" rows="2"
+                                          placeholder="خصوصی ہدایات | Special instructions"></textarea>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Order Summary -->
+            <div class="col-lg-5">
+                <div class="order-summary animate-fadeIn">
+                    <h2 class="section-title">
+                        <i class="bi bi-cart-check me-2"></i>
+                        آرڈر کا خلاصہ | Order Summary
+                    </h2>
+
+                    <div id="orderItems">
+                        <!-- Order items will be loaded here -->
+                    </div>
+
+                    <div class="order-totals">
+                        <div class="total-row">
+                            <span>ذیلی کل | Subtotal:</span>
+                            <span id="subtotal">PKR 0</span>
+                        </div>
+                        <div class="total-row">
+                            <span>ڈیلیوری چارجز | Delivery Charges:</span>
+                            <span id="deliveryCharges">PKR 200</span>
+                        </div>
+                        <div class="total-row final">
+                            <span>کل رقم | Total Amount:</span>
+                            <span id="totalAmount">PKR 0</span>
+                        </div>
+                    </div>
+
+                    <button type="button" class="btn-order" onclick="placeOrder()">
+                        <i class="bi bi-check-circle me-2"></i>
+                        آرڈر دیں | Place Order
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Order Success -->
+    <div class="container" id="orderSuccess">
+        <div class="checkout-card order-success animate-fadeIn">
+            <i class="bi bi-check-circle-fill success-icon"></i>
+            <h1 class="success-title">آرڈر کامیاب | Order Successful!</h1>
+            <p class="success-message">
+                آپ کا آرڈر کامیابی سے مکمل ہو گیا ہے<br>
+                Your order has been placed successfully<br><br>
+                ہم جلد ہی آپ سے رابطہ کریں گے<br>
+                We will contact you soon for delivery
+            </p>
+            <div class="row justify-content-center">
+                <div class="col-md-6">
+                    <a href="agribid-shop.html" class="btn-order" style="display: inline-block; text-decoration: none;">
+                        <i class="bi bi-arrow-left me-2"></i>
+                        واپس خریداری | Continue Shopping
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Empty Cart -->
+    <div class="container" id="emptyCart" style="display: none;">
+        <div class="checkout-card empty-cart animate-fadeIn">
+            <i class="bi bi-cart-x"></i>
+            <h2>آپ کا کارٹ خالی ہے | Your Cart is Empty</h2>
+            <p>آپ نے ابھی تک کوئی مصنوع نہیں شامل کی<br>You haven't added any products yet</p>
+            <a href="agribid-shop.html" class="btn-order" style="display: inline-block; text-decoration: none;">
+                <i class="bi bi-shop me-2"></i>
+                خریداری شروع کریں | Start Shopping
+            </a>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        let cart = [];
+        const deliveryCharges = 200;
+
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', function() {
+            loadCartData();
+            if (cart.length === 0) {
+                showEmptyCart();
+            } else {
+                displayOrderSummary();
+                calculateTotals();
+            }
+        });
+
+        function loadCartData() {
+            const cartData = localStorage.getItem('cartData');
+            if (cartData) {
+                cart = JSON.parse(cartData);
+            }
+        }
+
+        function showEmptyCart() {
+            document.getElementById('checkoutContent').style.display = 'none';
+            document.getElementById('orderSuccess').style.display = 'none';
+            document.getElementById('emptyCart').style.display = 'block';
+        }
+
+        function displayOrderSummary() {
+            const orderItemsContainer = document.getElementById('orderItems');
+            orderItemsContainer.innerHTML = '';
+
+            cart.forEach((item, index) => {
+                const orderItem = document.createElement('div');
+                orderItem.className = 'order-item';
+                orderItem.innerHTML = `
+                    <img src="${item.image}" alt="${item.name}" class="item-image">
+                    <div class="item-details">
+                        <div class="item-name">${item.name}</div>
+                        <div class="item-name-urdu">${item.nameUrdu}</div>
+                        <div class="quantity-controls">
+                            <button class="quantity-btn" onclick="updateQuantity(${index}, -1)">-</button>
+                            <span class="quantity-display">${item.quantity}</span>
+                            <button class="quantity-btn" onclick="updateQuantity(${index}, 1)">+</button>
+                            <button class="btn btn-sm btn-outline-danger ms-2" onclick="removeItem(${index})">
+                                <i class="bi bi-trash"></i>
+                            </button>
+                        </div>
+                        <div class="item-quantity">PKR ${item.price} / ${item.unit}</div>
+                    </div>
+                    <div class="item-price">PKR ${(item.price * item.quantity).toLocaleString()}</div>
+                `;
+                orderItemsContainer.appendChild(orderItem);
+            });
+        }
+
+        function updateQuantity(index, change) {
+            cart[index].quantity += change;
+
+            if (cart[index].quantity <= 0) {
+                cart.splice(index, 1);
+            }
+
+            if (cart.length === 0) {
+                showEmptyCart();
+                return;
+            }
+
+            localStorage.setItem('cartData', JSON.stringify(cart));
+            displayOrderSummary();
+            calculateTotals();
+        }
+
+        function removeItem(index) {
+            cart.splice(index, 1);
+
+            if (cart.length === 0) {
+                showEmptyCart();
+                return;
+            }
+
+            localStorage.setItem('cartData', JSON.stringify(cart));
+            displayOrderSummary();
+            calculateTotals();
+        }
+
+        function calculateTotals() {
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const total = subtotal + deliveryCharges;
+
+            document.getElementById('subtotal').textContent = `PKR ${subtotal.toLocaleString()}`;
+            document.getElementById('deliveryCharges').textContent = `PKR ${deliveryCharges.toLocaleString()}`;
+            document.getElementById('totalAmount').textContent = `PKR ${total.toLocaleString()}`;
+        }
+
+        function placeOrder() {
+            const form = document.getElementById('checkoutForm');
+
+            if (!form.checkValidity()) {
+                form.reportValidity();
+                return;
+            }
+
+            // Get form data
+            const formData = new FormData(form);
+            const orderData = {
+                customer: {
+                    fullName: formData.get('fullName'),
+                    phoneNumber: formData.get('phoneNumber'),
+                    city: formData.get('city'),
+                    landmark: formData.get('landmark'),
+                    fullAddress: formData.get('fullAddress'),
+                    deliveryNotes: formData.get('deliveryNotes')
+                },
+                items: cart,
+                subtotal: cart.reduce((sum, item) => sum + (item.price * item.quantity), 0),
+                deliveryCharges: deliveryCharges,
+                total: cart.reduce((sum, item) => sum + (item.price * item.quantity), 0) + deliveryCharges,
+                orderDate: new Date().toISOString(),
+                orderId: 'AGR' + Date.now()
+            };
+
+            // Validate required fields
+            if (!orderData.customer.fullName || !orderData.customer.phoneNumber ||
+                !orderData.customer.city || !orderData.customer.fullAddress) {
+                alert('Please fill in all required fields');
+                return;
+            }
+
+            // Validate phone number format
+            const phoneRegex = /^(\+92|92|0)?3[0-9]{9}$/;
+            if (!phoneRegex.test(orderData.customer.phoneNumber.replace(/\s+/g, ''))) {
+                alert('Please enter a valid Pakistani phone number');
+                return;
+            }
+
+            // Simulate order processing
+            const orderButton = document.querySelector('.btn-order');
+            const originalText = orderButton.innerHTML;
+            orderButton.innerHTML = '<i class="bi bi-hourglass-split me-2"></i>آرڈر کی جا رہی ہے | Processing...';
+            orderButton.disabled = true;
+
+            setTimeout(() => {
+                // Clear cart
+                localStorage.removeItem('cartData');
+                localStorage.removeItem('agribids_cart');
+
+                // Store order data
+                localStorage.setItem('lastOrder', JSON.stringify(orderData));
+
+                // Show success message
+                showOrderSuccess();
+            }, 2000);
+        }
+
+        function showOrderSuccess() {
+            document.getElementById('checkoutContent').style.display = 'none';
+            document.getElementById('emptyCart').style.display = 'none';
+            document.getElementById('orderSuccess').style.display = 'block';
+
+            // Update success message with order details
+            const lastOrder = JSON.parse(localStorage.getItem('lastOrder'));
+            if (lastOrder) {
+                const successMessage = document.querySelector('.success-message');
+                if (successMessage) {
+                    successMessage.innerHTML = `
+                        <strong>Order ID: ${lastOrder.orderId}</strong><br>
+                        آپ کا آرڈر کامیابی سے مکمل ہو گیا ہے<br>
+                        Your order has been placed successfully<br><br>
+                        <strong>Total Amount: PKR ${lastOrder.total.toLocaleString()}</strong><br><br>
+                        ہم جلد ہی آپ سے رابطہ کریں گے<br>
+                        We will contact you soon for delivery confirmation
+                    `;
+                }
+            }
+
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            // Show celebration animation
+            confetti();
+        }
+
+        // Simple confetti effect
+        function confetti() {
+            const duration = 3 * 1000;
+            const animationEnd = Date.now() + duration;
+            const defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 0 };
+
+            function randomInRange(min, max) {
+                return Math.random() * (max - min) + min;
+            }
+
+            const interval = setInterval(function() {
+                const timeLeft = animationEnd - Date.now();
+
+                if (timeLeft <= 0) {
+                    return clearInterval(interval);
+                }
+
+                const particleCount = 50 * (timeLeft / duration);
+
+                // Create simple visual celebration
+                const colors = ['#28a745', '#ffc107', '#17a2b8', '#dc3545'];
+                const elements = [];
+
+                for (let i = 0; i < 10; i++) {
+                    const element = document.createElement('div');
+                    element.style.cssText = `
+                        position: fixed;
+                        top: 20%;
+                        left: ${Math.random() * 100}%;
+                        width: 10px;
+                        height: 10px;
+                        background: ${colors[Math.floor(Math.random() * colors.length)]};
+                        border-radius: 50%;
+                        z-index: 9999;
+                        animation: fall 3s linear forwards;
+                    `;
+                    document.body.appendChild(element);
+                    elements.push(element);
+
+                    setTimeout(() => {
+                        if (element.parentNode) {
+                            element.parentNode.removeChild(element);
+                        }
+                    }, 3000);
+                }
+            }, 250);
+        }
+
+        // Add CSS for confetti animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes fall {
+                to {
+                    transform: translateY(100vh) rotate(360deg);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>

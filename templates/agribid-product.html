@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details - Agribid</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-green: #2d6e3e;
+            --secondary-green: #4a9a5e;
+            --light-green: #e8f5e8;
+            --accent-orange: #ff6b35;
+            --text-dark: #2c3e50;
+            --text-muted: #6c757d;
+            --border-color: #e1e8e1;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background: #f8f9fa;
+        }
+        
+        .navbar {
+            background: white !important;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            padding: 1rem 0;
+        }
+        
+        .navbar-brand {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--primary-green) !important;
+        }
+        
+        .breadcrumb-nav {
+            background: white;
+            padding: 1rem 0;
+            margin-bottom: 2rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .breadcrumb {
+            margin: 0;
+            background: none;
+        }
+        
+        .breadcrumb-item a {
+            color: var(--primary-green);
+            text-decoration: none;
+        }
+        
+        .breadcrumb-item.active {
+            color: var(--text-muted);
+        }
+        
+        .product-detail-container {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.08);
+            margin-bottom: 2rem;
+        }
+        
+        .product-image-main {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .product-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+        }
+        
+        .product-title-urdu {
+            font-size: 1.5rem;
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+        }
+        
+        .product-price {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--primary-green);
+            margin-bottom: 1.5rem;
+        }
+        
+        .product-meta {
+            background: var(--light-green);
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+        }
+        
+        .meta-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+        
+        .meta-item:last-child {
+            margin-bottom: 0;
+        }
+        
+        .meta-item i {
+            color: var(--primary-green);
+            width: 20px;
+            margin-right: 10px;
+        }
+        
+        .quantity-selector {
+            display: flex;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+        
+        .quantity-label {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-right: 1rem;
+        }
+        
+        .quantity-controls {
+            display: flex;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        .quantity-btn {
+            background: white;
+            border: none;
+            padding: 0.8rem 1.2rem;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--primary-green);
+            transition: background 0.3s ease;
+        }
+        
+        .quantity-btn:hover {
+            background: var(--light-green);
+        }
+        
+        .quantity-input {
+            border: none;
+            text-align: center;
+            width: 80px;
+            padding: 0.8rem;
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+        
+        .btn-add-to-cart {
+            background: var(--primary-green);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            font-size: 1.2rem;
+            font-weight: 600;
+            border-radius: 8px;
+            width: 100%;
+            margin-bottom: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-add-to-cart:hover {
+            background: var(--secondary-green);
+            transform: translateY(-2px);
+        }
+        
+        .btn-back {
+            background: white;
+            color: var(--primary-green);
+            border: 2px solid var(--primary-green);
+            padding: 0.8rem 2rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 8px;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-back:hover {
+            background: var(--primary-green);
+            color: white;
+        }
+        
+        .seller-info {
+            background: white;
+            border: 1px solid var(--border-color);
+            border-radius: 15px;
+            padding: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .seller-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid var(--light-green);
+        }
+        
+        .seller-name {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+        }
+        
+        .seller-rating {
+            color: var(--accent-orange);
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+        }
+        
+        .product-description {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--text-dark);
+            margin-bottom: 2rem;
+        }
+        
+        .cart-badge {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: var(--accent-orange);
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            font-size: 0.75rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+        }
+        
+        .cart-container {
+            position: relative;
+        }
+        
+        .animate-fadeIn {
+            animation: fadeIn 0.8s ease-in-out;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .product-title {
+                font-size: 2rem;
+            }
+            
+            .product-price {
+                font-size: 2rem;
+            }
+            
+            .product-detail-container {
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="agribid-shop.html">
+                <i class="bi bi-leaf-fill me-2"></i>Agribid
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="agribid-shop.html">دکان | Shop</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">کیٹگریز | Categories</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">ہمارے بارے میں | About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">رابطہ | Contact</a>
+                    </li>
+                </ul>
+                
+                <div class="d-flex align-items-center">
+                    <div class="cart-container me-3">
+                        <i class="bi bi-cart3 fs-4 text-muted position-relative" style="cursor: pointer;" onclick="goToCheckout()">
+                            <span class="cart-badge" id="cartBadge" style="display: none;">0</span>
+                        </i>
+                    </div>
+                    <button class="btn btn-primary">
+                        <i class="bi bi-person-plus me-2"></i>اکاؤنٹ | Account
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Breadcrumb -->
+    <nav class="breadcrumb-nav">
+        <div class="container">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="agribid-shop.html">ہوم | Home</a></li>
+                <li class="breadcrumb-item"><a href="agribid-shop.html">دکان | Shop</a></li>
+                <li class="breadcrumb-item active" id="breadcrumbProduct">Product</li>
+            </ol>
+        </div>
+    </nav>
+
+    <!-- Product Details -->
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-6">
+                <div class="animate-fadeIn">
+                    <img id="productImage" src="" alt="Product" class="product-image-main">
+                </div>
+            </div>
+            
+            <div class="col-lg-6">
+                <div class="product-detail-container animate-fadeIn">
+                    <h1 class="product-title" id="productName"></h1>
+                    <p class="product-title-urdu" id="productNameUrdu"></p>
+                    
+                    <div class="product-price" id="productPrice"></div>
+                    
+                    <div class="product-meta">
+                        <div class="meta-item">
+                            <i class="bi bi-geo-alt"></i>
+                            <span><strong>مقام | Location:</strong> <span id="productLocation"></span></span>
+                        </div>
+                        <div class="meta-item">
+                            <i class="bi bi-calendar"></i>
+                            <span><strong>فصل کا وقت | Harvest Date:</strong> <span id="productHarvest"></span></span>
+                        </div>
+                        <div class="meta-item">
+                            <i class="bi bi-shield-check"></i>
+                            <span><strong>تازگی | Freshness:</strong> Farm Fresh - تازہ</span>
+                        </div>
+                        <div class="meta-item">
+                            <i class="bi bi-truck"></i>
+                            <span><strong>ڈیلیوری | Delivery:</strong> 1-2 دن | 1-2 Days</span>
+                        </div>
+                    </div>
+                    
+                    <div class="product-description" id="productDescription">
+                    </div>
+                    
+                    <div class="quantity-selector">
+                        <span class="quantity-label">مقدار | Quantity:</span>
+                        <div class="quantity-controls">
+                            <button class="quantity-btn" onclick="decreaseQuantity()">-</button>
+                            <input type="number" class="quantity-input" id="quantityInput" value="1" min="1" max="100">
+                            <button class="quantity-btn" onclick="increaseQuantity()">+</button>
+                        </div>
+                    </div>
+                    
+                    <button class="btn-add-to-cart" onclick="addToCart()">
+                        <i class="bi bi-cart-plus me-2"></i>
+                        کارٹ میں شامل کریں | Add to Cart
+                    </button>
+                    
+                    <a href="agribid-shop.html" class="btn-back">
+                        <i class="bi bi-arrow-left me-2"></i>
+                        واپس دکان پر | Back to Store
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Seller Information -->
+        <div class="row">
+            <div class="col-12">
+                <div class="seller-info animate-fadeIn">
+                    <h3 class="mb-4">فروخت کنندہ کی معلومات | Seller Information</h3>
+                    <div class="row align-items-center">
+                        <div class="col-md-2 text-center mb-3">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&h=150&fit=crop&crop=face" 
+                                 alt="Seller" class="seller-avatar">
+                        </div>
+                        <div class="col-md-10">
+                            <h4 class="seller-name" id="sellerName"></h4>
+                            <div class="seller-rating">
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-half"></i>
+                                4.8 (127 جائزے | reviews)
+                            </div>
+                            <p class="mb-2"><strong>تجربہ | Experience:</strong> 15+ سال | years</p>
+                            <p class="mb-2"><strong>خصوصیت | Speciality:</strong> عضویہ زراعت | Organic Farming</p>
+                            <p class="mb-0"><strong>پیداوار کا علاقہ | Production Area:</strong> 50+ Acres</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        let currentProduct = null;
+        let cart = [];
+
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', function() {
+            loadProductData();
+            loadCartData();
+            updateCartUI();
+        });
+
+        function loadProductData() {
+            const productData = localStorage.getItem('selectedProduct');
+            if (productData) {
+                currentProduct = JSON.parse(productData);
+                displayProduct(currentProduct);
+            } else {
+                // Redirect back to shop if no product data
+                window.location.href = 'agribid-shop.html';
+            }
+        }
+
+        function loadCartData() {
+            const cartData = localStorage.getItem('cartData');
+            if (cartData) {
+                cart = JSON.parse(cartData);
+            }
+        }
+
+        function displayProduct(product) {
+            document.getElementById('productImage').src = product.image;
+            document.getElementById('productName').textContent = product.name;
+            document.getElementById('productNameUrdu').textContent = product.nameUrdu;
+            document.getElementById('productPrice').textContent = `PKR ${product.price} / ${product.unit}`;
+            document.getElementById('productLocation').textContent = product.location;
+            document.getElementById('productHarvest').textContent = product.harvest;
+            document.getElementById('productDescription').textContent = product.description;
+            document.getElementById('sellerName').textContent = product.seller;
+            document.getElementById('breadcrumbProduct').textContent = product.name;
+            
+            // Update page title
+            document.title = `${product.name} - Agribid`;
+        }
+
+        function increaseQuantity() {
+            const input = document.getElementById('quantityInput');
+            const currentValue = parseInt(input.value);
+            if (currentValue < 100) {
+                input.value = currentValue + 1;
+            }
+        }
+
+        function decreaseQuantity() {
+            const input = document.getElementById('quantityInput');
+            const currentValue = parseInt(input.value);
+            if (currentValue > 1) {
+                input.value = currentValue - 1;
+            }
+        }
+
+        function addToCart() {
+            const quantity = parseInt(document.getElementById('quantityInput').value);
+            const existingItem = cart.find(item => item.id === currentProduct.id);
+
+            if (existingItem) {
+                existingItem.quantity += quantity;
+            } else {
+                cart.push({
+                    ...currentProduct,
+                    quantity: quantity
+                });
+            }
+
+            // Update localStorage
+            localStorage.setItem('cartData', JSON.stringify(cart));
+            
+            updateCartUI();
+            showAddToCartFeedback(currentProduct.name, quantity);
+        }
+
+        function updateCartUI() {
+            const cartBadge = document.getElementById('cartBadge');
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+
+            if (totalItems > 0) {
+                cartBadge.style.display = 'flex';
+                cartBadge.textContent = totalItems;
+            } else {
+                cartBadge.style.display = 'none';
+            }
+        }
+
+        function showAddToCartFeedback(productName, quantity) {
+            // Create a temporary notification
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: #28a745;
+                color: white;
+                padding: 1rem 1.5rem;
+                border-radius: 8px;
+                box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+                z-index: 9999;
+                transform: translateX(100%);
+                transition: transform 0.3s ease;
+                max-width: 300px;
+            `;
+            notification.innerHTML = `
+                <i class="bi bi-check-circle me-2"></i>
+                ${quantity} x ${productName}<br>
+                <small>کارٹ میں شامل ہو گیا | Added to cart</small>
+            `;
+
+            document.body.appendChild(notification);
+
+            // Animate in
+            setTimeout(() => {
+                notification.style.transform = 'translateX(0)';
+            }, 100);
+
+            // Remove after 3 seconds
+            setTimeout(() => {
+                notification.style.transform = 'translateX(100%)';
+                setTimeout(() => {
+                    document.body.removeChild(notification);
+                }, 300);
+            }, 3000);
+        }
+
+        function goToCheckout() {
+            if (cart.length > 0) {
+                localStorage.setItem('cartData', JSON.stringify(cart));
+                window.location.href = 'agribid-checkout.html';
+            } else {
+                alert('آپ کا کارٹ خالی ہے | Your cart is empty');
+            }
+        }
+    </script>
+</body>
+</html>

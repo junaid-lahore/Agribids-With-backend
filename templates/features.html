@@ -1,0 +1,1249 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-en="Features - AgriBids" data-ur="خدمات - AgriBids" data-pn="ਸੇਵਾਵਾਂ - AgriBids" data-sd="خدمتون - AgriBids">Features - AgriBids</title>
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../css/styles.css">
+
+    <!-- Font for Urdu Support -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Urdu:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Language Switcher -->
+    <div class="language-switcher">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 text-end py-2">
+                    <div class="dropdown">
+                        <button class="btn btn-sm btn-outline-success dropdown-toggle" type="button" id="languageDropdown" data-bs-toggle="dropdown">
+                            <i class="bi bi-translate"></i> English
+                        </button>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="#" onclick="changeLanguage('en')">English</a></li>
+                            <li><a class="dropdown-item" href="#" onclick="changeLanguage('ur')">اردو</a></li>
+                            <li><a class="dropdown-item" href="#" onclick="changeLanguage('pn')">ਪੰਜਾਬੀ</a></li>
+                            <li><a class="dropdown-item" href="#" onclick="changeLanguage('sd')">سنڌي</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold text-success" href="../index.html">
+                <i class="bi bi-leaf-fill me-2"></i>AgriBids
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="../index.html" data-en="Home" data-ur="ہوم" data-pn="ਘਰ" data-sd="گھر">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="features.html" data-en="Features" data-ur="خدمات" data-pn="ਸੇਵਾਵਾਂ" data-sd="خدمتون">Features</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="user-types.html" data-en="For Users" data-ur="صارفین کے لیے" data-pn="ਵਰਤਣ ਵਾਲਿਆਂ ਲਈ" data-sd="استعمال ڪندڙن لاءِ">For Users</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="advanced-tools.html" data-en="AI Tools" data-ur="AI ٹولز" data-pn="AI ਟੂਲਸ" data-sd="AI اوزار">AI Tools</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="crowdfunding.html" data-en="Invest" data-ur="سرمایہ کاری" data-pn="ਨਿਵੇਸ਼" data-sd="سيڙپڪاري">Invest</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link btn btn-success text-white px-3 ms-2" href="farmer-dashboard.html" data-en="Login" data-ur="لاگ ان" data-pn="ਲਾਗਇਨ" data-sd="لاگ ان">Login</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Farmer Features Hero Section -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <div class="row text-center">
+                <div class="col-12">
+                    <h1 class="display-4 fw-bold text-success mb-4"
+                        data-en="AgriBids ، What is it for farmers, and why is it important?"
+                        data-ur="AgriBids ، یہ کسانوں کے لیے کیا ہے، اور یہ کیوں اہم ہے؟"
+                        data-pn="AgriBids ، ਇਹ ਕਿਸਾਨਾਂ ਲਈ ਕੀ ਹੈ, ਅਤੇ ਇਹ ਕਿਉਂ ਮਹੱਤਵਪੂਰਣ ਹੈ?"
+                        data-sd="AgriBids ، اهو هارين لاءِ ڇا آهي، ۽ اهو ڇو اهم آهي؟">
+                        AgriBids ، What is it for farmers, and why is it important?
+                    </h1>
+                    <p class="lead text-muted mb-5"
+                       data-en="Discover how AgriBids revolutionizes farming through technology, transparency, and direct market access"
+                       data-ur="دریافت کریں کہ AgriBids ٹیکنالوجی، شفافیت اور براہ راست مارکیٹ رسائی کے ذریعے کاشتکاری میں انقلاب کیسے لاتا ہے"
+                       data-pn="ਪਤਾ ਕਰੋ ਕਿ AgriBids ਤਕਨਾਲੋਜੀ, ਪਾਰਦਰਸ਼ਤਾ ਅਤੇ ਸਿੱਧੀ ਮਾਰਕੀਟ ਪਹੁੰਚ ਰਾਹੀਂ ਖੇਤੀਬਾੜੀ ਵਿੱਚ ਕਿਵੇਂ ਕ੍ਰਾਂਤੀ ਲਿਆਉਂਦਾ ਹੈ"
+                       data-sd="دريافت ڪريو ته AgriBids ٽيڪنالاجي، شفافيت ۽ سڌي مارڪيٽ رسائي ذريعي زراعت ۾ ڪيئن انقلاب آڻيندو آهي">
+                        Discover how AgriBids revolutionizes farming through technology, transparency, and direct market access
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 1: What Are We Offering to Farmers? -->
+    <section class="py-5">
+        <div class="container">
+            <div class="row mb-5">
+                <div class="col-12 text-center">
+                    <h2 class="fw-bold text-success mb-4">
+                        <span class="badge bg-success rounded-pill me-3">1️⃣</span>
+                        <span data-en="What Are We Offering to Farmers?"
+                              data-ur="ہم کسانوں کو کیا پیش کر رہے ہیں؟"
+                              data-pn="ਅਸੀਂ ਕਿਸਾਨਾਂ ਨੂੰ ਕੀ ਪੇਸ਼ ਕਰ ਰਹੇ ਹਾਂ?"
+                              data-sd="اسان هارين کي ڇا پيش ڪري رهيا آهيون؟">
+                            What Are We Offering to Farmers?
+                        </span>
+                    </h2>
+                </div>
+            </div>
+
+            <div class="row g-4">
+                <!-- Direct Connection Card -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="card feature-card h-100 border-0 shadow-sm">
+                        <div class="card-body text-center p-4">
+                            <div class="feature-icon mb-3">
+                                <i class="bi bi-people-fill text-success" style="font-size: 3rem;"></i>
+                            </div>
+                            <h5 class="card-title fw-bold"
+                                data-en="Direct Connection"
+                                data-ur="براہ راست رابطہ"
+                                data-pn="ਸਿੱਧਾ ਸੰਪਰਕ"
+                                data-sd="سڌو رابطو">
+                                Direct Connection
+                            </h5>
+                            <p class="card-text"
+                               data-en="Connect directly with buyers without middlemen. Keep 100% of your profits."
+                               data-ur="بیچولیوں کے بغیر براہ راست خریداروں سے جڑیں۔ اپنے 100% منافع کو برقرار رکھیں۔"
+                               data-pn="ਵਿਚੋਲਿਆਂ ਤੋਂ ਬਿਨਾਂ ਸਿੱਧੇ ਖਰੀਦਦਾਰਾਂ ਨਾਲ ਜੁੜੋ। ਆਪਣੇ 100% ਮੁਨਾਫੇ ਨੂੰ ਬਰਕਰਾਰ ਰੱਖੋ।"
+                               data-sd="وچولين کان بغير سڌو خريدارن سان ڳنڍيو. پنهنجو 100% نفعو برقرار رکو.">
+                                Connect directly with buyers without middlemen. Keep 100% of your profits.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Crop Upload Card -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="card feature-card h-100 border-0 shadow-sm">
+                        <div class="card-body text-center p-4">
+                            <div class="feature-icon mb-3">
+                                <i class="bi bi-camera-fill text-success" style="font-size: 3rem;"></i>
+                            </div>
+                            <h5 class="card-title fw-bold"
+                                data-en="Photo & Video Upload"
+                                data-ur="تصویر اور ویڈیو اپ لوڈ"
+                                data-pn="ਫੋਟੋ ਅਤੇ ਵੀਡੀਓ ਅਪਲੋਡ"
+                                data-sd="تصوير ۽ وڊيو اپ لوڊ">
+                                Photo & Video Upload
+                            </h5>
+                            <p class="card-text"
+                               data-en="Upload photos and videos of your crops to attract better buyers and get fair prices."
+                               data-ur="بہتر خریدار اور منصفانہ قیمتوں کے لیے اپنی فصلوں کی تصاویر اور ویڈیوز اپ لوڈ کریں۔"
+                               data-pn="ਬਿ���ਤਰ ਖਰੀਦਦਾਰ ਅਤੇ ਉਚਿਤ ਕੀਮਤਾਂ ਲਈ ਆਪਣੀਆਂ ਫਸਲਾਂ ਦੀਆਂ ਤਸਵੀਰਾਂ ਅਤੇ ਵੀਡੀਓ ਅਪਲੋਡ ਕਰੋ।"
+                               data-sd="بهتر خريدار ۽ منصفانه قيمتن لاءِ پنهنجي فصلن جون تصويرون ۽ وڊيوز اپ لوڊ ڪريو.">
+                                Upload photos and videos of your crops to attract better buyers and get fair prices.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Real-time Offers Card -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="card feature-card h-100 border-0 shadow-sm">
+                        <div class="card-body text-center p-4">
+                            <div class="feature-icon mb-3">
+                                <i class="bi bi-whatsapp text-success" style="font-size: 3rem;"></i>
+                            </div>
+                            <h5 class="card-title fw-bold"
+                                data-en="SMS & WhatsApp Alerts"
+                                data-ur="SMS اور WhatsApp الرٹس"
+                                data-pn="SMS ਅਤੇ WhatsApp ਅਲਰਟ"
+                                data-sd="SMS ۽ WhatsApp الرٽس">
+                                SMS & WhatsApp Alerts
+                            </h5>
+                            <p class="card-text"
+                               data-en="Get instant notifications for new offers, price changes, and market updates."
+                               data-ur="نئی پیشکشوں، قیمتوں کی تبدیلیوں اور مارکیٹ اپڈیٹس کے لیے فوری اطلاعات حاصل کریں۔"
+                               data-pn="ਨਵੀਆਂ ਪੇਸ਼ਕਸ਼ਾਂ, ਕੀਮਤਾਂ ਵਿੱਚ ਤਬਦੀਲੀਆਂ ਅਤੇ ਮਾਰਕੀਟ ਅਪਡੇਟਾਂ ਲਈ ਤੁਰੰਤ ਸੂਚਨਾਵਾਂ ਪ੍ਰਾਪਤ ਕਰੋ।"
+                               data-sd="نيون پيشڪشن، قيمتن ۾ تبديلين ۽ مارڪيٽ اپڊيٽس لاءِ فوري اطلاع حاصل ڪريو.">
+                                Get instant notifications for new offers, price changes, and market updates.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Buy Now Pay Later Card -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="card feature-card h-100 border-0 shadow-sm">
+                        <div class="card-body text-center p-4">
+                            <div class="feature-icon mb-3">
+                                <i class="bi bi-credit-card-fill text-success" style="font-size: 3rem;"></i>
+                            </div>
+                            <h5 class="card-title fw-bold"
+                                data-en="Buy Now Pay Later"
+                                data-ur="ابھی خریدیں بعد میں ادائیگی کریں"
+                                data-pn="ਹੁਣੇ ਖਰੀਦੋ ਬਾਅਦ ਵਿੱਚ ਭੁਗਤਾਨ ਕਰੋ"
+                                data-sd="هاڻي خريد ڪريو بعد ۾ ادائيگي ڪريو">
+                                Buy Now Pay Later
+                            </h5>
+                            <p class="card-text"
+                               data-en="Purchase farming supplies and equipment with flexible payment options."
+                               data-ur="لچکدار ادائیگی کے اختیارات ک�� ساتھ کاشتکاری کی ��راہمی اور آلات خریدیں۔"
+                               data-pn="ਲਚਕਦਾਰ ਭੁਗਤਾਨ ਵਿਕਲਪਾਂ ਦੇ ਨਾਲ ਖੇਤੀਬਾੜੀ ਦੀ ਸਪਲਾਈ ਅਤੇ ਉਪਕਰਣ ਖਰੀਦੋ।"
+                               data-sd="لچڪدار ادائيگي جي اختيارن سان زراعتي سامان ۽ اوزار خريد ڪريو.">
+                                Purchase farming supplies and equipment with flexible payment options.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Crop Monitoring Card -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="card feature-card h-100 border-0 shadow-sm">
+                        <div class="card-body text-center p-4">
+                            <div class="feature-icon mb-3">
+                                <i class="bi bi-graph-up-arrow text-success" style="font-size: 3rem;"></i>
+                            </div>
+                            <h5 class="card-title fw-bold"
+                                data-en="Crop Monitoring"
+                                data-ur="فصل کی نگرانی"
+                                data-pn="ਫਸਲ ਦ��� ਨਿਗਰਾਨੀ"
+                                data-sd="فصل جي نگراني">
+                                Crop Monitoring
+                            </h5>
+                            <p class="card-text"
+                               data-en="Track your crops with AI-powered insights and get weather alerts."
+                               data-ur="AI پر مبنی بصیرت کے ساتھ اپنی فصلوں کو ٹریک کریں اور موسمی الرٹس حاصل کریں۔"
+                               data-pn="AI ਅਧਾਰਿਤ ਸੂਝ ਨਾਲ ਆਪਣੀਆਂ ਫਸਲਾਂ ਨੂੰ ਟ੍ਰੈਕ ਕਰੋ ਅਤੇ ਮੌਸਮੀ ਅਲਰਟ ਪ੍ਰਾਪਤ ਕਰੋ।"
+                               data-sd="AI جي بنياد تي بصيرت سان پنهنجي فصلن کي ٽريڪ ڪريو ۽ موسمي الرٽس حاصل ڪريو.">
+                                Track your crops with AI-powered insights and get weather alerts.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Takaful Insurance Card -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="card feature-card h-100 border-0 shadow-sm">
+                        <div class="card-body text-center p-4">
+                            <div class="feature-icon mb-3">
+                                <i class="bi bi-shield-fill-check text-success" style="font-size: 3rem;"></i>
+                            </div>
+                            <h5 class="card-title fw-bold"
+                                data-en="Takaful Insurance"
+                                data-ur="تکافل انشورنس"
+                                data-pn="ਤਕਾਫੁਲ ਬੀਮਾ"
+                                data-sd="تڪافل انشورنس">
+                                Takaful Insurance
+                            </h5>
+                            <p class="card-text"
+                               data-en="Protect your crops with Islamic insurance against natural disasters."
+                               data-ur="قدرتی آفات کے خلاف اسلامی انشورنس کے ساتھ اپنی فصلوں کی حفاظت کریں۔"
+                               data-pn="ਕੁਦਰਤੀ ਆਫਤਾਂ ਦੇ ਵਿਰੁੱਧ ਇਸਲਾਮੀ ਬੀਮੇ ਨਾਲ ਆਪਣੀਆਂ ਫਸਲਾਂ ਦੀ ਸੁਰੱਖਿਆ ਕਰੋ।"
+                               data-sd="قدرتي آفتن جي خلاف اسلامي انشورنس سان پنهنجي فصلن جي حفاظت ڪريو.">
+                                Protect your crops with Islamic insurance against natural disasters.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Education Sponsorship Card -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="card feature-card h-100 border-0 shadow-sm">
+                        <div class="card-body text-center p-4">
+                            <div class="feature-icon mb-3">
+                                <i class="bi bi-mortarboard-fill text-success" style="font-size: 3rem;"></i>
+                            </div>
+                            <h5 class="card-title fw-bold"
+                                data-en="Education Sponsorship"
+                                data-ur="تعلیمی کفالت"
+                                data-pn="ਸਿੱਖਿਆ ਸਪਾਂਸਰਸ਼ਿਪ"
+                                data-sd="تعليمي کفالت">
+                                Education Sponsorship
+                            </h5>
+                            <p class="card-text"
+                               data-en="Get education sponsorship programs for your children's future."
+                               data-ur="اپنے بچوں کے مستقبل کے لیے تعلیمی کفالت ک�� پروگرام حاصل کریں۔"
+                               data-pn="ਆਪਣੇ ਬੱਚਿਆਂ ਦੇ ਭਵਿੱਖ ਲਈ ਸਿੱਖਿਆ ਸਪਾਂਸਰਸ਼ਿਪ ਪ੍ਰੋਗਰਾਮ ਪ੍ਰਾਪਤ ਕਰੋ।"
+                               data-sd="پنهنجي ٻارن جي مستقبل لاءِ تعليمي کفالت جا پروگرام حاصل ڪريو.">
+                                Get education sponsorship programs for your children's future.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sales History Card -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="card feature-card h-100 border-0 shadow-sm">
+                        <div class="card-body text-center p-4">
+                            <div class="feature-icon mb-3">
+                                <i class="bi bi-graph-up text-success" style="font-size: 3rem;"></i>
+                            </div>
+                            <h5 class="card-title fw-bold"
+                                data-en="Sales History & Analytics"
+                                data-ur="فروخت کی تاریخ اور تجزیات"
+                                data-pn="ਵਿਕਰੀ ਇਤਿਹਾਸ ਅਤੇ ਵ���ਸ਼ਲੇਸ਼ਣ"
+                                data-sd="وڪرو جي تاريخ ۽ تجزياتي">
+                                Sales History & Analytics
+                            </h5>
+                            <p class="card-text"
+                               data-en="Track all your sales with complete transparency and detailed analytics."
+                               data-ur="مکمل شفافیت اور تفصیلی تجزیات کے ساتھ اپنی تمام فروخت کو ٹریک کریں۔"
+                               data-pn="ਪੂਰੀ ਪਾਰਦਰਸ਼ਤਾ ਅਤੇ ਵਿਸਤ੍ਰਿਤ ਵਿਸ਼ਲੇਸ਼ਣ ਨਾਲ ਆਪਣੀਆਂ ਸਾਰੀਆਂ ਵਿਕਰੀਆਂ ਨੂੰ ਟ੍ਰੈਕ ਕਰੋ।"
+                               data-sd="مڪمل شفافيت ۽ تفصيلي تجزين سان پنهنجي سموري وڪرو کي ٽريڪ ڪريو.">
+                                Track all your sales with complete transparency and detailed analytics.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 2: Why Should Farmers Use AgriBids? -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <div class="row mb-5">
+                <div class="col-12 text-center">
+                    <h2 class="fw-bold text-success mb-4">
+                        <span class="badge bg-success rounded-pill me-3">2️⃣</span>
+                        <span data-en="Why Should Farmers Use AgriBids?"
+                              data-ur="کسانوں کو AgriBids کیوں استعمال کرنا چاہیے؟"
+                              data-pn="ਕਿਸਾਨਾਂ ਨੂੰ AgriBids ਕਿਉਂ ਵਰਤਣਾ ਚਾਹੀਦਾ ਹੈ?"
+                              data-sd="هارين کي AgriBids ڇو استعمال ڪرڻ گهرجي؟">
+                            Why Should Farmers Use AgriBids?
+                        </span>
+                    </h2>
+                </div>
+            </div>
+
+            <div class="row g-4">
+                <!-- Transparent Rates -->
+                <div class="col-lg-6">
+                    <div class="card border-0 bg-white shadow-sm h-100">
+                        <div class="card-body p-4">
+                            <div class="d-flex align-items-start">
+                                <div class="me-4">
+                                    <div class="bg-success rounded-circle d-flex align-items-center justify-content-center" style="width: 60px; height: 60px;">
+                                        <i class="bi bi-shield-check text-white" style="font-size: 1.5rem;"></i>
+                                    </div>
+                                </div>
+                                <div>
+                                    <h4 class="fw-bold text-success mb-3"
+                                        data-en="Transparent Rates (No Cheating)"
+                                        data-ur="شفاف ریٹس (کوئی دھوکہ نہیں)"
+                                        data-pn="ਪਾਰਦਰਸ਼ੀ ਰੇਟ (ਕੋਈ ਧੋਖਾ ਨਹੀਂ)"
+                                        data-sd="شفاف قيمتون (ڪو فريب نه)">
+                                        Transparent Rates (No Cheating)
+                                    </h4>
+                                    <p class="text-muted mb-0"
+                                       data-en="All prices are displayed clearly with real-time market rates. No hidden costs or manipulation by middlemen."
+                                       data-ur="تمام قیمتیں حقیقی وقت کی مارکیٹ ریٹس کے ساتھ واضح طور پر دکھائی جاتی ہیں۔ بیچوالوں کی طرف سے کوئی چھپی ہوئی لاگت یا ہیرا پھیری نہیں۔"
+                                       data-pn="ਸਾਰੀਆਂ ਕੀਮਤਾਂ ਰੀਅਲ-ਟਾਈਮ ਮਾਰਕੀਟ ਰੇਟਾਂ ਨਾਲ ਸਪਸ਼ਟ ਰੂਪ ਵਿੱਚ ਦਿਖਾਈਆਂ ਜਾਂਦੀਆਂ ਹਨ। ਵਿਚੋਲਿਆਂ ਦੁਆਰਾ ਕੋਈ ਲੁਕੀ ਹੋਈ ਲਾਗਤ ਜਾਂ ਹੇਰਾਫੇਰੀ ਨਹੀਂ।"
+                                       data-sd="سڀ قيمتون واضح طور تي ڏيکاريل آهن حقيقي وقت جي مارڪيٽ ريٽن سان. وچولين جي طرفان ڪا لڪايل قيمت يا ڌانڌلي نه.">
+                                        All prices are displayed clearly with real-time market rates. No hidden costs or manipulation by middlemen.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Full Profit -->
+                <div class="col-lg-6">
+                    <div class="card border-0 bg-white shadow-sm h-100">
+                        <div class="card-body p-4">
+                            <div class="d-flex align-items-start">
+                                <div class="me-4">
+                                    <div class="bg-success rounded-circle d-flex align-items-center justify-content-center" style="width: 60px; height: 60px;">
+                                        <i class="bi bi-piggy-bank text-white" style="font-size: 1.5rem;"></i>
+                                    </div>
+                                </div>
+                                <div>
+                                    <h4 class="fw-bold text-success mb-3"
+                                        data-en="Full Profit to the Farmer"
+                                        data-ur="کسان کو مکمل منافع"
+                                        data-pn="ਕਿਸਾਨ ਨੂੰ ਪੂਰਾ ਮੁਨਾਫਾ"
+                                        data-sd="هاري کي مڪمل نفعو">
+                                        Full Profit to the Farmer
+                                    </h4>
+                                    <p class="text-muted mb-0"
+                                       data-en="Keep 100% of your earnings. No commissions or cuts taken by middlemen. Direct payment from buyer to farmer."
+                                       data-ur="اپنی 100% کمائی برقرار رکھیں۔ بیچوالوں کی طرف سے کوئی کمیشن یا کٹوتی نہیں۔ خریدار سے کسان تک براہ راست ادائیگی۔"
+                                       data-pn="ਆਪਣੀ 100% ��ਮਾਈ ਬਰਕਰਾਰ ਰੱਖੋ। ਵਿਚੋਲਿਆਂ ਦੁਆਰਾ ਕੋਈ ਕਮਿਸ਼ਨ ਜਾਂ ਕਟੌਤੀ ਨਹੀਂ। ਖਰੀਦਦਾਰ ਤੋਂ ਕਿਸਾਨ ਤੱਕ ਸਿੱਧਾ ਭੁਗਤਾਨ।"
+                                       data-sd="پنهنجي 100% ڪمائي برقرار رکو. وچولين جي طرفان ڪو ڪميشن يا ڪٽ نه. خريدار کان هاري تائين سڌي ادائيگي.">
+                                        Keep 100% of your earnings. No commissions or cuts taken by middlemen. Direct payment from buyer to farmer.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Local Language Support -->
+                <div class="col-lg-6">
+                    <div class="card border-0 bg-white shadow-sm h-100">
+                        <div class="card-body p-4">
+                            <div class="d-flex align-items-start">
+                                <div class="me-4">
+                                    <div class="bg-success rounded-circle d-flex align-items-center justify-content-center" style="width: 60px; height: 60px;">
+                                        <i class="bi bi-translate text-white" style="font-size: 1.5rem;"></i>
+                                    </div>
+                                </div>
+                                <div>
+                                    <h4 class="fw-bold text-success mb-3"
+                                        data-en="Local Language Support"
+                                        data-ur="مقامی زبان کی سپورٹ"
+                                        data-pn="ਸਥਾਨਕ ਭਾਸ���ਾ ਸਹਾਇਤਾ"
+                                        data-sd="مقامي ٻولي جي سهولت">
+                                        Local Language Support
+                                    </h4>
+                                    <p class="text-muted mb-0"
+                                       data-en="Complete support in Urdu, Punjabi, and Sindhi languages. Easy to understand and use for all farmers."
+                                       data-ur="اردو، پنجابی اور سندھی زبانوں میں مکمل سپورٹ۔ تمام کسانوں کے لیے سمجھنا اور استعمال کرنا آسان۔"
+                                       data-pn="ਉਰਦੂ, ਪੰਜਾਬੀ, ਅਤੇ ਸਿੰਧੀ ਭਾਸ਼ਾਵਾਂ ਵਿੱਚ ਪੂਰੀ ਸਹਾਇਤਾ। ਸਾਰੇ ਕਿਸਾਨਾਂ ਲਈ ਸਮਝਣਾ ਅਤੇ ਵਰਤਣਾ ਆਸਾਨ।"
+                                       data-sd="اردو، پنجابي، ۽ سنڌي ٻولين ۾ مڪمل سهولت. سڀني هارين لاءِ سمجهڻ ۽ استعمال ڪرڻ آسان.">
+                                        Complete support in Urdu, Punjabi, and Sindhi languages. Easy to understand and use for all farmers.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Voice/SMS Assistance -->
+                <div class="col-lg-6">
+                    <div class="card border-0 bg-white shadow-sm h-100">
+                        <div class="card-body p-4">
+                            <div class="d-flex align-items-start">
+                                <div class="me-4">
+                                    <div class="bg-success rounded-circle d-flex align-items-center justify-content-center" style="width: 60px; height: 60px;">
+                                        <i class="bi bi-telephone text-white" style="font-size: 1.5rem;"></i>
+                                    </div>
+                                </div>
+                                <div>
+                                    <h4 class="fw-bold text-success mb-3"
+                                        data-en="Voice & SMS Assistance"
+                                        data-ur="آواز اور SMS مدد"
+                                        data-pn="ਆਵਾਜ਼ ਅਤੇ SMS ਸਹਾਇਤਾ"
+                                        data-sd="آواز ۽ SMS مدد">
+                                        Voice & SMS Assistance
+                                    </h4>
+                                    <p class="text-muted mb-0"
+                                       data-en="Get help through voice calls and SMS in your local language. 24/7 customer support available."
+                                       data-ur="اپنی مقامی زبان میں آواز کالز اور SMS کے ذریعے مدد حاصل کریں۔ 24/7 کسٹمر سپورٹ دستیاب ہے۔"
+                                       data-pn="ਆਪਣੀ ਸਥਾਨਕ ਭਾਸ਼ਾ ਵਿੱਚ ਵੌਇਸ ਕਾਲਾਂ ਅਤੇ SMS ਰਾਹੀਂ ਮਦਦ ਪ੍ਰਾਪਤ ਕਰੋ। 24/7 ਗਾਹਕ ਸਹਾਇਤਾ ਉਪਲਬਧ ਹੈ।"
+                                       data-sd="پنهنجي مقامي ٻولي ۾ آواز ڪالز ۽ SMS ذريعي مدد حاصل ڪريو. 24/7 ڪسٽمر سپورٽ موجود آهي.">
+                                        Get help through voice calls and SMS in your local language. 24/7 customer support available.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Secure System -->
+                <div class="col-12">
+                    <div class="card border-0 bg-success text-white shadow-sm">
+                        <div class="card-body p-4 text-center">
+                            <div class="mb-3">
+                                <i class="bi bi-shield-lock-fill" style="font-size: 3rem;"></i>
+                            </div>
+                            <h3 class="fw-bold mb-3"
+                                data-en="Secure & Verified System"
+                                data-ur="محفوظ اور تصدیق شدہ سسٹم"
+                                data-pn="ਸੁਰੱਖਿਤ ਅਤੇ ਪ੍ਰਮਾਣਿਤ ਸਿਸਟਮ"
+                                data-sd="محفوظ ۽ تصديق ٿيل نظام">
+                                Secure & Verified System
+                            </h3>
+                            <p class="lead mb-0"
+                               data-en="All buyers are verified, payments are secured, and your data is protected with bank-level security."
+                               data-ur="تمام خریدار تصدیق شدہ ہیں، ادائیگیاں محفوظ ہیں، اور آپ کا ڈیٹا بینک لیول سیکیورٹی کے ساتھ محفوظ ہے۔"
+                               data-pn="ਸਾਰੇ ਖਰੀਦਦਾਰ ਪ੍ਰਮਾਣਿਤ ਹਨ, ਭੁਗਤਾਨ ਸੁਰੱਖਿਅਤ ਹਨ, ਅਤੇ ਤੁਹਾਡਾ ਡੇਟਾ ਬੈਂਕ-ਪੱਧਰੀ ਸੁਰੱਖਿਆ ਨਾਲ ਸੁਰੱਖਿਅਤ ਹੈ।"
+                               data-sd="سڀ خريدار تصديق ٿيل آهن، ادائيگيون محفوظ آهن، ۽ توهان جي ڊيٽا بينڪ سطح جي سيڪيورٽي سان محفوظ آهي.">
+                                All buyers are verified, payments are secured, and your data is protected with bank-level security.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 3: Comparison Table -->
+    <section class="py-5">
+        <div class="container">
+            <div class="row mb-5">
+                <div class="col-12 text-center">
+                    <h2 class="fw-bold text-success mb-4">
+                        <span class="badge bg-success rounded-pill me-3">3️⃣</span>
+                        <span data-en="How Is AgriBids Different From Traditional Deals?"
+                              data-ur="AgriBids روایتی سودوں سے کیسے مختلف ہے؟"
+                              data-pn="AgriBids ਰਵਾਇਤੀ ਸੌਦਿਆਂ ਤੋਂ ਕਿਵੇਂ ਵੱਖਰਾ ਹੈ?"
+                              data-sd="AgriBids روايتي ڊيلن کان ڪيئن مختلف آهي؟">
+                            How Is AgriBids Different From Traditional Deals?
+                        </span>
+                    </h2>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-12">
+                    <div class="table-responsive">
+                        <table class="table table-bordered table-lg shadow-sm">
+                            <thead>
+                                <tr>
+                                    <th class="bg-danger text-white text-center py-4" style="width: 50%;">
+                                        <h4 class="mb-0 fw-bold"
+                                            data-en="❌ Old System (Mandi + Arthi)"
+                                            data-ur="❌ پرانا نظام (منڈی + آڑھتی)"
+                                            data-pn="❌ ਪੁਰਾਣਾ ਸਿਸਟਮ (ਮੰਡੀ + ਅੜਤੀ)"
+                                            data-sd="❌ پراڻو نظام (منڊي + آڙتي)">
+                                            ❌ Old System (Mandi + Arthi)
+                                        </h4>
+                                    </th>
+                                    <th class="bg-success text-white text-center py-4" style="width: 50%;">
+                                        <h4 class="mb-0 fw-bold"
+                                            data-en="✅ AgriBids System"
+                                            data-ur="✅ AgriBids سسٹم"
+                                            data-pn="✅ AgriBids ਸਿਸਟਮ"
+                                            data-sd="✅ AgriBids سسٽم">
+                                            ✅ AgriBids System
+                                        </h4>
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Pricing Control -->
+                                <tr>
+                                    <td class="p-4">
+                                        <div class="d-flex align-items-center">
+                                            <i class="bi bi-x-circle-fill text-danger me-3" style="font-size: 1.5rem;"></i>
+                                            <div>
+                                                <h6 class="fw-bold mb-1"
+                                                    data-en="Arthi Controls Prices"
+                                                    data-ur="آڑھتی قیمتوں کو کنٹرول کرتا ہے"
+                                                    data-pn="ਅੜਤੀ ਕੀਮਤਾਂ ਨੂੰ ਕੰਟਰੋਲ ਕਰਦਾ ਹੈ"
+                                                    data-sd="آڙتي قيمتن کي ڪنٽرول ڪري ٿو">
+                                                    Arthi Controls Prices
+                                                </h6>
+                                                <small class="text-muted"
+                                                       data-en="Farmers have no say in pricing"
+                                                       data-ur="کسانوں کا قیمت طے کرنے میں کوئی کردار نہیں"
+                                                       data-pn="ਕਿਸਾਨਾਂ ਦਾ ਕੀਮਤ ਨਿਰਧਾਰਣ ਵਿੱਚ ਕੋਈ ਕਹਿਣਾ ਨਹੀਂ"
+                                                       data-sd="هارين جو قيمت مقرر ڪرڻ ۾ ڪو ڪردار ناهي">
+                                                    Farmers have no say in pricing
+                                                </small>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="p-4">
+                                        <div class="d-flex align-items-center">
+                                            <i class="bi bi-check-circle-fill text-success me-3" style="font-size: 1.5rem;"></i>
+                                            <div>
+                                                <h6 class="fw-bold mb-1"
+                                                    data-en="Farmer Sets Own Price"
+                                                    data-ur="کسان اپنی قیمت مقرر کرتا ہے"
+                                                    data-pn="ਕਿਸਾਨ ਆਪਣੀ ਕੀਮਤ ਨਿਰਧਾਰਿਤ ਕਰਦਾ ਹੈ"
+                                                    data-sd="هاري پنهنجي قيمت مقرر ڪري ٿو">
+                                                    Farmer Sets Own Price
+                                                </h6>
+                                                <small class="text-muted"
+                                                       data-en="Complete control over pricing decisions"
+                                                       data-ur="قیمت کے فیصلوں پر مکمل کنٹرول"
+                                                       data-pn="ਕੀਮਤ ਦੇ ਫੈਸਲਿਆਂ ਉੱਤੇ ਪੂਰਾ ਨਿਯੰਤਰਣ"
+                                                       data-sd="قيمتي فيصلن تي مڪمل ڪنٽرول">
+                                                    Complete control over pricing decisions
+                                                </small>
+                                            </div>
+                                        </div>
+                                    </td>
+                                </tr>
+
+                                <!-- Payment Timing -->
+                                <tr class="bg-light">
+                                    <td class="p-4">
+                                        <div class="d-flex align-items-center">
+                                            <i class="bi bi-x-circle-fill text-danger me-3" style="font-size: 1.5rem;"></i>
+                                            <div>
+                                                <h6 class="fw-bold mb-1"
+                                                    data-en="Payment Delays (30-90 days)"
+                                                    data-ur="ادائیگی میں تاخیر (30-90 دن)"
+                                                    data-pn="ਭੁਗਤਾਨ ਵਿੱਚ ਦੇਰੀ (30-90 ਦਿਨ)"
+                                                    data-sd="ادائيگي ۾ دير (30-90 ڏينهن)">
+                                                    Payment Delays (30-90 days)
+                                                </h6>
+                                                <small class="text-muted"
+                                                       data-en="Wait months for your money"
+                                                       data-ur="اپنے پیسے کے لیے مہینوں انتظار کریں"
+                                                       data-pn="ਆਪਣੇ ਪੈਸੇ ਲਈ ਮਹੀਨਿਆਂ ਦੀ ਉਡੀਕ ਕਰੋ"
+                                                       data-sd="پنهنجي پئسي لاءِ مهينا انتظار ڪريو">
+                                                    Wait months for your money
+                                                </small>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="p-4">
+                                        <div class="d-flex align-items-center">
+                                            <i class="bi bi-check-circle-fill text-success me-3" style="font-size: 1.5rem;"></i>
+                                            <div>
+                                                <h6 class="fw-bold mb-1"
+                                                    data-en="Instant Payment"
+                                                    data-ur="فوری ادائیگی"
+                                                    data-pn="ਤੁਰੰਤ ਭੁਗਤਾਨ"
+                                                    data-sd="فوري ادائيگي">
+                                                    Instant Payment
+                                                </h6>
+                                                <small class="text-muted"
+                                                       data-en="Get paid immediately after sale"
+                                                       data-ur="فروخت کے فوراً بعد پیسے حاصل کریں"
+                                                       data-pn="ਵਿਕਰੀ ਦੇ ਤੁਰੰਤ ਬਾਅਦ ਭੁਗਤਾਨ ਪ੍ਰਾਪਤ ਕਰੋ"
+                                                       data-sd="وڪرو کان فوري پوءِ پئسا حاصل ڪريو">
+                                                    Get paid immediately after sale
+                                                </small>
+                                            </div>
+                                        </div>
+                                    </td>
+                                </tr>
+
+                                <!-- Commission -->
+                                <tr>
+                                    <td class="p-4">
+                                        <div class="d-flex align-items-center">
+                                            <i class="bi bi-x-circle-fill text-danger me-3" style="font-size: 1.5rem;"></i>
+                                            <div>
+                                                <h6 class="fw-bold mb-1"
+                                                    data-en="High Commission (10-30%)"
+                                                    data-ur="زیادہ کمیشن (10-30%)"
+                                                    data-pn="ਉੱਚ ਕਮਿਸ਼ਨ (10-30%)"
+                                                    data-sd="وڌيڪ ڪميشن (10-30%)">
+                                                    High Commission (10-30%)
+                                                </h6>
+                                                <small class="text-muted"
+                                                       data-en="Large portion goes to middlemen"
+                                                       data-ur="بڑا حصہ بیچولوں کو جاتا ہے"
+                                                       data-pn="ਵੱਡਾ ਹ���ੱਸਾ ਵਿਚੋਲਿਆਂ ਨੂੰ ਜਾਂਦਾ ਹੈ"
+                                                       data-sd="وڏو حصو وچولين کي وڃي ٿو">
+                                                    Large portion goes to middlemen
+                                                </small>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="p-4">
+                                        <div class="d-flex align-items-center">
+                                            <i class="bi bi-check-circle-fill text-success me-3" style="font-size: 1.5rem;"></i>
+                                            <div>
+                                                <h6 class="fw-bold mb-1"
+                                                    data-en="Zero Commission"
+                                                    data-ur="صفر کمیشن"
+                                                    data-pn="ਜ਼ੀਰੋ ਕਮਿਸ਼ਨ"
+                                                    data-sd="صفر ڪميشن">
+                                                    Zero Commission
+                                                </h6>
+                                                <small class="text-muted"
+                                                       data-en="Keep 100% of your earnings"
+                                                       data-ur="اپنی 100% کمائی رکھیں"
+                                                       data-pn="ਆਪਣੀ 100% ਕਮਾਈ ਰੱਖੋ"
+                                                       data-sd="پنهنجي 100% ڪمائي رکو">
+                                                    Keep 100% of your earnings
+                                                </small>
+                                            </div>
+                                        </div>
+                                    </td>
+                                </tr>
+
+                                <!-- Support -->
+                                <tr class="bg-light">
+                                    <td class="p-4">
+                                        <div class="d-flex align-items-center">
+                                            <i class="bi bi-x-circle-fill text-danger me-3" style="font-size: 1.5rem;"></i>
+                                            <div>
+                                                <h6 class="fw-bold mb-1"
+                                                    data-en="No Technical Advice"
+                                                    data-ur="کوئی تکنیکی مشورہ نہیں"
+                                                    data-pn="ਕੋਈ ਤਕਨੀਕੀ ਸਲਾਹ ਨਹੀਂ"
+                                                    data-sd="ڪا ٽيڪنيڪل صلاح نه">
+                                                    No Technical Advice
+                                                </h6>
+                                                <small class="text-muted"
+                                                       data-en="Limited support for crop improvement"
+                                                       data-ur="فصل بہتری کے لیے محدود سپورٹ"
+                                                       data-pn="ਫਸਲ ਸੁਧਾਰ ਲਈ ਸੀਮਤ ਸਹਾਇਤਾ"
+                                                       data-sd="فصل بهتري لاءِ محدود سهولت">
+                                                    Limited support for crop improvement
+                                                </small>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="p-4">
+                                        <div class="d-flex align-items-center">
+                                            <i class="bi bi-check-circle-fill text-success me-3" style="font-size: 1.5rem;"></i>
+                                            <div>
+                                                <h6 class="fw-bold mb-1"
+                                                    data-en="AI Crop Assistance"
+                                                    data-ur="AI فصل مدد"
+                                                    data-pn="AI ਫਸਲ ਸਹਾਇਤਾ"
+                                                    data-sd="AI فصل مدد">
+                                                    AI Crop Assistance
+                                                </h6>
+                                                <small class="text-muted"
+                                                       data-en="Smart recommendations for better yields"
+                                                       data-ur="بہتر پیداوار کے لیے ذہین تجاویز"
+                                                       data-pn="ਬਿਹਤਰ ਉਪਜ ਲਈ ਸਮਾਰਟ ਸਿਫਾਰਸ਼ਾਂ"
+                                                       data-sd="بهتر پيداوار لاءِ سمارٽ سفارشون">
+                                                    Smart recommendations for better yields
+                                                </small>
+                                            </div>
+                                        </div>
+                                    </td>
+                                </tr>
+
+                                <!-- Record Keeping -->
+                                <tr>
+                                    <td class="p-4">
+                                        <div class="d-flex align-items-center">
+                                            <i class="bi bi-x-circle-fill text-danger me-3" style="font-size: 1.5rem;"></i>
+                                            <div>
+                                                <h6 class="fw-bold mb-1"
+                                                    data-en="No Sales History"
+                                                    data-ur="کوئی فروخت کی تاریخ نہیں"
+                                                    data-pn="ਕੋਈ ਵਿਕਰੀ ਇਤਿਹਾਸ ਨਹੀਂ"
+                                                    data-sd="ڪا وڪرو جي تاريخ نه">
+                                                    No Sales History
+                                                </h6>
+                                                <small class="text-muted"
+                                                       data-en="Paper-based records, easy to lose"
+                                                       data-ur="کاغذی ریکارڈ، آسانی سے کھو جاتے ہیں"
+                                                       data-pn="ਕਾਗਜ਼ੀ ਰਿਕਾਰਡ, ਆਸਾਨੀ ਨਾਲ ਗੁਆਚ ਜਾਂਦੇ ਹਨ"
+                                                       data-sd="ڪاغذي رڪارڊ، آسانيءَ سان گم ٿي ويندا آهن">
+                                                    Paper-based records, easy to lose
+                                                </small>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="p-4">
+                                        <div class="d-flex align-items-center">
+                                            <i class="bi bi-check-circle-fill text-success me-3" style="font-size: 1.5rem;"></i>
+                                            <div>
+                                                <h6 class="fw-bold mb-1"
+                                                    data-en="Complete Digital Records"
+                                                    data-ur="مکمل ڈیجیٹل ریکارڈ"
+                                                    data-pn="ਪੂਰੇ ਡਿਜੀਟਲ ਰਿਕਾਰਡ"
+                                                    data-sd="مڪمل ڊجيٽل رڪارڊ">
+                                                    Complete Digital Records
+                                                </h6>
+                                                <small class="text-muted"
+                                                       data-en="All transactions saved permanently"
+                                                       data-ur="تمام لین دین مستقل طور پر محفوظ"
+                                                       data-pn="ਸਾਰੇ ਲੈਣ-ਦੇਣ ਸਥਾਈ ਰੂਪ ਵਿੱਚ ਸੁਰੱਖਿਅਤ"
+                                                       data-sd="سڀ ٽرانزيڪشن مستقل طور محفوظ">
+                                                    All transactions saved permanently
+                                                </small>
+                                            </div>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Success Stories Section -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <div class="row mb-5">
+                <div class="col-12 text-center">
+                    <h2 class="fw-bold text-success mb-4">
+                        <span class="badge bg-success rounded-pill me-3">4️⃣</span>
+                        <span data-en="Success Stories from Our Farmers"
+                              data-ur="ہمارے کسانوں کی کامیابی کی کہانیاں"
+                              data-pn="ਸਾਡੇ ਕਿਸਾਨਾਂ ਦੀਆਂ ਸਫਲਤਾ ਦੀਆਂ ਕਹਾਣੀਆਂ"
+                              data-sd="اسان جي هارين جي ڪاميابي جون ڪهاڻيون">
+                            Success Stories from Our Farmers
+                        </span>
+                    </h2>
+                    <p class="lead text-muted mb-5"
+                       data-en="Real farmers sharing their experiences with AgriBids and how it transformed their farming business"
+                       data-ur="حقیقی کسان AgriBids کے ساتھ اپنے تجربات اور اس نے ان کے کاشتکاری کے کاروبار کو کیسے بدل دیا"
+                       data-pn="ਅਸਲੀ ਕਿਸਾਨ AgriBids ਨਾਲ ਆਪਣੇ ਤਜਰਬੇ ਸਾਂਝਾ ਕਰ ਰਹੇ ਹਨ ਅਤੇ ਇਸਨੇ ਉਨ੍ਹਾਂ ਦੇ ਖੇਤੀਬਾੜੀ ਕਾਰੋਬਾਰ ਨੂੰ ਕਿਵੇਂ ਬਦਲਿਆ"
+                       data-sd="حقيقي هاري AgriBids سان پنهنجا تجربا شيئر ڪري رهيا آهن ۽ ان سان سندن زراعتي ڪاروبار ڪيئن بدلجي ويو">
+                        Real farmers sharing their experiences with AgriBids and how it transformed their farming business
+                    </p>
+                </div>
+            </div>
+
+            <div class="row g-4">
+                <!-- Success Story 1 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="card testimonial-card h-100 border-0 shadow-sm">
+                        <div class="card-body p-4">
+                            <div class="text-center mb-4">
+                                <div class="bg-success rounded-circle d-flex align-items-center justify-content-center mx-auto mb-3" style="width: 80px; height: 80px;">
+                                    <i class="bi bi-person-fill text-white" style="font-size: 2rem;"></i>
+                                </div>
+                                <h5 class="fw-bold mb-1"
+                                    data-en="Muhammad Ali Khan"
+                                    data-ur="محمد علی خان"
+                                    data-pn="ਮੁਹੰਮਦ ਅਲੀ ਖਾਨ"
+                                    data-sd="محمد علي خان">
+                                    Muhammad Ali Khan
+                                </h5>
+                                <small class="text-muted"
+                                       data-en="Wheat Farmer, Punjab"
+                                       data-ur="گندم کے کسان، پنجاب"
+                                       data-pn="ਕਣਕ ਕਿਸਾਨ, ਪੰਜਾਬ"
+                                       data-sd="ڪڻڪ جو هاري، پنجاب">
+                                    Wheat Farmer, Punjab
+                                </small>
+                            </div>
+                            <div class="text-center mb-3">
+                                <div class="text-warning">
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                </div>
+                            </div>
+                            <blockquote class="text-center">
+                                <p class="mb-3"
+                                   data-en="Before AgriBids, I was getting only 45,000 PKR per ton for my wheat. Now I get 65,000 PKR directly from buyers. My income increased by 45%!"
+                                   data-ur="AgriBids سے پہلے مجھے اپنے گندم کے لیے صرف 45,000 روپے فی ٹن ملتے تھے۔ اب مجھے خریداروں سے براہ راست 65,000 روپے ملتے ہیں۔ میری آمدنی میں 45% اضافہ ہوا!"
+                                   data-pn="AgriBids ਤੋਂ ਪਹਿਲਾਂ ਮੈਨੂੰ ਆਪਣੇ ਕਣਕ ਲਈ ਸਿਰਫ 45,000 ਰੁਪਏ ਪ੍ਰਤੀ ਟਨ ਮਿਲਦੇ ਸਨ। ਹੁਣ ਮੈਨੂੰ ਖਰੀਦਦਾਰਾਂ ਤੋਂ ਸਿੱਧੇ 65,000 ਰੁਪਏ ਮਿਲਦੇ ਹਨ। ਮੇਰੀ ਆਮਦਨ ਵਿੱਚ 45% ਵਾਧਾ ਹੋਇਆ!"
+                                   data-sd="AgriBids کان اڳ مون کي پنهنجي ڪڻڪ لاءِ صرف 45,000 روپيا في ٽن ملندا هئا. هاڻي مون کي خريدارن کان سڌو 65,000 روپيا ملن ٿا. منهنجي آمدني ۾ 45% اضافو ٿيو!">
+                                    "Before AgriBids, I was getting only 45,000 PKR per ton for my wheat. Now I get 65,000 PKR directly from buyers. My income increased by 45%!"
+                                </p>
+                                <div class="bg-success text-white p-3 rounded">
+                                    <h4 class="mb-0 fw-bold"
+                                        data-en="+45% Income Increase"
+                                        data-ur="+45% آمدنی میں اضافہ"
+                                        data-pn="+45% ਆਮਦਨ ਵਿੱਚ ਵਾਧਾ"
+                                        data-sd="+45% آمدني ۾ اضافو">
+                                        +45% Income Increase
+                                    </h4>
+                                </div>
+                            </blockquote>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Success Story 2 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="card testimonial-card h-100 border-0 shadow-sm">
+                        <div class="card-body p-4">
+                            <div class="text-center mb-4">
+                                <div class="bg-success rounded-circle d-flex align-items-center justify-content-center mx-auto mb-3" style="width: 80px; height: 80px;">
+                                    <i class="bi bi-person-fill text-white" style="font-size: 2rem;"></i>
+                                </div>
+                                <h5 class="fw-bold mb-1"
+                                    data-en="Fatima Bibi"
+                                    data-ur="فاطمہ بی بی"
+                                    data-pn="ਫਾਤਿਮਾ ਬੀਬੀ"
+                                    data-sd="فاطمه بي بي">
+                                    Fatima Bibi
+                                </h5>
+                                <small class="text-muted"
+                                       data-en="Rice Farmer, Sindh"
+                                       data-ur="چاول کے کسان، سندھ"
+                                       data-pn="ਚਾਵਲ ਕਿਸਾਨ, ਸਿੰਧ"
+                                       data-sd="چانور جي هاري، سنڌ">
+                                    Rice Farmer, Sindh
+                                </small>
+                            </div>
+                            <div class="text-center mb-3">
+                                <div class="text-warning">
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                </div>
+                            </div>
+                            <blockquote class="text-center">
+                                <p class="mb-3"
+                                   data-en="I was always afraid of dealing with markets alone. AgriBids support team helped me in Sindhi language. Now I sell my rice directly and get instant payment!"
+                                   data-ur="میں ہمیشہ اکیلے بازاروں سے نمٹنے سے ڈرتی تھی۔ AgriBids سپورٹ ٹیم نے مجھے سندھی زبان میں مدد کی۔ اب میں اپنا چاول براہ راست بیچتی ہوں اور فوری ادائیگی حاصل کرتی ہوں!"
+                                   data-pn="ਮੈਂ ਹਮੇਸ਼ਾ ਇਕੱਲੇ ਬਾਜ਼ਾਰਾਂ ਨਾਲ ਨਿਪਟਣ ਤੋਂ ਡਰਦੀ ਸੀ। AgriBids ਸਪੋਰਟ ਟੀਮ ਨੇ ਮੈਨੂੰ ਸਿੰਧੀ ਭਾਸ਼ਾ ਵਿੱਚ ਮਦਦ ਕੀਤੀ। ਹੁਣ ਮੈਂ ਆਪਣਾ ਚਾਵਲ ਸਿੱਧਾ ਵੇਚਦੀ ਹਾਂ ਅਤੇ ਤੁਰੰਤ ਭੁਗਤਾਨ ਪ੍ਰਾਪਤ ਕਰਦੀ ਹਾਂ!"
+                                   data-sd="مان هميشه اڪيلي بازارن سان معاملو ڪرڻ کان ڊڄندي هئس. AgriBids سپورٽ ٽيم منهنجي سنڌي ٻولي ۾ مدد ڪئي. هاڻي مان پنهنجو چانور سڌو وڪڻان ٿي ۽ فوري ادائيگي حاصل ڪريان ٿي!">
+                                    "I was always afraid of dealing with markets alone. AgriBids support team helped me in Sindhi language. Now I sell my rice directly and get instant payment!"
+                                </p>
+                                <div class="bg-success text-white p-3 rounded">
+                                    <h4 class="mb-0 fw-bold"
+                                        data-en="Instant Payments"
+                                        data-ur="فوری ادائیگی"
+                                        data-pn="ਤੁਰੰਤ ਭੁਗਤਾਨ"
+                                        data-sd="فوري ادائيگي">
+                                        Instant Payments
+                                    </h4>
+                                </div>
+                            </blockquote>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Success Story 3 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="card testimonial-card h-100 border-0 shadow-sm">
+                        <div class="card-body p-4">
+                            <div class="text-center mb-4">
+                                <div class="bg-success rounded-circle d-flex align-items-center justify-content-center mx-auto mb-3" style="width: 80px; height: 80px;">
+                                    <i class="bi bi-person-fill text-white" style="font-size: 2rem;"></i>
+                                </div>
+                                <h5 class="fw-bold mb-1"
+                                    data-en="Sardar Singh"
+                                    data-ur="سردار سنگھ"
+                                    data-pn="ਸਰਦਾਰ ਸਿੰਘ"
+                                    data-sd="سردار سنگھ">
+                                    Sardar Singh
+                                </h5>
+                                <small class="text-muted"
+                                       data-en="Cotton Farmer, Punjab"
+                                       data-ur="کپاس کے کسان، پنجاب"
+                                       data-pn="ਕਪਾਹ ਕਿਸਾਨ, ਪੰਜਾਬ"
+                                       data-sd="ڪپهه جو هاري، پنجاب">
+                                    Cotton Farmer, Punjab
+                                </small>
+                            </div>
+                            <div class="text-center mb-3">
+                                <div class="text-warning">
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                </div>
+                            </div>
+                            <blockquote class="text-center">
+                                <p class="mb-3"
+                                   data-en="The AI crop monitoring feature saved my cotton crop from pest attack. I got weather alerts and expert advice. This season I earned 60% more than last year!"
+                                   data-ur="AI فصل کی نگرانی کی خصوصیت نے میری کپاس کی فصل کو کیڑوں کے حملے سے بچایا۔ مجھے موسمی الرٹس اور ماہرانہ مشورے ملے۔ اس موسم میں نے پچھلے سال سے 60% زیادہ کمایا!"
+                                   data-pn="AI ਫਸਲ ਨਿਗਰਾਨੀ ਵਿਸ਼ੇਸ਼ਤਾ ਨੇ ਮੇਰੀ ਕਪਾਹ ਦੀ ਫਸਲ ਨੂੰ ਕੀੜਿਆਂ ਦੇ ਹਮਲੇ ਤੋਂ ਬਚਾਇਆ। ਮੈਨੂੰ ਮੌਸਮੀ ਅਲਰਟ ਅਤੇ ਮਾਹਿਰ ਸਲਾਹ ਮਿਲੀ। ਇਸ ਸੀਜ਼ਨ ਮੈਂ ਪਿਛਲੇ ਸਾਲ ਨਾਲੋਂ 60% ਜ਼ਿਆਦਾ ਕਮਾਇਆ!"
+                                   data-sd="AI فصل جي نگراني جي خصوصيت منهنجي ڪپهه جي فصل کي ڪيڙن جي حملي کان بچايو. مون کي موسمي الرٽس ۽ ماهر صلاح ملي. هن موسم ۾ مون گذريل سال کان 60% وڌيڪ ڪمايو!">
+                                    "The AI crop monitoring feature saved my cotton crop from pest attack. I got weather alerts and expert advice. This season I earned 60% more than last year!"
+                                </p>
+                                <div class="bg-success text-white p-3 rounded">
+                                    <h4 class="mb-0 fw-bold"
+                                        data-en="+60% Better Yield"
+                                        data-ur="+60% بہتر پیداوار"
+                                        data-pn="+60% ਬਿਹਤਰ ਉਪਜ"
+                                        data-sd="+60% بهتر پيداوار">
+                                        +60% Better Yield
+                                    </h4>
+                                </div>
+                            </blockquote>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Success Story 4 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="card testimonial-card h-100 border-0 shadow-sm">
+                        <div class="card-body p-4">
+                            <div class="text-center mb-4">
+                                <div class="bg-success rounded-circle d-flex align-items-center justify-content-center mx-auto mb-3" style="width: 80px; height: 80px;">
+                                    <i class="bi bi-person-fill text-white" style="font-size: 2rem;"></i>
+                                </div>
+                                <h5 class="fw-bold mb-1"
+                                    data-en="Ahmed Hassan"
+                                    data-ur="احمد حسن"
+                                    data-pn="ਅਹਿਮਦ ਹਸਨ"
+                                    data-sd="احمد حسن">
+                                    Ahmed Hassan
+                                </h5>
+                                <small class="text-muted"
+                                       data-en="Sugarcane Farmer, Punjab"
+                                       data-ur="گنے کے کسان، پنجاب"
+                                       data-pn="ਗੰਨਾ ਕਿਸਾਨ, ਪੰਜਾਬ"
+                                       data-sd="ڪمند جو هاري، پنجاب">
+                                    Sugarcane Farmer, Punjab
+                                </small>
+                            </div>
+                            <div class="text-center mb-3">
+                                <div class="text-warning">
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                </div>
+                            </div>
+                            <blockquote class="text-center">
+                                <p class="mb-3"
+                                   data-en="No more waiting for months to get paid! With AgriBids, I sold my sugarcane and got payment the same day. Now I can afford better seeds and fertilizers."
+                                   data-ur="اب پیسے حاصل کرنے کے لیے مہینوں انتظار نہیں کرنا پڑتا! AgriBids کے ساتھ میں نے اپنا گنا بیچا اور اسی دن ادائیگی حاصل کی۔ اب میں بہتر بیج اور کھاد خرید سکتا ہوں۔"
+                                   data-pn="ਹੁਣ ਪੈਸੇ ਪ੍ਰਾਪਤ ਕਰਨ ਲਈ ਮਹੀਨਿਆਂ ਦੀ ਉਡੀਕ ਨਹੀਂ ਕਰਨੀ ਪੈਂਦੀ! AgriBids ਨਾਲ ਮੈਂ ਆਪਣਾ ਗੰਨਾ ਵੇਚਿਆ ਅਤੇ ਉਸੇ ਦਿਨ ਭੁਗਤਾਨ ਪ੍ਰਾਪਤ ਕੀਤਾ। ਹੁਣ ਮੈਂ ਬਿਹਤਰ ਬ���ਜ ਅਤੇ ਖਾਦ ਖਰੀਦ ਸਕਦਾ ਹਾਂ।"
+                                   data-sd="هاڻي پئسا حاصل ڪرڻ لاءِ مهينن جو انتظار نه ڪرڻو پوندو! AgriBids سان مون پنهنجو ڪمند وڪيو ۽ ساڳئي ڏينهن ادائيگي حاصل ڪئي. هاڻي مان بهتر ٻج ۽ کاد خريد سگهان ٿو.">
+                                    "No more waiting for months to get paid! With AgriBids, I sold my sugarcane and got payment the same day. Now I can afford better seeds and fertilizers."
+                                </p>
+                                <div class="bg-success text-white p-3 rounded">
+                                    <h4 class="mb-0 fw-bold"
+                                        data-en="Same Day Payment"
+                                        data-ur="اسی دن ادائیگی"
+                                        data-pn="ਉਸੇ ਦਿਨ ਭੁਗਤਾਨ"
+                                        data-sd="ساڳئي ڏينهن ادائيگي">
+                                        Same Day Payment
+                                    </h4>
+                                </div>
+                            </blockquote>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Success Story 5 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="card testimonial-card h-100 border-0 shadow-sm">
+                        <div class="card-body p-4">
+                            <div class="text-center mb-4">
+                                <div class="bg-success rounded-circle d-flex align-items-center justify-content-center mx-auto mb-3" style="width: 80px; height: 80px;">
+                                    <i class="bi bi-person-fill text-white" style="font-size: 2rem;"></i>
+                                </div>
+                                <h5 class="fw-bold mb-1"
+                                    data-en="Khadija Bano"
+                                    data-ur="خدیجہ بانو"
+                                    data-pn="ਖਦੀਜਾ ਬਾਨੋ"
+                                    data-sd="خديجه بانو">
+                                    Khadija Bano
+                                </h5>
+                                <small class="text-muted"
+                                       data-en="Vegetable Farmer, KPK"
+                                       data-ur="سبزیوں کے کسان، خیبر پختونخواہ"
+                                       data-pn="ਸਬਜ਼ੀ ਕਿਸਾਨ, ਖ਼ਿਬਰ ਪੱਖਤੂਨਖ਼ਵਾ"
+                                       data-sd="ڀاڄي جي هاري، خيبر پختونخوا">
+                                    Vegetable Farmer, KPK
+                                </small>
+                            </div>
+                            <div class="text-center mb-3">
+                                <div class="text-warning">
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                </div>
+                            </div>
+                            <blockquote class="text-center">
+                                <p class="mb-3"
+                                   data-en="Through education sponsorship program, my daughter is now studying in university. AgriBids helped me earn more and invest in my child's future!"
+                                   data-ur="تعلیمی کفالت کے پروگرام کے ذریعے میری بیٹی اب یونیورسٹی میں پڑھ رہی ہے۔ AgriBids نے مجھے زیادہ کمانے اور اپنے بچے کے مستقبل میں سرمایہ کاری کرنے میں مدد کی!"
+                                   data-pn="ਸਿੱਖਿਆ ਸਪਾਂਸਰਸ਼ਿਪ ਪ੍ਰੋਗਰਾਮ ਦੁਆਰਾ ਮੇਰੀ ਧੀ ਹੁਣ ਯੂਨੀਵਰਸਿਟੀ ਵਿੱਚ ਪੜ੍ਹ ਰਹੀ ਹੈ। AgriBids ਨੇ ਮੈਨੂੰ ਜ਼ਿਆਦਾ ਕਮਾਉਣ ਅਤੇ ਆਪਣੇ ਬੱਚੇ ਦੇ ਭਵਿੱਖ ਵਿੱਚ ਨਿਵੇਸ਼ ਕਰਨ ਵਿੱਚ ਮਦਦ ਕੀਤੀ!"
+                                   data-sd="تعليمي کفالت جي پروگرام ذريعي منهنجي ڌيءَ هاڻي يونيورسٽي ۾ پڙهي رهي آهي. AgriBids منهنجي وڌيڪ ڪمائڻ ۽ پنهنجي ٻار جي مستقبل ۾ سيڙپڪاري ڪرڻ ۾ مدد ڪئي!">
+                                    "Through education sponsorship program, my daughter is now studying in university. AgriBids helped me earn more and invest in my child's future!"
+                                </p>
+                                <div class="bg-success text-white p-3 rounded">
+                                    <h4 class="mb-0 fw-bold"
+                                        data-en="Child's Education"
+                                        data-ur="بچے کی تعلیم"
+                                        data-pn="ਬੱਚੇ ਦੀ ਸਿੱਖਿਆ"
+                                        data-sd="ٻار جي تعليم">
+                                        Child's Education
+                                    </h4>
+                                </div>
+                            </blockquote>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Success Story 6 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="card testimonial-card h-100 border-0 shadow-sm">
+                        <div class="card-body p-4">
+                            <div class="text-center mb-4">
+                                <div class="bg-success rounded-circle d-flex align-items-center justify-content-center mx-auto mb-3" style="width: 80px; height: 80px;">
+                                    <i class="bi bi-person-fill text-white" style="font-size: 2rem;"></i>
+                                </div>
+                                <h5 class="fw-bold mb-1"
+                                    data-en="Ghulam Rasool"
+                                    data-ur="غلام رسول"
+                                    data-pn="ਗੁਲਾਮ ਰਸੂਲ"
+                                    data-sd="غلام رسول">
+                                    Ghulam Rasool
+                                </h5>
+                                <small class="text-muted"
+                                       data-en="Mango Farmer, Sindh"
+                                       data-ur="آم کے کسان، سندھ"
+                                       data-pn="ਅੰਬ ਕਿਸਾਨ, ਸਿੰਧ"
+                                       data-sd="آم جو هاري، سنڌ">
+                                    Mango Farmer, Sindh
+                                </small>
+                            </div>
+                            <div class="text-center mb-3">
+                                <div class="text-warning">
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                </div>
+                            </div>
+                            <blockquote class="text-center">
+                                <p class="mb-3"
+                                   data-en="Takaful insurance saved me when hailstorm damaged my mango orchard. I got compensation quickly and could replant immediately. AgriBids truly cares for farmers!"
+                                   data-ur="جب اولوں نے میرے آم کے باغ کو نقصان پہنچایا تو تکافل انشورنس نے مجھے بچایا۔ مجھے جلدی معاوضہ ملا اور فوری طور پر دوبارہ لگا سکا۔ AgriBids واقعی کسانوں کا خیال رکھتا ہے!"
+                                   data-pn="ਜਦੋਂ ਗੜੇ ਨੇ ਮੇਰੇ ਅੰਬ ਦੇ ਬਾਗ ਨੂੰ ਨੁਕਸਾਨ ਪਹੁੰਚਾਇਆ ਤਾਂ ਤਕਾਫੁਲ ਬੀਮੇ ਨੇ ਮੈਨੂੰ ਬਚਾਇਆ। ਮੈਨੂੰ ਜਲਦੀ ਮੁਆਵਜ਼ਾ ਮਿਲਿਆ ਅਤੇ ਤੁਰੰਤ ਦੁਬਾਰਾ ਲਗਾ ਸਕਿਆ। AgriBids ਸੱਚਮੁੱਚ ਕਿਸਾਨਾਂ ਦੀ ਦੇਖਭਾਲ ਕਰਦਾ ਹੈ!"
+                                   data-sd="جڏهن اولهه منهنجي آم جي باغ کي نقصان پهچايو ته تڪافل انشورنس مون کي بچايو. مون کي جلدي معاوضو مليو ۽ فوري طور تي ٻيهر پوکي سگهيس. AgriBids واقعي هارين جو خيال رکي ٿو!">
+                                    "Takaful insurance saved me when hailstorm damaged my mango orchard. I got compensation quickly and could replant immediately. AgriBids truly cares for farmers!"
+                                </p>
+                                <div class="bg-success text-white p-3 rounded">
+                                    <h4 class="mb-0 fw-bold"
+                                        data-en="Crop Protection"
+                                        data-ur="فصل کی حفاظت"
+                                        data-pn="ਫਸਲ ਸੁਰੱਖਿਆ"
+                                        data-sd="فصل جي حفاظت">
+                                        Crop Protection
+                                    </h4>
+                                </div>
+                            </blockquote>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Overall Stats -->
+            <div class="row mt-5">
+                <div class="col-12">
+                    <div class="card bg-success text-white border-0 shadow-lg">
+                        <div class="card-body text-center py-5">
+                            <h3 class="fw-bold mb-4"
+                                data-en="AgriBids Success Numbers"
+                                data-ur="AgriBids کامیابی کے نمبرز"
+                                data-pn="AgriBids ਸਫਲਤਾ ਦੇ ਨੰਬਰ"
+                                data-sd="AgriBids ڪاميابي جا نمبر">
+                                AgriBids Success Numbers
+                            </h3>
+                            <div class="row g-4">
+                                <div class="col-lg-3 col-md-6">
+                                    <h2 class="display-4 fw-bold mb-2">25,000+</h2>
+                                    <p class="mb-0"
+                                       data-en="Happy Farmers"
+                                       data-ur="خوش کسان"
+                                       data-pn="ਖੁਸ਼ ਕਿਸਾਨ"
+                                       data-sd="خوش هاري">
+                                        Happy Farmers
+                                    </p>
+                                </div>
+                                <div class="col-lg-3 col-md-6">
+                                    <h2 class="display-4 fw-bold mb-2">₨50M+</h2>
+                                    <p class="mb-0"
+                                       data-en="Extra Income Generated"
+                                       data-ur="اضافی آمدنی پیدا کی گئی"
+                                       data-pn="ਵਾਧੂ ਆਮਦਨ ਪੈਦਾ ਕੀਤੀ"
+                                       data-sd="اضافي آمدني پيدا ڪئي">
+                                        Extra Income Generated
+                                    </p>
+                                </div>
+                                <div class="col-lg-3 col-md-6">
+                                    <h2 class="display-4 fw-bold mb-2">48%</h2>
+                                    <p class="mb-0"
+                                       data-en="Average Income Increase"
+                                       data-ur="اوسط آمدنی میں اضافہ"
+                                       data-pn="ਔਸਤ ਆਮਦਨ ਵਾਧਾ"
+                                       data-sd="سراسري آمدني ۾ اضافو">
+                                        Average Income Increase
+                                    </p>
+                                </div>
+                                <div class="col-lg-3 col-md-6">
+                                    <h2 class="display-4 fw-bold mb-2">98%</h2>
+                                    <p class="mb-0"
+                                       data-en="Farmer Satisfaction"
+                                       data-ur="کسان کی اطمینان"
+                                       data-pn="ਕਿਸਾਨ ਸੰਤੁਸ਼ਟੀ"
+                                       data-sd="هاري جي اطمينان">
+                                        Farmer Satisfaction
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Learn More CTA Section -->
+    <section class="py-5 bg-light">
+        <div class="container text-center">
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    <h3 class="fw-bold text-success mb-4"
+                        data-en="Ready to Transform Your Farming Business?"
+                        data-ur="اپنے کاشتکاری کے کاروبار کو تبدیل کرنے کے لیے تیار ہیں؟"
+                        data-pn="ਆਪਣੇ ਖੇਤੀਬਾੜੀ ਕਾਰੋਬਾਰ ਨੂੰ ਬਦਲਣ ਲਈ ਤਿਆਰ ਹੋ?"
+                        data-sd="پنهنجي زراعتي ڪاروبار کي تبديل ڪرڻ لاءِ تيار آهيو؟">
+                        Ready to Transform Your Farming Business?
+                    </h3>
+                    <p class="lead text-muted mb-4"
+                       data-en="Join thousands of farmers who have already increased their profits by 40-60% with AgriBids"
+                       data-ur="ہزاروں کسانوں کے ساتھ ��امل ہوں جنہوں نے AgriBids کے ساتھ اپنے منافع میں 40-60% اضافہ کیا ہے"
+                       data-pn="ਹਜ਼ਾਰਾਂ ਕਿਸਾਨਾਂ ਨਾਲ ਜੁੜੋ ਜਿਨ੍ਹਾਂ ਨੇ AgriBids ਨਾਲ ਆਪਣੇ ਮੁਨਾਫੇ ਵਿੱਚ 40-60% ਵਾਧਾ ਕੀਤਾ ਹੈ"
+                       data-sd="هزارين هارين سان شامل ٿيو جن AgriBids سان پنهنجي نفعي ۾ 40-60% اضافو ڪيو آهي">
+                        Join thousands of farmers who have already increased their profits by 40-60% with AgriBids
+                    </p>
+                    <div class="d-flex flex-column flex-md-row gap-3 justify-content-center">
+                        <a href="farmer-dashboard.html" class="btn btn-success btn-lg px-5"
+                           data-en="Start Selling Now"
+                           data-ur="ابھی فروخت شروع کریں"
+                           data-pn="ਹੁਣੇ ਵੇਚਣਾ ਸ਼ੁਰੂ ਕਰੋ"
+                           data-sd="هاڻي وڪڻڻ شروع ڪريو">
+                            <i class="bi bi-arrow-right me-2"></i>Start Selling Now
+                        </a>
+                        <a href="tel:+923001234567" class="btn btn-outline-success btn-lg px-5"
+                           data-en="Call for Help"
+                           data-ur="مدد کے لیے کال کریں"
+                           data-pn="ਮਦਦ ਲਈ ਕਾਲ ਕਰੋ"
+                           data-sd="مدد لاءِ ڪال ڪريو">
+                            <i class="bi bi-telephone me-2"></i>Call for Help
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="bg-success text-white py-5">
+        <div class="container text-center">
+            <h2 class="fw-bold mb-4" data-en="Start Using These Features Today!" data-ur="آ�� ہی ان ��صو��یات کا استعمال شروع کریں!" data-pn="ਅੱਜ ਹੀ ਇਹਨਾਂ ਵਿਸ਼ੇਸ਼ਤਾਵਾਂ ਦੀ ਵਰਤੋਂ ਸ਼ੁਰੂ ਕਰੋ!" data-sd="اڄ ئي انهن خصوصيتن جو استعمال شروع ڪريو!">Start Using These Features Today!</h2>
+            <p class="lead mb-4" data-en="Join thousands of farmers already benefiting from AgriBids" data-ur="ہزاروں کسانوں کے ساتھ شامل ہوں جو پہلے سے ہی AgriBids سے فائدہ اٹھا رہے ہیں" data-pn="ਹਜ਼ਾਰਾਂ ਕਿਸਾਨਾਂ ਨਾਲ ਜੁੜੋ ਜੋ ਪਹਿਲਾਂ ਹੀ AgriBids ਤੋਂ ਫਾਇਦਾ ਉਠਾ ਰਹੇ ਹਨ" data-sd="هزارين هارين سان شامل ٿيو جيڪي ا�� ۾ ئي AgriBids مان فائدو وٺي رهيا آهن">Join thousands of farmers already benefiting from AgriBids</p>
+            <a href="farmer-dashboard.html" class="btn btn-light btn-lg" data-en="Get Started Now" data-ur="ابھی شروع کریں" data-pn="ਹੁਣੇ ਸ਼ੁਰੂਆਤ ਕਰੋ" data-sd="هاڻي شروع ڪريو">
+                <i class="bi bi-arrow-right me-2"></i>Get Started Now
+            </a>
+        </div>
+    </section>
+
+    <!-- WhatsApp Floating Button -->
+    <div class="whatsapp-float">
+        <a href="https://wa.me/923001234567" target="_blank" class="btn btn-success rounded-circle d-flex align-items-center justify-content-center" style="width: 60px; height: 60px; position: fixed; bottom: 20px; right: 20px; z-index: 1000;">
+            <i class="bi bi-whatsapp fs-4"></i>
+        </a>
+    </div>
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="../js/language.js"></script>
+    <script src="../js/main.js"></script>
+</body>
+</html>

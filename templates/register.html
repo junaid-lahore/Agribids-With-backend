@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-en="Register - AgriBids" data-ur="رجسٹر - AgriBids" data-pn="ਰਜਿਸਟਰ - AgriBids" data-sd="رجسٽر - AgriBids">Register - AgriBids</title>
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link href="../css/styles.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold d-flex align-items-center" href="../index.html">
+                <i class="bi bi-leaf-fill text-success me-2"></i>
+                <span>AgriBids</span>
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="../index.html" data-en="Home" data-ur="ہوم" data-pn="ਘਰ" data-sd="گهر">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="features.html" data-en="Features" data-ur="خصوصیات" data-pn="ਵਿਸ਼ੇਸ਼ਤਾਵਾਂ" data-sd="خصوصيات">Features</a>
+                    </li>
+                </ul>
+
+                <!-- Language Selector -->
+                <div class="dropdown me-3">
+                    <button class="btn btn-outline-secondary btn-sm dropdown-toggle" type="button" id="languageDropdown" data-bs-toggle="dropdown">
+                        <i class="bi bi-globe"></i>
+                        <span id="currentLanguage">English</span>
+                    </button>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="#" data-lang="en"><i class="bi bi-check text-success"></i> English</a></li>
+                        <li><a class="dropdown-item" href="#" data-lang="ur"><i class="bi bi-check text-success d-none"></i> اردو</a></li>
+                        <li><a class="dropdown-item" href="#" data-lang="pn"><i class="bi bi-check text-success d-none"></i> ਪੰਜਾਬੀ</a></li>
+                        <li><a class="dropdown-item" href="#" data-lang="sd"><i class="bi bi-check text-success d-none"></i> سنڌي</a></li>
+                    </ul>
+                </div>
+
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link" href="login.html" data-en="Login" data-ur="لاگ ان" data-pn="ਲਾਗਇਨ" data-sd="لاگ ان">Login</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Registration Section -->
+    <section class="register-section py-5">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="card shadow-lg border-0 rounded-4">
+                        <div class="card-body p-5">
+                            <!-- Header -->
+                            <div class="text-center mb-4">
+                                <div class="registration-icon mb-3">
+                                    <i class="bi bi-person-plus-fill display-4 text-success"></i>
+                                </div>
+                                <h2 class="fw-bold text-dark mb-2" data-en="Join AgriBids Today" data-ur="آج AgriBids میں شامل ہوں" data-pn="ਅੱਜ AgriBids ਵਿੱਚ ਸ਼ਾਮਲ ਹੋਵੋ" data-sd="اڄ AgriBids ۾ شامل ٿيو">Join AgriBids Today</h2>
+                                <p class="text-muted" data-en="Start your journey to better farming profits" data-ur="بہتر کاشتکاری منافع کے لیے اپنا سفر شروع کریں" data-pn="ਬਿਹਤਰ ਖੇਤੀ ਮੁਨਾਫ਼ੇ ਲਈ ਆਪਣਾ ਸਫ਼ਰ ਸ਼ੁਰੂ ਕਰੋ" data-sd="بهتر زراعت منافعي لاءِ پنهنجو سفر شروع ڪريو">Start your journey to better farming profits</p>
+                            </div>
+
+                            <!-- Success/Error Messages -->
+                            {% if success %}
+                            <div class="alert alert-success alert-dismissible fade show" role="alert">
+                                <i class="bi bi-check-circle-fill me-2"></i>
+                                {{ success }}
+                                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                            </div>
+                            {% endif %}
+                            
+                            {% if error %}
+                            <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                                <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                                {{ error }}
+                                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                            </div>
+                            {% endif %}
+
+                            <!-- Simple Registration Form -->
+                            <form class="registration-form needs-validation" method="POST" novalidate>
+                                {% csrf_token %}
+                                <!-- Profile Picture Upload - Circular and Centered -->
+                                <div class="profile-picture-section mb-4 text-center">
+                                    <div class="circular-profile-container position-relative d-inline-block">
+                                        <div class="circular-profile-upload" id="profileUploadArea">
+                                            <div class="circular-profile-preview" id="profilePreview">
+                                                <div class="upload-placeholder d-flex flex-column align-items-center justify-content-center h-100">
+                                                    <i class="bi bi-camera-fill text-success mb-2" style="font-size: 2rem;"></i>
+                                                    <small class="text-muted text-center px-2" data-en="Upload Photo" data-ur="تصویر اپ لوڈ کریں" data-pn="ਫੋਟੋ ਅੱਪਲੋਡ ਕਰੋ" data-sd="فوٽو اپ لوڊ ڪريو">Upload Photo</small>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <input type="file" id="profilePicture" name="profilePicture" accept="image/*" class="d-none">
+                                        <button type="button" class="btn btn-sm btn-danger circular-remove-btn d-none" id="removePicture">
+                                            <i class="bi bi-trash"></i>
+                                        </button>
+                                    </div>
+                                    <div class="mt-2">
+                                        <small class="text-muted" data-en="JPG, PNG up to 5MB" data-ur="JPG، PNG 5MB تک" data-pn="JPG, PNG 5MB ਤੱਕ" data-sd="JPG, PNG 5MB تائين">JPG, PNG up to 5MB</small>
+                                    </div>
+                                </div>
+
+                                <style>
+                                    .circular-profile-container {
+                                        width: 150px;
+                                        height: 150px;
+                                    }
+
+                                    .circular-profile-upload {
+                                        width: 150px;
+                                        height: 150px;
+                                        border-radius: 50%;
+                                        border: 3px dashed #28a745;
+                                        cursor: pointer;
+                                        transition: all 0.3s ease;
+                                        overflow: hidden;
+                                        position: relative;
+                                    }
+
+                                    .circular-profile-upload:hover {
+                                        border-color: #20c997;
+                                        transform: scale(1.05);
+                                    }
+
+                                    .circular-profile-preview {
+                                        width: 100%;
+                                        height: 100%;
+                                        border-radius: 50%;
+                                        overflow: hidden;
+                                        position: relative;
+                                    }
+
+                                    .circular-profile-preview img {
+                                        width: 100%;
+                                        height: 100%;
+                                        object-fit: cover;
+                                        border-radius: 50%;
+                                    }
+
+                                    .circular-remove-btn {
+                                        position: absolute;
+                                        top: 5px;
+                                        right: 5px;
+                                        width: 30px;
+                                        height: 30px;
+                                        border-radius: 50%;
+                                        padding: 0;
+                                        display: flex;
+                                        align-items: center;
+                                        justify-content: center;
+                                        font-size: 0.75rem;
+                                    }
+
+                                    .upload-placeholder {
+                                        background: rgba(40, 167, 69, 0.05);
+                                        border-radius: 50%;
+                                    }
+                                </style>
+
+                                <!-- Your Name -->
+                                <div class="mb-3">
+                                    <label for="fullName" class="form-label fw-semibold" data-en="Your Name" data-ur="آپ کا نام" data-pn="ਤੁਹਾਡਾ ਨਾਮ" data-sd="توهان جو نالو">Your Name</label>
+                                    <input type="text" class="form-control" id="fullName" name="fullName" required
+                                           data-en-placeholder="Enter your full name"
+                                           data-ur-placeholder="اپنا مکمل نام درج کریں"
+                                           data-pn-placeholder="ਆਪਣਾ ਪੂਰਾ ਨਾਮ ਦਰਜ ਕਰੋ"
+                                           data-sd-placeholder="پنهنجو مڪمل نالو داخل ڪريو"
+                                           placeholder="Enter your full name">
+                                    <div class="invalid-feedback">
+                                        <span data-en="Name is required" data-ur="نام ضروری ہے" data-pn="ਨਾਮ ਲੋੜੀਂਦਾ ਹੈ" data-sd="نالو گهربل آهي">Name is required</span>
+                                    </div>
+                                </div>
+
+                                <!-- Business Information -->
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label for="businessName" class="form-label fw-semibold" data-en="Business Name" data-ur="کاروباری نام" data-pn="ਕਾਰੋਬਾਰੀ ਨਾਮ" data-sd="ڪاروباري نالو">Business Name</label>
+                                        <input type="text" class="form-control" id="businessName" name="businessName" required
+                                               data-en-placeholder="Enter your business name"
+                                               data-ur-placeholder="اپنا کاروباری نام درج کریں"
+                                               data-pn-placeholder="ਆਪਣਾ ਕਾਰੋਬਾਰੀ ਨਾਮ ਦਰਜ ਕਰੋ"
+                                               data-sd-placeholder="پنهنجو ڪاروباري نالو داخل ڪريو"
+                                               placeholder="Enter your business name">
+                                        <div class="invalid-feedback">
+                                            <span data-en="Business name is required" data-ur="کاروباری نام ضروری ہے" data-pn="ਕਾਰੋਬਾਰੀ ��ਾਮ ਲੋੜੀਂਦਾ ਹੈ" data-sd="ڪاروباري نالو گهربل آهي">Business name is required</span>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label for="businessType" class="form-label fw-semibold" data-en="Business Type" data-ur="کاروبار کی قسم" data-pn="ਕਾਰੋਬਾਰ ਦੀ ਕਿਸਮ" data-sd="ڪاروبار جو قسم">Business Type</label>
+                                        <select class="form-select" id="businessType" name="businessType" required>
+                                            <option value="" data-en="Select Business Type" data-ur="کاروبار کی قسم منتخب کریں" data-pn="ਕਾਰੋਬਾਰ ਦੀ ਕਿਸਮ ਚੁਣੋ" data-sd="ڪاروبار جو قسم چونڊيو">Select Business Type</option>
+                                            <option value="farming" data-en="Farming/Agriculture" data-ur="کاشتکاری/زراعت" data-pn="ਖੇਤੀਬਾੜੀ/ਜ਼ਰਾਤ" data-sd="زراعت/هاري">Farming/Agriculture</option>
+                                            <option value="retailer" data-en="Retailer" data-ur="خوردہ فروش" data-pn="ਰਿਟੇਲਰ" data-sd="پرچون فروش">Retailer</option>
+                                            <option value="wholesaler" data-en="Wholesaler" data-ur="تھوک فروش" data-pn="ਥੋਕ ਵਿਕਰੇਤਾ" data-sd="ٿوڪ فروش">Wholesaler</option>
+                                            <option value="processor" data-en="Food Processor" data-ur="فوڈ پروسیسر" data-pn="ਫੂਡ ਪਰੋਸੈਸਰ" data-sd="فوڊ پروسيسر">Food Processor</option>
+                                            <option value="exporter" data-en="Exporter" data-ur="برآمد کنندہ" data-pn="ਨਿਰਯਾਤਕ" data-sd="برآمد ڪندڙ">Exporter</option>
+                                            <option value="restaurant" data-en="Restaurant/Hotel" data-ur="ریسٹورنٹ/ہوٹل" data-pn="ਰੈਸਟੋਰੈਂਟ/ਹੋਟਲ" data-sd="ريسٽورنٽ/هوٽل">Restaurant/Hotel</option>
+                                            <option value="distributor" data-en="Distributor" data-ur="تقسیم کنندہ" data-pn="ਵਿਤਰਕ" data-sd="ورهائيندڙ">Distributor</option>
+                                            <option value="trader" data-en="Trader" data-ur="تاجر" data-pn="ਵਪਾਰੀ" data-sd="واپاري">Trader</option>
+                                            <option value="other" data-en="Other" data-ur="دیگر" data-pn="ਹੋਰ" data-sd="ٻيو">Other</option>
+                                        </select>
+                                        <div class="invalid-feedback">
+                                            <span data-en="Business type is required" data-ur="کاروبار کی قسم ضروری ہے" data-pn="ਕਾਰੋਬਾਰ ਦੀ ਕਿਸਮ ਲੋੜੀਂਦੀ ਹੈ" data-sd="ڪاروبار جو قسم گهربل آهي">Business type is required</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Personal Information -->
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label for="cnic" class="form-label fw-semibold" data-en="CNIC Number" data-ur="شناختی کارڈ نمبر" data-pn="ਸ਼ਨਾਖਤੀ ਕਾਰਡ ਨੰਬਰ" data-sd="شناختي ڪارڊ نمبر">CNIC Number</label>
+                                        <input type="text" class="form-control" id="cnic" name="cnic" required
+                                               pattern="[0-9]{5}-[0-9]{7}-[0-9]{1}"
+                                               data-en-placeholder="12345-1234567-1"
+                                               data-ur-placeholder="12345-1234567-1"
+                                               data-pn-placeholder="12345-1234567-1"
+                                               data-sd-placeholder="12345-1234567-1"
+                                               placeholder="12345-1234567-1">
+                                        <div class="invalid-feedback">
+                                            <span data-en="Valid CNIC required (e.g., 12345-1234567-1)" data-ur="درست شناختی کارڈ نمبر درکار (جیسے 12345-1234567-1)" data-pn="ਸਹੀ ਸ਼ਨਾਖਤੀ ਕਾਰਡ ਲੋੜੀਂਦਾ (ਜਿਵੇਂ 12345-1234567-1)" data-sd="صحيح شناختي ڪارڊ گهربل (جيئن 12345-1234567-1)">Valid CNIC required (e.g., 12345-1234567-1)</span>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label for="phoneNumber" class="form-label fw-semibold" data-en="Phone Number" data-ur="فون نمبر" data-pn="ਫੋਨ ਨੰਬਰ" data-sd="فون نمبر">Phone Number</label>
+                                        <input type="tel" class="form-control" id="phoneNumber" name="phoneNumber" required
+                                               pattern="^(\+92|92|0)?3[0-9]{9}$"
+                                               data-en-placeholder="03001234567"
+                                               data-ur-placeholder="03001234567"
+                                               data-pn-placeholder="03001234567"
+                                               data-sd-placeholder="03001234567"
+                                               placeholder="03001234567">
+                                        <div class="invalid-feedback">
+                                            <span data-en="Valid Pakistani phone number required" data-ur="درست پاکستانی فون نمبر درکار" data-pn="ਸਹੀ ਪਾਕਿਸਤਾਨੀ ਫੋਨ ਨੰਬਰ ਲੋੜੀਂਦਾ" data-sd="صحيح پاڪستاني فون نمبر گهربل">Valid Pakistani phone number required</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label for="email" class="form-label fw-semibold" data-en="Email Address" data-ur="ای میل ای��ریس" data-pn="ਈਮੇਲ ਪਤਾ" data-sd="اي ميل ايڊريس">Email Address</label>
+                                    <input type="email" class="form-control" id="email" name="email" required
+                                           data-en-placeholder="your.email@example.com"
+                                           data-ur-placeholder="your.email@example.com"
+                                           data-pn-placeholder="your.email@example.com"
+                                           data-sd-placeholder="your.email@example.com"
+                                           placeholder="your.email@example.com">
+                                    <div class="invalid-feedback">
+                                        <span data-en="Valid email address required" data-ur="درست ای میل ایڈریس درکار" data-pn="ਸਹੀ ਈਮੇਲ ਪਤਾ ਲੋੜੀਂਦਾ" data-sd="صحيح اي ميل ايڊريس گهربل">Valid email address required</span>
+                                    </div>
+                                </div>
+
+                                <!-- Location Information -->
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label for="province" class="form-label fw-semibold" data-en="Province" data-ur="صوبہ" data-pn="ਸੂਬਾ" data-sd="صوبو">Province</label>
+                                        <select class="form-select" id="province" name="province" required>
+                                            <option value="" data-en="Select Province" data-ur="صوبہ منتخب کریں" data-pn="ਸੂਬਾ ਚੁਣੋ" data-sd="صوبو چونڊيو">Select Province</option>
+                                            <option value="punjab" data-en="Punjab" data-ur="پنجاب" data-pn="ਪੰਜਾਬ" data-sd="پنجاب">Punjab</option>
+                                            <option value="sindh" data-en="Sindh" data-ur="سندھ" data-pn="ਸਿੰਧ" data-sd="سنڌ">Sindh</option>
+                                            <option value="kpk" data-en="Khyber Pakhtunkhwa" data-ur="خیبر پختونخوا" data-pn="ਖੈਬਰ ਪਖਤੂਨਖਵਾ" data-sd="خيبر پختونخوا">Khyber Pakhtunkhwa</option>
+                                            <option value="balochistan" data-en="Balochistan" data-ur="بلوچستان" data-pn="ਬਲੋਚਿਸਤਾ��" data-sd="بلوچستان">Balochistan</option>
+                                            <option value="gb" data-en="Gilgit-Baltistan" data-ur="گلگت بلتستان" data-pn="ਗਿਲਗਿਤ ਬਲਤਿਸਤਾਨ" data-sd="گلگت بلتستان">Gilgit-Baltistan</option>
+                                            <option value="ajk" data-en="Azad Jammu & Kashmir" data-ur="آزاد جموں و کشمیر" data-pn="ਆਜ਼ਾਦ ਜੰਮੂ ਤੇ ਕਸ਼ਮੀਰ" data-sd="آزاد جمون ۽ ڪشمير">Azad Jammu & Kashmir</option>
+                                        </select>
+                                        <div class="invalid-feedback">
+                                            <span data-en="Province selection required" data-ur="صوبہ کا انتخاب ضروری" data-pn="ਸੂਬੇ ਦੀ ਚੋਣ ਲੋੜੀਂਦੀ" data-sd="صوبي جي چونڊ گهربل">Province selection required</span>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label for="city" class="form-label fw-semibold" data-en="City" data-ur="شہر" data-pn="ਸ਼ਹਿਰ" data-sd="شهر">City</label>
+                                        <input type="text" class="form-control" id="city" name="city" required
+                                               data-en-placeholder="Enter your city"
+                                               data-ur-placeholder="اپنا شہر درج کریں"
+                                               data-pn-placeholder="ਆਪਣ��� ਸ਼ਹਿਰ ਦਰਜ ਕਰੋ"
+                                               data-sd-placeholder="پنهنجو شهر داخل ڪريو"
+                                               placeholder="Enter your city">
+                                        <div class="invalid-feedback">
+                                            <span data-en="City is required" data-ur="شہر ضروری ہے" data-pn="ਸ਼ਹਿਰ ਲੋੜੀਂਦਾ ਹੈ" data-sd="شهر گهربل آهي">City is required</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="mb-4">
+                                    <label for="address" class="form-label fw-semibold" data-en="Complete Address" data-ur="مکمل پتہ" data-pn="ਪੂਰਾ ਪਤਾ" data-sd="مڪمل پتو">Complete Address</label>
+                                    <textarea class="form-control" id="address" name="address" rows="3" required
+                                              data-en-placeholder="Enter your complete address"
+                                              data-ur-placeholder="اپنا مکمل پتہ درج کریں"
+                                              data-pn-placeholder="ਆਪਣਾ ਪੂਰ��� ਪਤਾ ਦਰਜ ਕਰੋ"
+                                              data-sd-placeholder="پنهنجو مڪمل پتو داخل ڪريو"
+                                              placeholder="Enter your complete address"></textarea>
+                                    <div class="invalid-feedback">
+                                        <span data-en="Address is required" data-ur="پتہ ضروری ہے" data-pn="ਪਤਾ ਲੋੜੀਂਦਾ ਹੈ" data-sd="پتو گهربل آهي">Address is required</span>
+                                    </div>
+                                </div>
+
+                                <!-- Password Section -->
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label for="password" class="form-label fw-semibold" data-en="Password" data-ur="پاس ورڈ" data-pn="ਪਾਸਵਰਡ" data-sd="پاس ورڊ">Password</label>
+                                        <div class="input-group">
+                                            <input type="password" class="form-control" id="password" name="password" required
+                                                   minlength="8" pattern="^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$"
+                                                   data-en-placeholder="At least 8 characters"
+                                                   data-ur-placeholder="کم از کم 8 حروف"
+                                                   data-pn-placeholder="ਘੱਟੋ ਘੱਟ 8 ਅੱਖਰ"
+                                                   data-sd-placeholder="گهٽ ۾ گهٽ 8 اکر"
+                                                   placeholder="At least 8 characters">
+                                            <button class="btn btn-outline-secondary" type="button" id="togglePassword1">
+                                                <i class="bi bi-eye" id="passwordIcon1"></i>
+                                            </button>
+                                        </div>
+                                        <div class="password-strength mt-2">
+                                            <div class="progress" style="height: 4px;">
+                                                <div class="progress-bar" id="passwordStrength" style="width: 0%"></div>
+                                            </div>
+                                            <small class="text-muted" id="passwordStrengthText" data-en="Password strength" data-ur="پاس ورڈ کی مضبوطی" data-pn="ਪਾਸ���ਰਡ ਦੀ ਮਜ਼ਬੂਤੀ" data-sd="پاس ورڊ جي مضبوطي">Password strength</small>
+                                        </div>
+                                        <div class="invalid-feedback">
+                                            <span data-en="Password must be at least 8 characters with uppercase, lowercase, number and special character" data-ur="پاس ورڈ کم از کم 8 حروف ہونا چاہیے جس میں بڑے، چھوٹے حروف، نمبر اور خاص نشان ہو" data-pn="ਪਾਸਵਰਡ ਘੱਟੋ ਘੱਟ 8 ਅੱਖਰਾਂ ਦਾ ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ ਜਿਸ ਵਿੱਚ ਵੱਡੇ, ਛੋਟੇ ਅੱਖਰ, ਨੰਬਰ ਅਤੇ ਵਿਸ਼ੇਸ਼ ਨਿਸ਼ਾਨ ਹੋਵੇ" data-sd="پاس ورڊ گهٽ ۾ گهٽ 8 اکرن جو هجڻ گهرجي جنهن ۾ وڏا، ننڍا اکر، نمبر ۽ خاص نشان هجي">Password must be at least 8 characters with uppercase, lowercase, number and special character</span>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label for="confirmPassword" class="form-label fw-semibold" data-en="Confirm Password" data-ur="پاس ورڈ کی تصدیق" data-pn="ਪਾਸਵ���ਡ ਦੀ ਤਸਦੀਕ" data-sd="پاس ورڊ جي تصديق">Confirm Password</label>
+                                        <div class="input-group">
+                                            <input type="password" class="form-control" id="confirmPassword" name="confirmPassword" required
+                                                   data-en-placeholder="Repeat your password"
+                                                   data-ur-placeholder="اپنا پاس ورڈ دہرائیں"
+                                                   data-pn-placeholder="ਆਪਣਾ ਪਾਸਵਰਡ ਦਹਰਾਓ"
+                                                   data-sd-placeholder="پنهنجو پاس ورڊ ورجايو"
+                                                   placeholder="Repeat your password">
+                                            <button class="btn btn-outline-secondary" type="button" id="togglePassword2">
+                                                <i class="bi bi-eye" id="passwordIcon2"></i>
+                                            </button>
+                                        </div>
+                                        <div class="invalid-feedback">
+                                            <span data-en="Passwords do not match" data-ur="پاس ورڈ میل نہیں کھاتے" data-pn="ਪਾਸਵਰਡ ਮੇਲ ਨਹੀਂ ਖਾਂਦੇ" data-sd="پاس ورڊ ميل نٿا کائين">Passwords do not match</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Terms and Conditions -->
+                                <div class="mb-4">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="agreeTerms" name="agreeTerms" required>
+                                        <label class="form-check-label" for="agreeTerms">
+                                            <span data-en="I agree to the " data-ur="میں اس سے اتفاق کرتا ہوں " data-pn="ਮੈਂ ਇਸ ਨਾਲ ਸਹਿਮਤ ਹਾਂ " data-sd="مان ان سان متفق آهيان ">I agree to the </span>
+                                            <a href="#" class="text-success" data-bs-toggle="modal" data-bs-target="#termsModal" data-en="Terms & Conditions" data-ur="شرائط و ضوابط" data-pn="ਨਿਯਮ ਤੇ ਸ਼ਰਤਾਂ" data-sd="ضابطا ۽ شرطون">Terms & Conditions</a>
+                                            <span data-en=" and " data-ur=" ا��ر " data-pn=" ਅਤੇ " data-sd=" ۽ "> and </span>
+                                            <a href="#" class="text-success" data-bs-toggle="modal" data-bs-target="#privacyModal" data-en="Privacy Policy" data-ur="پرائیویسی پالیسی" data-pn="ਗੁਪਤਤਾ ਨੀਤੀ" data-sd="رازداري پاليسي">Privacy Policy</a>
+                                        </label>
+                                        <div class="invalid-feedback">
+                                            <span data-en="You must agree to the terms and conditions" data-ur="آپ کو شرائط و ضوابط سے اتفاق کرنا ہوگا" data-pn="ਤੁਹਾਨੂੰ ��ਿਯਮ ਤੇ ਸ਼ਰਤਾਂ ਨਾਲ ਸਹਿਮਤ ਹੋਣਾ ਪਵੇਗਾ" data-sd="توهان کي ضابطن ۽ شرطن سان متفق ٿيڻو پوندو">You must agree to the terms and conditions</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Marketing Consent -->
+                                <div class="mb-4">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="marketingConsent" name="marketingConsent">
+                                        <label class="form-check-label" for="marketingConsent">
+                                            <span data-en="Send me updates about new features, market prices, and farming tips" data-ur="مجھے نئی خصوصیات، مارکیٹ کی قیمتوں، اور کاشتکاری کے ٹپس کے بارے میں اپڈیٹ بھیجیں" data-pn="ਮੈਨੂੰ ਨਵੀਆਂ ਵਿਸ਼ੇਸ਼ਤਾਵਾਂ, ਮਾਰਕੀਟ ਦੀਆਂ ਕੀਮਤਾਂ ਅਤੇ ਖੇਤੀਬਾੜੀ ਦੇ ਸੁਝਾਵਾਂ ਬਾਰੇ ਅੱਪਡੇਟ ਭੇਜੋ" data-sd="مون کي نوين خصوصيتن، مارڪيٽ جي قيمتن، ۽ زراعت جي صلاحن بابت اپڊيٽ موڪليو">Send me updates about new features, market prices, and farming tips</span>
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <!-- Submit Button -->
+                                <div class="text-center">
+                                    <button type="submit" class="btn btn-success btn-lg px-5" data-original-text="Create Account">
+                                        <i class="bi bi-check-circle me-2"></i>
+                                        <span data-en="Create Account" data-ur="اکاؤنٹ بنائیں" data-pn="ਖਾਤਾ ਬਣਾਓ" data-sd="اڪائونٽ ٺاهيو">Create Account</span>
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Login Link -->
+                    <div class="text-center mt-4">
+                        <span class="text-muted" data-en="Already have an account?" data-ur="پہلے سے اکاؤنٹ ہے؟" data-pn="ਪਹਿਲਾਂ ਤੋਂ ਖਾਤਾ ਹੈ?" data-sd="اڳ ۾ ئي اڪائونٽ آهي؟">Already have an account?</span>
+                        <a href="login.html" class="text-success fw-semibold text-decoration-none ms-1" data-en="Login here" data-ur="یہاں لاگ ان کریں" data-pn="ਇੱਥੇ ਲਾਗਇਨ ਕਰੋ" data-sd="هتي لاگ ان ڪريو">Login here</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Terms & Conditions Modal -->
+    <div class="modal fade" id="termsModal" tabindex="-1">
+        <div class="modal-dialog modal-lg modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" data-en="Terms & Conditions" data-ur="شرائط و ضوابط" data-pn="ਨਿਯਮ ਤੇ ਸ਼ਰਤਾਂ" data-sd="ضابطا ۽ شرطون">Terms & Conditions</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <h6 data-en="1. Acceptance of Terms" data-ur="1. شرائط کی قبولیت" data-pn="1. ਨਿਯਮਾਂ ਦੀ ਸਵੀਕ੍ਰਿਤੀ" data-sd="1. شرطن جي قبوليت">1. Acceptance of Terms</h6>
+                    <p data-en="By registering for AgriBids, you agree to comply with and be bound by these terms and conditions." data-ur="AgriBids کے لیے رجسٹر کرنے سے، آپ ان شرائط و ضوابط کی پابندی کرنے پر اتفاق کرتے ہیں۔" data-pn="AgriBids ਲਈ ਰਜਿਸਟਰ ਕਰਕੇ, ਤੁਸੀਂ ਇਨ੍ਹਾਂ ਨਿਯਮਾਂ ਅਤੇ ਸ਼ਰਤਾਂ ਦੀ ਪਾਲਣਾ ਕਰਨ ਲਈ ਸ���ਿਮਤ ਹੁੰਦੇ ਹ��।" data-sd="AgriBids لاءِ رجسٽر ڪرڻ سان، توهان انهن شرطن ۽ ضابطن جي پابندي ڪرڻ تي متفق آهيو.">By registering for AgriBids, you agree to comply with and be bound by these terms and conditions.</p>
+
+                    <h6 data-en="2. User Responsibilities" data-ur="2. صارف کی ذمہ داریاں" data-pn="2. ਵਰਤੋਂਕਾਰ ਦੀਆਂ ਜ਼ਿੰਮੇਵਾਰੀਆਂ" data-sd="2. استعمال ڪندڙ جا فرض">2. User Responsibilities</h6>
+                    <p data-en="Users must provide accurate information, maintain account security, and use the platform responsibly." data-ur="صارفین کو درست معلومات فراہم کرنی چاہیے، اکاؤنٹ کی سیکیورٹی برقرار رکھنی چاہیے، اور پلیٹ فارم کو ذمہ داری سے استعمال کرنا چاہیے۔" data-pn="ਵਰਤੋਂਕਾਰਾਂ ��ੂੰ ਸਹੀ ਜਾਣਕਾਰੀ ਪ੍ਰਦਾਨ ਕਰਨੀ ਚਾਹੀਦ��� ਹੈ, ਖਾਤੇ ਦੀ ਸੁਰੱਖਿਆ ਬਣਾਈ ਰੱਖਣੀ ਚਾਹੀਦੀ ਹੈ, ਅਤੇ ਪਲੇਟਫਾਰਮ ਦੀ ਜ਼ਿੰਮੇਵਾਰੀ ਨਾਲ ਵਰਤੋਂ ਕਰਨੀ ਚਾਹੀਦੀ ਹੈ।" data-sd="استعمال ڪندڙن کي صحيح معلومات فراهم ڪرڻ گهرجن، اڪائونٽ جي سڪيورٽي برقرار رکڻ گهرجي، ۽ پليٽ فارم کي ذميواري سان استعمال ڪرڻ گهرجي.">Users must provide accurate information, maintain account security, and use the platform responsibly.</p>
+
+                    <h6 data-en="3. Platform Usage" data-ur="3. پلیٹ فارم کا استعمال" data-pn="3. ਪਲੇਟਫਾਰਮ ਦੀ ਵਰਤੋਂ" data-sd="3. پليٽ فارم جو استعمال">3. Platform Usage</h6>
+                    <p data-en="AgriBids is a marketplace for agricultural products. All transactions are between users, and AgriBids facilitates these connections." data-ur="AgriBids زرعی مصنوعات کے لیے ایک بازار ہے۔ تمام لین دین صارفین کے درمیان ہے، اور AgriBids ان رابطوں کو آسان بناتا ہے۔" data-pn="AgriBids ਖੇਤੀਬਾੜੀ ਉਤਪਾਦਾਂ ਲਈ ਇੱਕ ਬਾਜ਼ਾਰ ਹੈ। ਸਾਰੇ ਲੈਣ-ਦੇਣ ਵਰਤੋਂਕਾਰ���ਂ ਵਿਚਕਾਰ ਹਨ, ਅਤੇ AgriBids ਇਨ੍ਹਾਂ ਕਨੈਕਸ਼ਨਾਂ ਨੂੰ ਸੁਵਿਧਾਜਨਕ ਬਣਾਉਂਦਾ ਹੈ।" data-sd="AgriBids زراعتي شين لاءِ هڪ بازار آهي. س��ئي ٽرانزيڪشن استعمال ڪندڙن جي وچ ۾ آهن، ۽ AgriBids انهن رابطن کي آسان بڻائي ٿو.">AgriBids is a marketplace for agricultural products. All transactions are between users, and AgriBids facilitates these connections.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Privacy Policy Modal -->
+    <div class="modal fade" id="privacyModal" tabindex="-1">
+        <div class="modal-dialog modal-lg modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" data-en="Privacy Policy" data-ur="پرائیویسی پالیسی" data-pn="ਗੁਪਤਤਾ ਨੀਤੀ" data-sd="رازداري پاليسي">Privacy Policy</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <h6 data-en="Data Collection" data-ur="ڈیٹا کی جمع آوری" data-pn="ਡਾਟਾ ਇਕੱਠ��� ਕਰਨਾ" data-sd="ڊيٽا گڏ ڪرڻ">Data Collection</h6>
+                    <p data-en="We collect information you provide directly, such as account details, crop information, and communication preferences." data-ur="ہم وہ معلو��ات جمع کرتے ہیں جو آپ براہ راست فراہم کرتے ہیں، جیسے اکاؤنٹ کی تفصیلات، فصل کی معلومات، اور رابطے کی ترجیحات۔" data-pn="ਅਸੀਂ ਉਹ ਜਾਣਕਾਰੀ ਇਕੱਠੀ ਕਰਦੇ ਹਾਂ ਜੋ ਤ���ਸੀਂ ਸਿੱਧੇ ਪ੍ਰਦਾਨ ਕਰਦੇ ਹੋ, ਜਿਵੇਂ ਕਿ ਖਾਤੇ ਦੇ ਵੇਰਵੇ, ਫਸਲਾਂ ਦੀ ਜਾਣਕਾਰੀ, ਅਤੇ ਸੰਚਾਰ ਤਰਜੀਹਾਂ।" data-sd="اسان اها معلومات گڏ ڪريون ٿا جيڪي توهان سڌو ڏيو ٿا، جهڙوڪ اڪائونٽ جا تفصيل، فصل جي معلومات، ۽ رابطي جا ترجيحات.">We collect information you provide directly, such as account details, crop information, and communication preferences.</p>
+
+                    <h6 data-en="Data Usage" data-ur="ڈیٹا کا استعمال" data-pn="ਡਾਟਾ ਦੀ ਵਰਤੋਂ" data-sd="ڊيٽا جو استعمال">Data Usage</h6>
+                    <p data-en="Your information is used to provide services, facilitate transactions, send updates, and improve our platform." data-ur="آپ کی معلومات خدمات فراہم کرنے، لین دین کو آسان بنانے، اپ ڈیٹس بھیجنے، اور ہمارے پل��ٹ فارم کو بہتر بنانے کے لیے استعمال ہوتی ہے۔" data-pn="ਤੁਹਾਡੀ ਜਾਣਕਾਰੀ ਦੀ ਵਰਤੋਂ ਸੇਵਾਵਾਂ ਪ੍ਰਦਾਨ ਕਰਨ, ਲੈਣ-ਦੇਣ ਨੂੰ ਸੁਵਿਧਾਜਨਕ ਬਣਾਉਣ, ਅੱਪਡੇਟ ਭੇਜਣ, ��ਤੇ ਸਾਡੇ ਪਲੇਟਫਾਰਮ ਨੂੰ ਬਿਹਤਰ ਬਣਾਉਣ ਲਈ ਕੀਤੀ ਜਾਂਦੀ ਹੈ।" data-sd="توهان جي معلومات جو استعمال خدمتون مهيا ڪرڻ، ٽرانزيڪشن کي آسان بڻائڻ، اپڊيٽس موڪلڻ، ۽ اسان جي پليٽ فارم کي بهتر بڻائڻ لاءِ ڪيو ويندو آهي.">Your information is used to provide services, facilitate transactions, send updates, and improve our platform.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-light py-4">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <div class="d-flex align-items-center">
+                        <i class="bi bi-leaf-fill text-success me-2"></i>
+                        <span class="fw-bold">AgriBids</span>
+                        <span class="ms-2 text-muted">© 2024 All rights reserved</span>
+                    </div>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <a href="#" class="text-light text-decoration-none me-3" data-en="Privacy Policy" data-ur="پرائیویسی پالیسی" data-pn="ਗੁਪਤਤਾ ਨੀਤੀ" data-sd="رازداري پاليسي">Privacy Policy</a>
+                    <a href="#" class="text-light text-decoration-none me-3" data-en="Terms of Service" data-ur="خدمات کی شرائط" data-pn="ਸੇਵਾ ਦੀਆਂ ਸ਼ਰਤਾਂ" data-sd="خدمت جون شرطون">Terms of Service</a>
+                    <a href="#" class="text-light text-decoration-none" data-en="Support" data-ur="سپورٹ" data-pn="ਸਹਾਇਤਾ" data-sd="مدد">Support</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Float -->
+    <div class="whatsapp-float position-fixed bottom-0 end-0 m-4">
+        <a href="https://wa.me/923001234567" target="_blank" class="btn btn-success rounded-circle p-3 shadow-lg whatsapp-contact" data-phone="+923001234567" data-message="I need help with AgriBids registration">
+            <i class="bi bi-whatsapp fs-4"></i>
+        </a>
+    </div>
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Language Support -->
+    <script src="../js/language.js"></script>
+    <!-- Main JavaScript -->
+    <script src="../js/main.js"></script>
+
+    <script>
+        // Custom notification function for Urdu-English messages
+        function showCustomNotification(message, type = 'info') {
+            // Create notification element
+            const notification = document.createElement('div');
+            notification.className = `alert alert-${type} alert-dismissible fade show position-fixed`;
+            notification.style.cssText = 'top: 20px; right: 20px; z-index: 9999; min-width: 300px; box-shadow: 0 4px 12px rgba(0,0,0,0.15);';
+            
+            // Add icon based on type
+            const icon = type === 'success' ? 'bi-check-circle-fill' : 
+                        type === 'error' ? 'bi-exclamation-circle-fill' : 
+                        'bi-info-circle-fill';
+            
+            notification.innerHTML = `
+                <div class="d-flex align-items-center">
+                    <i class="bi ${icon} me-2"></i>
+                    <span>${message}</span>
+                </div>
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            `;
+
+            document.body.appendChild(notification);
+
+            // Auto remove after 5 seconds
+            setTimeout(() => {
+                if (notification.parentElement) {
+                    notification.remove();
+                }
+            }, 5000);
+        }
+
+        // Registration page specific JavaScript
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeRegistration();
+            setupEventListeners();
+        });
+
+        function initializeRegistration() {
+            // Initialize file upload
+            setupProfilePictureUpload();
+
+            // Initialize password strength meter
+            setupPasswordStrength();
+
+            // Initialize form validation
+            setupFormValidation();
+        }
+
+        function setupEventListeners() {
+            // Password toggle handlers
+            setupPasswordToggle('togglePassword1', 'password', 'passwordIcon1');
+            setupPasswordToggle('togglePassword2', 'confirmPassword', 'passwordIcon2');
+
+            // Password strength checker
+            document.getElementById('password').addEventListener('input', checkPasswordStrength);
+
+            // Confirm password checker
+            document.getElementById('confirmPassword').addEventListener('input', checkPasswordMatch);
+
+            // CNIC formatter
+            document.getElementById('cnic').addEventListener('input', formatCNIC);
+
+            // Form submission - remove existing listener first to avoid conflicts
+            const form = document.querySelector('.registration-form');
+            const newForm = form.cloneNode(true);
+            form.parentNode.replaceChild(newForm, form);
+            newForm.addEventListener('submit', handleRegistration);
+        }
+
+        function setupProfilePictureUpload() {
+            const uploadArea = document.getElementById('profileUploadArea');
+            const fileInput = document.getElementById('profilePicture');
+            const preview = document.getElementById('profilePreview');
+            const removeBtn = document.getElementById('removePicture');
+
+            // Click to upload
+            uploadArea.addEventListener('click', () => {
+                if (!uploadArea.classList.contains('has-image')) {
+                    fileInput.click();
+                }
+            });
+
+            // Drag and drop
+            uploadArea.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                uploadArea.classList.add('drag-over');
+            });
+
+            uploadArea.addEventListener('dragleave', () => {
+                uploadArea.classList.remove('drag-over');
+            });
+
+            uploadArea.addEventListener('drop', (e) => {
+                e.preventDefault();
+                uploadArea.classList.remove('drag-over');
+                const files = e.dataTransfer.files;
+                if (files.length > 0) {
+                    handleFileUpload(files[0]);
+                }
+            });
+
+            // File input change
+            fileInput.addEventListener('change', (e) => {
+                if (e.target.files.length > 0) {
+                    handleFileUpload(e.target.files[0]);
+                }
+            });
+
+            // Remove picture
+            removeBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                removeProfilePicture();
+            });
+        }
+
+        function handleFileUpload(file) {
+            // Validate file
+            if (!validateImageFile(file)) {
+                return;
+            }
+
+            // Show preview
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                showImagePreview(e.target.result);
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function validateImageFile(file) {
+            const allowedTypes = ['image/jpeg', 'image/jpg', 'image/png', 'image/webp'];
+            const maxSize = 5 * 1024 * 1024; // 5MB
+
+            if (!allowedTypes.includes(file.type)) {
+                if (window.AgriBidsMain) {
+                    window.AgriBidsMain.showNotification('Please select a valid image file (JPG, PNG, WebP)', 'error');
+                }
+                return false;
+            }
+
+            if (file.size > maxSize) {
+                if (window.AgriBidsMain) {
+                    window.AgriBidsMain.showNotification('File size must be less than 5MB', 'error');
+                }
+                return false;
+            }
+
+            return true;
+        }
+
+        function showImagePreview(imageSrc) {
+            const uploadArea = document.getElementById('profileUploadArea');
+            const preview = document.getElementById('profilePreview');
+            const removeBtn = document.getElementById('removePicture');
+
+            preview.innerHTML = `<img src="${imageSrc}" alt="Profile Preview">`;
+            uploadArea.classList.add('has-image');
+            removeBtn.classList.remove('d-none');
+        }
+
+        function removeProfilePicture() {
+            const uploadArea = document.getElementById('profileUploadArea');
+            const preview = document.getElementById('profilePreview');
+            const removeBtn = document.getElementById('removePicture');
+            const fileInput = document.getElementById('profilePicture');
+
+            preview.innerHTML = `
+                <div class="upload-placeholder d-flex flex-column align-items-center justify-content-center h-100">
+                    <i class="bi bi-camera-fill text-success mb-2" style="font-size: 2rem;"></i>
+                    <small class="text-muted text-center px-2" data-en="Upload Photo" data-ur="تصویر اپ لوڈ کریں" data-pn="ਫੋਟੋ ਅੱਪਲੋਡ ਕਰੋ" data-sd="فوٽو اپ لوڊ ڪريو">Upload Photo</small>
+                </div>
+            `;
+            uploadArea.classList.remove('has-image');
+            removeBtn.classList.add('d-none');
+            fileInput.value = '';
+        }
+
+        function setupPasswordStrength() {
+            const passwordInput = document.getElementById('password');
+            const strengthBar = document.getElementById('passwordStrength');
+            const strengthText = document.getElementById('passwordStrengthText');
+
+            passwordInput.addEventListener('input', () => {
+                const password = passwordInput.value;
+                const strength = calculatePasswordStrength(password);
+
+                strengthBar.style.width = strength.percentage + '%';
+                strengthBar.className = `progress-bar ${strength.class}`;
+                strengthText.textContent = strength.text;
+            });
+        }
+
+        function calculatePasswordStrength(password) {
+            let score = 0;
+            let text = 'Weak';
+            let className = 'bg-danger';
+
+            if (password.length >= 8) score += 25;
+            if (/[a-z]/.test(password)) score += 25;
+            if (/[A-Z]/.test(password)) score += 25;
+            if (/[0-9]/.test(password)) score += 15;
+            if (/[^A-Za-z0-9]/.test(password)) score += 10;
+
+            if (score >= 75) {
+                text = 'Strong';
+                className = 'bg-success';
+            } else if (score >= 50) {
+                text = 'Medium';
+                className = 'bg-warning';
+            }
+
+            return {
+                percentage: Math.min(score, 100),
+                text: text,
+                class: className
+            };
+        }
+
+        function setupPasswordToggle(buttonId, inputId, iconId) {
+            document.getElementById(buttonId).addEventListener('click', () => {
+                const input = document.getElementById(inputId);
+                const icon = document.getElementById(iconId);
+
+                if (input.type === 'password') {
+                    input.type = 'text';
+                    icon.classList.remove('bi-eye');
+                    icon.classList.add('bi-eye-slash');
+                } else {
+                    input.type = 'password';
+                    icon.classList.remove('bi-eye-slash');
+                    icon.classList.add('bi-eye');
+                }
+            });
+        }
+
+        function checkPasswordStrength() {
+            const password = document.getElementById('password').value;
+            const strengthBar = document.getElementById('passwordStrength');
+            const strengthText = document.getElementById('passwordStrengthText');
+
+            const strength = calculatePasswordStrength(password);
+            strengthBar.style.width = strength.percentage + '%';
+            strengthBar.className = `progress-bar ${strength.class}`;
+
+            const currentLang = localStorage.getItem('agribids_language') || 'en';
+            const strengthTexts = {
+                'Weak': { en: 'Weak', ur: 'کمزور', pn: 'ਕਮਜ਼ੋਰ', sd: 'ڪمزور' },
+                'Medium': { en: 'Medium', ur: 'درمیانہ', pn: 'ਮੱਧ���', sd: 'وچولو' },
+                'Strong': { en: 'Strong', ur: 'مضبوط', pn: '���ਜ਼ਬੂਤ', sd: 'مضبوط' }
+            };
+
+            strengthText.textContent = strengthTexts[strength.text][currentLang];
+        }
+
+        function checkPasswordMatch() {
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            const confirmInput = document.getElementById('confirmPassword');
+
+            if (confirmPassword && password !== confirmPassword) {
+                confirmInput.setCustomValidity('Passwords do not match');
+            } else {
+                confirmInput.setCustomValidity('');
+            }
+        }
+
+        function formatCNIC(e) {
+            let value = e.target.value.replace(/\D/g, '');
+
+            if (value.length >= 5) {
+                value = value.substring(0, 5) + '-' + value.substring(5);
+            }
+            if (value.length >= 13) {
+                value = value.substring(0, 13) + '-' + value.substring(13, 14);
+            }
+
+            e.target.value = value;
+        }
+
+        function setupFormValidation() {
+            const form = document.querySelector('.registration-form');
+
+            form.addEventListener('submit', (e) => {
+                if (!form.checkValidity()) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                }
+                form.classList.add('was-validated');
+            });
+        }
+
+        function handleRegistration(e) {
+            e.preventDefault();
+
+            const form = e.target;
+            const formData = new FormData(form);
+            const submitBtn = form.querySelector('button[type="submit"]');
+
+            // Show loading state
+            const originalText = submitBtn.innerHTML;
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Creating account...';
+
+            // Validate form
+            if (!form.checkValidity()) {
+                form.classList.add('was-validated');
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = originalText;
+                showCustomNotification('Please fill in all required fields correctly.', 'error');
+                return;
+            }
+
+            // Additional validation
+            const password = formData.get('password');
+            const confirmPassword = formData.get('confirmPassword');
+            const agreeTerms = formData.get('agreeTerms');
+
+            if (password !== confirmPassword) {
+                showCustomNotification('Passwords do not match.', 'error');
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = originalText;
+                return;
+            }
+
+            if (!agreeTerms) {
+                showCustomNotification('You must agree to the Terms & Conditions.', 'error');
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = originalText;
+                return;
+            }
+
+            // Prepare user data for registration
+            const userData = {
+                name: formData.get('fullName'),
+                businessName: formData.get('businessName'),
+                businessType: formData.get('businessType'),
+                email: formData.get('email'),
+                phone: formData.get('phoneNumber'),
+                phoneNumber: formData.get('phoneNumber'),
+                password: formData.get('password'),
+                confirmPassword: formData.get('confirmPassword'),
+                userType: 'farmer', // Default to farmer
+                cnic: formData.get('cnic'),
+                province: formData.get('province'),
+                city: formData.get('city'),
+                address: formData.get('address'),
+                marketingConsent: formData.get('marketingConsent') === 'on'
+            };
+
+            // Simulate registration process
+            setTimeout(() => {
+                try {
+                    let newUser = null;
+
+                    // Check if auth.js registerUser function is available
+                    if (window.registerUser && typeof window.registerUser === 'function') {
+                        newUser = window.registerUser(userData);
+
+                        if (newUser) {
+                            handleSuccessfulRegistration(newUser);
+                        } else {
+                            showCustomNotification('Registration failed. Email or phone may already exist.', 'error');
+                            submitBtn.disabled = false;
+                            submitBtn.innerHTML = originalText;
+                        }
+                    } else {
+                        // Fallback registration if auth.js is not loaded properly
+                        console.log('Using fallback registration method');
+                        newUser = createUserDirectly(userData);
+                        handleSuccessfulRegistration(newUser);
+                    }
+                } catch (error) {
+                    console.error('Registration error:', error);
+                    showCustomNotification('An error occurred during registration. Please try again.', 'error');
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = originalText;
+                }
+            }, 2000);
+        }
+
+        function createUserDirectly(userData) {
+            // Create new user object
+            const newUser = {
+                id: Date.now(),
+                name: userData.name,
+                fullName: userData.name,
+                businessName: userData.businessName,
+                businessType: userData.businessType,
+                email: userData.email,
+                phone: userData.phone,
+                type: 'farmer',
+                cnic: userData.cnic,
+                province: userData.province,
+                city: userData.city,
+                address: userData.address,
+                marketingConsent: userData.marketingConsent,
+                verified: true,
+                registrationDate: new Date().toISOString()
+            };
+
+            return newUser;
+        }
+
+        function handleSuccessfulRegistration(user) {
+            // Store user data
+            localStorage.setItem('agribids_user', JSON.stringify(user));
+
+            // Show success message
+            const currentLang = localStorage.getItem('agribids_language') || 'en';
+            const successMessages = {
+                'en': 'Account created successfully! Welcome to AgriBids. Redirecting to your dashboard...',
+                'pn': 'Account created successfully! Welcome to AgriBids.',
+                'sd': 'Account created successfully! Welcome to AgriBids.'
+            };
+
+            showCustomNotification(successMessages[currentLang], 'success');
+
+            // Redirect to dashboard
+            setTimeout(() => {
+                window.location.href = 'farmer-dashboard.html';
+            }, 2000);
+        }
+
+        function showOTPVerification(phone) {
+            // This would show OTP modal similar to login page
+            const modalHTML = `
+                <div class="modal fade" id="otpVerificationModal" tabindex="-1">
+                    <div class="modal-dialog modal-dialog-centered">
+                        <div class="modal-content">
+                            <div class="modal-header border-0 text-center">
+                                <div class="w-100">
+                                    <i class="bi bi-shield-check display-4 text-success mb-3"></i>
+                                    <h4 class="modal-title">Phone Verification</h4>
+                                </div>
+                            </div>
+                            <div class="modal-body text-center">
+                                <p class="mb-4">We've sent a 6-digit verification code to<br><strong>${phone}</strong></p>
+                                <div class="otp-input-container mb-4">
+                                    <input type="text" class="form-control form-control-lg text-center" maxlength="6" placeholder="000000" id="otpCode">
+                                </div>
+                                <button class="btn btn-success btn-lg w-100 mb-3" onclick="verifyOTP()">Verify & Complete Registration</button>
+                                <button class="btn btn-link" onclick="resendOTP()">Resend Code</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            document.body.insertAdjacentHTML('beforeend', modalHTML);
+            const modal = new bootstrap.Modal(document.getElementById('otpVerificationModal'), {
+                backdrop: 'static',
+                keyboard: false
+            });
+            modal.show();
+        }
+
+        function verifyOTP() {
+            const otpCode = document.getElementById('otpCode').value;
+
+            if (otpCode.length === 6) {
+                // Simulate verification
+                const pendingUser = JSON.parse(localStorage.getItem('agribids_pending_user'));
+
+                // Move to verified users
+                localStorage.setItem('agribids_user', JSON.stringify(pendingUser));
+                localStorage.removeItem('agribids_pending_user');
+
+                if (window.AgriBidsMain) {
+                    window.AgriBidsMain.showNotification('Phone verified successfully! Welcome to AgriBids!', 'success');
+                }
+
+                // Close modal and redirect
+                const modal = bootstrap.Modal.getInstance(document.getElementById('otpVerificationModal'));
+                modal.hide();
+
+                setTimeout(() => {
+                    window.location.href = 'farmer-dashboard.html';
+                }, 2000);
+            } else {
+                if (window.AgriBidsMain) {
+                    window.AgriBidsMain.showNotification('Please enter a valid 6-digit code', 'error');
+                }
+            }
+        }
+
+        function resendOTP() {
+            if (window.AgriBidsMain) {
+                window.AgriBidsMain.showNotification('Verification code sent again!', 'info');
+            }
+        }
+    </script>
+</body>
+</html>
