@@ -192,7 +192,7 @@
                             <i class="bi bi-currency-rupee display-4 text-success"></i>
                         </div>
                         <h5 data-en="Better Prices" data-pn="ਬਿਹਤਰ ਕੀਮਤਾਂ" data-sd="بهتر قيمتون">Better Prices</h5>
-                        <p data-en="Get 20-30% more profit by selling directly to buyers" data-pn="ਖਰੀਦਦਾਰਾਂ ਨੂੰ ਸਿੱਧਾ ਵੇਚ ਕੇ 20-30% ਜ਼ਿਆਦਾ ਮੁਨਾਫ���ਾ ਪਾਓ" data-sd="خ��يدارن کي سڌو وڪڻي 20-30% وڌيڪ نفعو حاصل ڪريو">
+                        <p data-en="Get 20-30% more profit by selling directly to buyers" data-pn="ਖਰੀਦਦਾਰਾਂ ਨੂੰ ਸਿੱਧਾ ਵੇਚ ਕੇ 20-30% ਜ਼ਿਆਦਾ ਮੁਨਾਫ਼ਾ ਪਾਓ" data-sd="خ��يدارن کي سڌو وڪڻي 20-30% وڌيڪ نفعو حاصل ڪريو">
                             Get 20-30% more profit by selling directly to buyers
                         </p>
                     </div>
@@ -361,7 +361,7 @@
             <div class="row g-4">
                 <div class="col-md-4">
                     <h5 class="text-success mb-3"><i class="bi bi-leaf-fill me-2"></i>AgriBids</h5>
-                    <p data-en="Pakistan's most trusted agricultural platform connecting farmers directly with buyers." data-pn="ਪਾਕਿਸਤਾਨ ���ਾ ਸਭ ਤੋਂ ਭਰੋਸੇਮੰਦ ਖੇਤੀਬਾੜੀ ਪਲੇਟਫਾਰਮ ਜੋ ਕਿਸਾਨਾਂ ਨੂੰ ਸਿੱਧੇ ਖਰੀਦਦਾਰਾਂ ਨਾਲ ਜੋੜਦਾ ਹੈ।" data-sd="پاڪستان جو سڀ کان قابل اعتماد زرعي پليٽ فارم جيڪو هارين کي سڌو خريدارن سان ڳنڍي ٿو.">
+                    <p data-en="Pakistan's most trusted agricultural platform connecting farmers directly with buyers." data-pn="ਪਾਕਿਸਤਾਨ ���ਾ ਸਭ ਤੋਂ ਭਰੋਸੇਮੰਦ ਖੇਤੀବਾੜੀ ਪਲੇਟਫਾਰਮ ਜੋ ਕਿਸਾਨਾਂ ਨੂੰ ਸਿੱਧੇ ਖਰੀਦਦਾਰਾਂ ਨਾਲ ਜੋੜਦਾ ਹੈ।" data-sd="پاڪستان جو سڀ کان قابل اعتماد زرعي پليٽ فارم جيڪو هارين کي سڌو خريدارن سان ڳنڍي ٿو.">
                         Pakistan's most trusted agricultural platform connecting farmers directly with buyers.
                     </p>
                 </div>
@@ -418,22 +418,173 @@
         </div>
     </footer>
 
-    <!-- WhatsApp Floating Button -->
+    <!-- WhatsApp Float Button -->
     <div class="whatsapp-float">
-        <a href="https://wa.me/923001234567" target="_blank" class="btn btn-success rounded-circle d-flex align-items-center justify-content-center" style="width: 60px; height: 60px; position: fixed; bottom: 20px; right: 20px; z-index: 1000;">
+        <a href="https://wa.me/923001234567" target="_blank" class="btn btn-success rounded-circle shadow-lg">
             <i class="bi bi-whatsapp fs-4"></i>
         </a>
     </div>
 
+    <!-- Product Functions JavaScript -->
+    <script>
+        // Product page navigation
+        function openProductPage(productId) {
+            // Navigate to product detail page
+            window.location.href = `agribid-product.html?product=${productId}`;
+        }
 
-</body>
-    <!-- Bootstrap 5 JS -->
-     <script src="{% static 'js/script.js' %}"></script>
+        // Add to cart functionality
+        function addToCart(productId) {
+            // Get product details
+            const productCard = event.target.closest('.product-card');
+            const productName = productCard.querySelector('.product-title').textContent;
+            const productPrice = productCard.querySelector('.product-price').textContent;
+            const productImage = productCard.querySelector('.product-image').src;
+            
+            // Create cart item
+            const cartItem = {
+                id: productId,
+                name: productName,
+                price: productPrice,
+                image: productImage,
+                quantity: 1
+            };
+            
+            // Get existing cart from localStorage
+            let cart = JSON.parse(localStorage.getItem('agribids_cart') || '[]');
+            
+            // Check if product already exists in cart
+            const existingItemIndex = cart.findIndex(item => item.id === productId);
+            
+            if (existingItemIndex > -1) {
+                // Increase quantity if already exists
+                cart[existingItemIndex].quantity += 1;
+            } else {
+                // Add new item to cart
+                cart.push(cartItem);
+            }
+            
+            // Save cart to localStorage
+            localStorage.setItem('agribids_cart', JSON.stringify(cart));
+            
+            // Show success message
+            showCartNotification(`${productName} added to cart!`);
+            
+            // Update cart count if cart icon exists
+            updateCartCount();
+        }
+
+        // Order now functionality
+        function orderNow(productId) {
+            // Get product details
+            const productCard = event.target.closest('.product-card');
+            const productName = productCard.querySelector('.product-title').textContent;
+            const productPrice = productCard.querySelector('.product-price').textContent;
+            const sellerName = productCard.querySelector('.seller-info strong').textContent;
+            const sellerCity = productCard.querySelector('.seller-info small:last-child strong').textContent;
+            
+            // Create order object
+            const order = {
+                id: Date.now(),
+                productId: productId,
+                productName: productName,
+                productPrice: productPrice,
+                sellerName: sellerName,
+                sellerCity: sellerCity,
+                orderDate: new Date().toISOString(),
+                status: 'pending'
+            };
+            
+            // Get existing orders from localStorage
+            let orders = JSON.parse(localStorage.getItem('agribids_orders') || '[]');
+            
+            // Add new order
+            orders.push(order);
+            
+            // Save orders to localStorage
+            localStorage.setItem('agribids_orders', JSON.stringify(orders));
+            
+            // Show success message
+            showOrderNotification(`Order placed for ${productName}!`);
+            
+            // Redirect to checkout page
+            setTimeout(() => {
+                window.location.href = 'agribid-checkout.html';
+            }, 1500);
+        }
+
+        // Show cart notification
+        function showCartNotification(message) {
+            // Create notification element
+            const notification = document.createElement('div');
+            notification.className = 'alert alert-success position-fixed';
+            notification.style.cssText = 'top: 20px; right: 20px; z-index: 9999; min-width: 300px;';
+            notification.innerHTML = `
+                <i class="bi bi-check-circle me-2"></i>
+                ${message}
+                <button type="button" class="btn-close" onclick="this.parentElement.remove()"></button>
+            `;
+            
+            // Add to page
+            document.body.appendChild(notification);
+            
+            // Auto remove after 3 seconds
+            setTimeout(() => {
+                if (notification.parentElement) {
+                    notification.remove();
+                }
+            }, 3000);
+        }
+
+        // Show order notification
+        function showOrderNotification(message) {
+            // Create notification element
+            const notification = document.createElement('div');
+            notification.className = 'alert alert-info position-fixed';
+            notification.style.cssText = 'top: 20px; right: 20px; z-index: 9999; min-width: 300px;';
+            notification.innerHTML = `
+                <i class="bi bi-lightning me-2"></i>
+                ${message}
+                <button type="button" class="btn-close" onclick="this.parentElement.remove()"></button>
+            `;
+            
+            // Add to page
+            document.body.appendChild(notification);
+            
+            // Auto remove after 3 seconds
+            setTimeout(() => {
+                if (notification.parentElement) {
+                    notification.remove();
+                }
+            }, 3000);
+        }
+
+        // Update cart count in header (if cart icon exists)
+        function updateCartCount() {
+            const cart = JSON.parse(localStorage.getItem('agribids_cart') || '[]');
+            const totalItems = cart.reduce((total, item) => total + item.quantity, 0);
+            
+            // Update cart count in header if exists
+            const cartCountElement = document.querySelector('.cart-count');
+            if (cartCountElement) {
+                cartCountElement.textContent = totalItems;
+                cartCountElement.style.display = totalItems > 0 ? 'block' : 'none';
+            }
+        }
+
+        // Initialize cart count on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            updateCartCount();
+        });
+    </script>
+
+    <!-- Bootstrap JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-    <!-- Custom JS -->
-     <script src="{% static 'js/dashboard.js' %}"></script>
-    <script src="{% static 'js/language.js' %}"></script>
-    <script src="{% static 'js/auth.js' %}"></script>
-    <script src="{% static 'js/ecommerce.js' %}"></script>
-    <script src="{% static 'js/main.js' %}"></script>
+    
+    <!-- Custom Scripts -->
+    <script src="static/js/main.js"></script>
+    <script src="static/js/language.js"></script>
+    <script src="static/js/ecommerce.js"></script>
+</body>
 </html>
+

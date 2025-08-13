@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+{% load static %}
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -10,7 +11,7 @@
     <!-- Bootstrap Icons -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
     <!-- Custom CSS -->
-    <link href="../css/styles.css" rel="stylesheet">
+    <link href="{% static 'css/styles.css' %}" rel="stylesheet">
 </head>
 <body>
     <!-- Navbar -->
@@ -92,7 +93,7 @@
                             {% endif %}
 
                             <!-- Simple Registration Form -->
-                            <form class="registration-form needs-validation" method="POST" novalidate>
+                            <form class="registration-form needs-validation" method="POST" enctype="multipart/form-data" novalidate>
                                 {% csrf_token %}
                                 <!-- Profile Picture Upload - Circular and Centered -->
                                 <div class="profile-picture-section mb-4 text-center">
@@ -130,11 +131,24 @@
                                         transition: all 0.3s ease;
                                         overflow: hidden;
                                         position: relative;
+                                        background: rgba(40, 167, 69, 0.05);
                                     }
 
                                     .circular-profile-upload:hover {
                                         border-color: #20c997;
                                         transform: scale(1.05);
+                                        background: rgba(40, 167, 69, 0.1);
+                                    }
+
+                                    .circular-profile-upload.drag-over {
+                                        border-color: #20c997;
+                                        background: rgba(40, 167, 69, 0.15);
+                                        transform: scale(1.05);
+                                    }
+
+                                    .circular-profile-upload.has-image {
+                                        border-style: solid;
+                                        border-color: #28a745;
                                     }
 
                                     .circular-profile-preview {
@@ -164,11 +178,31 @@
                                         align-items: center;
                                         justify-content: center;
                                         font-size: 0.75rem;
+                                        z-index: 10;
                                     }
 
                                     .upload-placeholder {
                                         background: rgba(40, 167, 69, 0.05);
                                         border-radius: 50%;
+                                        height: 100%;
+                                        display: flex;
+                                        flex-direction: column;
+                                        align-items: center;
+                                        justify-content: center;
+                                        padding: 20px;
+                                        text-align: center;
+                                    }
+
+                                    .upload-placeholder i {
+                                        font-size: 2rem;
+                                        color: #28a745;
+                                        margin-bottom: 8px;
+                                    }
+
+                                    .upload-placeholder small {
+                                        font-size: 0.75rem;
+                                        color: #6c757d;
+                                        line-height: 1.2;
                                     }
                                 </style>
 
@@ -197,7 +231,7 @@
                                                data-sd-placeholder="پنهنجو ڪاروباري نالو داخل ڪريو"
                                                placeholder="Enter your business name">
                                         <div class="invalid-feedback">
-                                            <span data-en="Business name is required" data-ur="کاروباری نام ضروری ہے" data-pn="ਕਾਰੋਬਾਰੀ ��ਾਮ ਲੋੜੀਂਦਾ ਹੈ" data-sd="ڪاروباري نالو گهربل آهي">Business name is required</span>
+                                            <span data-en="Business name is required" data-ur="کاروباری نام ضروری ہے" data-pn="ਕਾਰੋਬਾਰੀ ਨਾਮ ਲੋੜੀਂਦਾ ਹੈ" data-sd="ڪاروباري نالو گهربل آهي">Business name is required</span>
                                         </div>
                                     </div>
                                     <div class="col-md-6 mb-3">
@@ -285,7 +319,7 @@
                                         <input type="text" class="form-control" id="city" name="city" required
                                                data-en-placeholder="Enter your city"
                                                data-ur-placeholder="اپنا شہر درج کریں"
-                                               data-pn-placeholder="ਆਪਣ��� ਸ਼ਹਿਰ ਦਰਜ ਕਰੋ"
+                                               data-pn-placeholder="ਆਪਣਾ ਸ਼ਹਿਰ ਦਰਜ ਕਰੋ"
                                                data-sd-placeholder="پنهنجو شهر داخل ڪريو"
                                                placeholder="Enter your city">
                                         <div class="invalid-feedback">
@@ -327,14 +361,14 @@
                                             <div class="progress" style="height: 4px;">
                                                 <div class="progress-bar" id="passwordStrength" style="width: 0%"></div>
                                             </div>
-                                            <small class="text-muted" id="passwordStrengthText" data-en="Password strength" data-ur="پاس ورڈ کی مضبوطی" data-pn="ਪਾਸ���ਰਡ ਦੀ ਮਜ਼ਬੂਤੀ" data-sd="پاس ورڊ جي مضبوطي">Password strength</small>
+                                            <small class="text-muted" id="passwordStrengthText" data-en="Password strength" data-ur="پاس ورڈ کی مضبوطی" data-pn="ਪਾਸਵਰਡ ਦੀ ਮਜ਼ਬੂਤੀ" data-sd="پاس ورڊ جي مضبوطي">Password strength</small>
                                         </div>
                                         <div class="invalid-feedback">
-                                            <span data-en="Password must be at least 8 characters with uppercase, lowercase, number and special character" data-ur="پاس ورڈ کم از کم 8 حروف ہونا چاہیے جس میں بڑے، چھوٹے حروف، نمبر اور خاص نشان ہو" data-pn="ਪਾਸਵਰਡ ਘੱਟੋ ਘੱਟ 8 ਅੱਖਰਾਂ ਦਾ ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ ਜਿਸ ਵਿੱਚ ਵੱਡੇ, ਛੋਟੇ ਅੱਖਰ, ਨੰਬਰ ਅਤੇ ਵਿਸ਼ੇਸ਼ ਨਿਸ਼ਾਨ ਹੋਵੇ" data-sd="پاس ورڊ گهٽ ۾ گهٽ 8 اکرن جو هجڻ گهرجي جنهن ۾ وڏا، ننڍا اکر، نمبر ۽ خاص نشان هجي">Password must be at least 8 characters with uppercase, lowercase, number and special character</span>
+                                            <span data-en="Password must be at least 8 characters with uppercase, lowercase, number and special character" data-ur="پاس ورڈ کم از کم 8 حروف ہونا چاہیے جس میں بڑے, چھوٹے حروف, نمبر اور خاص نشان ہو" data-pn="ਪਾਸਵਰਡ ਘੱਟੋ ਘੱਟ 8 ਅੱਖਰਾਂ ਦਾ ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ ਜਿਸ ਵਿੱਚ ਵੱਡੇ, ਛੋਟੇ ਅੱਖਰ, ਨੰਬਰ ਅਤੇ ਵਿਸ਼ੇਸ਼ ਨਿਸ਼ਾਨ ਹੋਵੇ" data-sd="پاس ورڊ گهٽ ۾ گهٽ 8 اکرن جو هجڻ گهرجي جنهن ۾ وڏا، ننڍا اکر، نمبر ۽ خاص نشان هجي">Password must be at least 8 characters with uppercase, lowercase, number and special character</span>
                                         </div>
                                     </div>
                                     <div class="col-md-6 mb-3">
-                                        <label for="confirmPassword" class="form-label fw-semibold" data-en="Confirm Password" data-ur="پاس ورڈ کی تصدیق" data-pn="ਪਾਸਵ���ਡ ਦੀ ਤਸਦੀਕ" data-sd="پاس ورڊ جي تصديق">Confirm Password</label>
+                                        <label for="confirmPassword" class="form-label fw-semibold" data-en="Confirm Password" data-ur="پاس ورڈ کی تصدیق" data-pn="ਪਾਸਵਰਡ ਦੀ ਤਸਦੀਕ" data-sd="پاس ورڊ جي تصديق">Confirm Password</label>
                                         <div class="input-group">
                                             <input type="password" class="form-control" id="confirmPassword" name="confirmPassword" required
                                                    data-en-placeholder="Repeat your password"
@@ -412,7 +446,7 @@
                     <p data-en="By registering for AgriBids, you agree to comply with and be bound by these terms and conditions." data-ur="AgriBids کے لیے رجسٹر کرنے سے، آپ ان شرائط و ضوابط کی پابندی کرنے پر اتفاق کرتے ہیں۔" data-pn="AgriBids ਲਈ ਰਜਿਸਟਰ ਕਰਕੇ, ਤੁਸੀਂ ਇਨ੍ਹਾਂ ਨਿਯਮਾਂ ਅਤੇ ਸ਼ਰਤਾਂ ਦੀ ਪਾਲਣਾ ਕਰਨ ਲਈ ਸ���ਿਮਤ ਹੁੰਦੇ ਹ��।" data-sd="AgriBids لاءِ رجسٽر ڪرڻ سان، توهان انهن شرطن ۽ ضابطن جي پابندي ڪرڻ تي متفق آهيو.">By registering for AgriBids, you agree to comply with and be bound by these terms and conditions.</p>
 
                     <h6 data-en="2. User Responsibilities" data-ur="2. صارف کی ذمہ داریاں" data-pn="2. ਵਰਤੋਂਕਾਰ ਦੀਆਂ ਜ਼ਿੰਮੇਵਾਰੀਆਂ" data-sd="2. استعمال ڪندڙ جا فرض">2. User Responsibilities</h6>
-                    <p data-en="Users must provide accurate information, maintain account security, and use the platform responsibly." data-ur="صارفین کو درست معلومات فراہم کرنی چاہیے، اکاؤنٹ کی سیکیورٹی برقرار رکھنی چاہیے، اور پلیٹ فارم کو ذمہ داری سے استعمال کرنا چاہیے۔" data-pn="ਵਰਤੋਂਕਾਰਾਂ ��ੂੰ ਸਹੀ ਜਾਣਕਾਰੀ ਪ੍ਰਦਾਨ ਕਰਨੀ ਚਾਹੀਦ��� ਹੈ, ਖਾਤੇ ਦੀ ਸੁਰੱਖਿਆ ਬਣਾਈ ਰੱਖਣੀ ਚਾਹੀਦੀ ਹੈ, ਅਤੇ ਪਲੇਟਫਾਰਮ ਦੀ ਜ਼ਿੰਮੇਵਾਰੀ ਨਾਲ ਵਰਤੋਂ ਕਰਨੀ ਚਾਹੀਦੀ ਹੈ।" data-sd="استعمال ڪندڙن کي صحيح معلومات فراهم ڪرڻ گهرجن، اڪائونٽ جي سڪيورٽي برقرار رکڻ گهرجي، ۽ پليٽ فارم کي ذميواري سان استعمال ڪرڻ گهرجي.">Users must provide accurate information, maintain account security, and use the platform responsibly.</p>
+                    <p data-en="Users must provide accurate information, maintain account security, and use the platform responsibly." data-ur="صارفین کو درست معلومات فراہم کرنی چاہیے، اکاؤنٹ کی سیکیورٹی برقرار رکھنی چاہیے، اور پلیٹ فارم کو ذمہ داری سے استعمال کرنا چاہیے۔" data-pn="ਵਰਤੋਂਕਾਰਾਂ ��ੂੰ ਸਹੀ ਜਾਣਕਾਰੀ ਪ੍ਰਦਾਨ ਕਰਨੀ ਚਾਹੀਦੀ ਹੈ, ਖਾਤੇ ਦੀ ਸੁਰੱਖਿਆ ਬਣਾਈ ਰੱਖਣੀ ਚਾਹੀਦੀ ਹੈ, ਅਤੇ ਪਲੇਟਫਾਰਮ ਦੀ ਜ਼ਿੰਮੇਵਾਰੀ ਨਾਲ ਵਰਤੋਂ ਕਰਨੀ ਚਾਹੀਦੀ ਹੈ।" data-sd="استعمال ڪندڙن کي صحيح معلومات فراهم ڪرڻ گهرجن، اڪائونٽ جي سڪيورٽي برقرار رکڻ گهرجي، ۽ پليٽ فارم کي ذميواري سان استعمال ڪرڻ گهرجي.">Users must provide accurate information, maintain account security, and use the platform responsibly.</p>
 
                     <h6 data-en="3. Platform Usage" data-ur="3. پلیٹ فارم کا استعمال" data-pn="3. ਪਲੇਟਫਾਰਮ ਦੀ ਵਰਤੋਂ" data-sd="3. پليٽ فارم جو استعمال">3. Platform Usage</h6>
                     <p data-en="AgriBids is a marketplace for agricultural products. All transactions are between users, and AgriBids facilitates these connections." data-ur="AgriBids زرعی مصنوعات کے لیے ایک بازار ہے۔ تمام لین دین صارفین کے درمیان ہے، اور AgriBids ان رابطوں کو آسان بناتا ہے۔" data-pn="AgriBids ਖੇਤੀਬਾੜੀ ਉਤਪਾਦਾਂ ਲਈ ਇੱਕ ਬਾਜ਼ਾਰ ਹੈ। ਸਾਰੇ ਲੈਣ-ਦੇਣ ਵਰਤੋਂਕਾਰ���ਂ ਵਿਚਕਾਰ ਹਨ, ਅਤੇ AgriBids ਇਨ੍ਹਾਂ ਕਨੈਕਸ਼ਨਾਂ ਨੂੰ ਸੁਵਿਧਾਜਨਕ ਬਣਾਉਂਦਾ ਹੈ।" data-sd="AgriBids زراعتي شين لاءِ هڪ بازار آهي. س��ئي ٽرانزيڪشن استعمال ڪندڙن جي وچ ۾ آهن، ۽ AgriBids انهن رابطن کي آسان بڻائي ٿو.">AgriBids is a marketplace for agricultural products. All transactions are between users, and AgriBids facilitates these connections.</p>
@@ -467,108 +501,256 @@
         </a>
     </div>
 
+    <!-- AI Chatbot Widget -->
+    <div class="chatbot-widget" id="chatbotWidget">
+        <!-- Chat Toggle Button -->
+        <div class="chatbot-toggle" id="chatbotToggle">
+            <i class="bi bi-chat-dots"></i>
+            <span class="chatbot-badge">AI</span>
+        </div>
+
+        <!-- Chat Window -->
+        <div class="chatbot-window" id="chatbotWindow">
+            <!-- Chat Header -->
+            <div class="chatbot-header">
+                <div class="d-flex align-items-center">
+                    <div class="chatbot-avatar me-2">
+                        <i class="bi bi-robot"></i>
+                    </div>
+                    <div>
+                        <h6 class="mb-0">AgriBids AI Assistant</h6>
+                        <small class="text-muted">Online • Ready to help</small>
+                    </div>
+                </div>
+                <button class="btn-close btn-close-white" id="chatbotClose"></button>
+            </div>
+
+            <!-- Chat Messages -->
+            <div class="chatbot-messages" id="chatbotMessages">
+                <!-- Welcome Message -->
+                <div class="message bot-message">
+                    <div class="message-content">
+                        <p>Hello! I'm your AgriBids AI assistant. How can I help you today?</p>
+                        <div class="quick-replies">
+                            <button class="quick-reply-btn" data-message="How to register?">How to register?</button>
+                            <button class="quick-reply-btn" data-message="Product pricing">Product pricing</button>
+                            <button class="quick-reply-btn" data-message="Farming tips">Farming tips</button>
+                        </div>
+                    </div>
+                    <small class="message-time">Just now</small>
+                </div>
+            </div>
+
+            <!-- Chat Input -->
+            <div class="chatbot-input">
+                <div class="input-group">
+                    <input type="text" class="form-control" id="chatbotInput" placeholder="Type your message..." maxlength="500">
+                    <button class="btn btn-success" id="chatbotSend">
+                        <i class="bi bi-send"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- Bootstrap 5 JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <!-- Language Support -->
-    <script src="../js/language.js"></script>
+    <script src="{% static 'js/language.js' %}"></script>
     <!-- Main JavaScript -->
-    <script src="../js/main.js"></script>
+    <script src="{% static 'js/main.js' %}"></script>
 
+    <!-- AI Chatbot JavaScript -->
     <script>
-        // Custom notification function for Urdu-English messages
-        function showCustomNotification(message, type = 'info') {
-            // Create notification element
-            const notification = document.createElement('div');
-            notification.className = `alert alert-${type} alert-dismissible fade show position-fixed`;
-            notification.style.cssText = 'top: 20px; right: 20px; z-index: 9999; min-width: 300px; box-shadow: 0 4px 12px rgba(0,0,0,0.15);';
-            
-            // Add icon based on type
-            const icon = type === 'success' ? 'bi-check-circle-fill' : 
-                        type === 'error' ? 'bi-exclamation-circle-fill' : 
-                        'bi-info-circle-fill';
-            
-            notification.innerHTML = `
-                <div class="d-flex align-items-center">
-                    <i class="bi ${icon} me-2"></i>
-                    <span>${message}</span>
-                </div>
-                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-            `;
-
-            document.body.appendChild(notification);
-
-            // Auto remove after 5 seconds
-            setTimeout(() => {
-                if (notification.parentElement) {
-                    notification.remove();
-                }
-            }, 5000);
-        }
-
-        // Registration page specific JavaScript
         document.addEventListener('DOMContentLoaded', function() {
-            initializeRegistration();
-            setupEventListeners();
+            const chatbotToggle = document.getElementById('chatbotToggle');
+            const chatbotWindow = document.getElementById('chatbotWindow');
+            const chatbotClose = document.getElementById('chatbotClose');
+            const chatbotInput = document.getElementById('chatbotInput');
+            const chatbotSend = document.getElementById('chatbotSend');
+            const chatbotMessages = document.getElementById('chatbotMessages');
+
+            // Toggle chat window
+            chatbotToggle.addEventListener('click', function() {
+                chatbotWindow.classList.toggle('show');
+                if (chatbotWindow.classList.contains('show')) {
+                    chatbotInput.focus();
+                }
+            });
+
+            // Close chat window
+            chatbotClose.addEventListener('click', function() {
+                chatbotWindow.classList.remove('show');
+            });
+
+            // Send message on Enter key
+            chatbotInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    sendMessage();
+                }
+            });
+
+            // Send message on button click
+            chatbotSend.addEventListener('click', sendMessage);
+
+            // Quick reply buttons
+            document.addEventListener('click', function(e) {
+                if (e.target.classList.contains('quick-reply-btn')) {
+                    const message = e.target.getAttribute('data-message');
+                    addUserMessage(message);
+                    processUserMessage(message);
+                }
+            });
+
+            function sendMessage() {
+                const message = chatbotInput.value.trim();
+                if (message) {
+                    addUserMessage(message);
+                    processUserMessage(message);
+                    chatbotInput.value = '';
+                }
+            }
+
+            function addUserMessage(message) {
+                const messageDiv = document.createElement('div');
+                messageDiv.className = 'message user-message';
+                messageDiv.innerHTML = `
+                    <div class="message-content">
+                        <p>${message}</p>
+                    </div>
+                    <small class="message-time">${getCurrentTime()}</small>
+                `;
+                chatbotMessages.appendChild(messageDiv);
+                scrollToBottom();
+            }
+
+            function addBotMessage(message, quickReplies = null) {
+                const messageDiv = document.createElement('div');
+                messageDiv.className = 'message bot-message';
+                
+                let quickRepliesHTML = '';
+                if (quickReplies) {
+                    quickRepliesHTML = `
+                        <div class="quick-replies">
+                            ${quickReplies.map(reply => 
+                                `<button class="quick-reply-btn" data-message="${reply}">${reply}</button>`
+                            ).join('')}
+                </div>
+            `;
+                }
+
+                messageDiv.innerHTML = `
+                    <div class="message-content">
+                        <p>${message}</p>
+                        ${quickRepliesHTML}
+                    </div>
+                    <small class="message-time">${getCurrentTime()}</small>
+                `;
+                chatbotMessages.appendChild(messageDiv);
+                scrollToBottom();
+            }
+
+            function processUserMessage(message) {
+                // Simulate typing delay
+                setTimeout(() => {
+                    const response = getAIResponse(message.toLowerCase());
+                    addBotMessage(response.message, response.quickReplies);
+                }, 1000);
+            }
+
+            function getAIResponse(message) {
+                // AI response logic based on user message
+                if (message.includes('register') || message.includes('signup')) {
+                    return {
+                        message: "To register on AgriBids:\n\n1. Fill in your details (name, email, phone, etc.)\n2. Upload your profile picture\n3. Accept terms & conditions\n4. Click 'Create Account'\n\nYou'll be redirected to your farmer dashboard after successful registration!",
+                        quickReplies: ['How to login?', 'What documents needed?', 'Is it free?']
+                    };
+                } else if (message.includes('pricing') || message.includes('price')) {
+                    return {
+                        message: "AgriBids pricing:\n\n✅ **Free Registration** - No signup fees\n✅ **No Commission** - Keep 100% of your profits\n✅ **No Hidden Charges** - Transparent pricing\n✅ **Premium Features** - Available for advanced users\n\nYou only pay for optional premium features if you choose them.",
+                        quickReplies: ['Premium features', 'Payment methods', 'How to earn more?']
+                    };
+                } else if (message.includes('farming') || message.includes('tips')) {
+                    return {
+                        message: "Here are some farming tips:\n\n🌱 **Crop Selection**: Choose crops based on season and market demand\n💧 **Water Management**: Use efficient irrigation methods\n🌿 **Organic Farming**: Consider organic methods for better prices\n📱 **Digital Tools**: Use AgriBids to track market prices\n🤝 **Direct Selling**: Connect with buyers directly for better profits",
+                        quickReplies: ['Market prices', 'Best crops', 'Weather tips']
+                    };
+                } else if (message.includes('login')) {
+                    return {
+                        message: "To login to AgriBids:\n\n1. Click the 'Login' button in the top navigation\n2. Enter your email and password\n3. Click 'Login'\n4. You'll be redirected to your dashboard\n\nForgot password? Contact our support team.",
+                        quickReplies: ['Forgot password?', 'Create new account', 'Need help?']
+                    };
+                } else if (message.includes('help') || message.includes('support')) {
+            return {
+                        message: "Need help? Here are your options:\n\n📞 **WhatsApp Support**: Click the green WhatsApp button\n📧 **Email Support**: support@agribids.pk\n🌐 **Live Chat**: I'm here to help!\n📱 **Phone Support**: +92 300 1234567\n\nWhat specific help do you need?",
+                        quickReplies: ['Technical issues', 'Account problems', 'Payment help']
+                    };
+                } else {
+                    return {
+                        message: "I'm here to help with AgriBids! You can ask me about:\n\n• Registration and login\n• Product pricing and features\n• Farming tips and advice\n• Technical support\n• Market information\n\nWhat would you like to know?",
+                        quickReplies: ['How to register?', 'Product pricing', 'Farming tips']
+                    };
+                }
+            }
+
+            function getCurrentTime() {
+                const now = new Date();
+                return now.toLocaleTimeString('en-US', { 
+                    hour: '2-digit', 
+                    minute: '2-digit' 
+                });
+            }
+
+            function scrollToBottom() {
+                chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
+            }
+
+            // Auto-hide chat after inactivity (optional)
+            let inactivityTimer;
+            function resetInactivityTimer() {
+                clearTimeout(inactivityTimer);
+                inactivityTimer = setTimeout(() => {
+                    if (chatbotWindow.classList.contains('show')) {
+                        chatbotWindow.classList.remove('show');
+                    }
+                }, 300000); // 5 minutes
+            }
+
+            // Reset timer on any interaction
+            chatbotWindow.addEventListener('mousemove', resetInactivityTimer);
+            chatbotWindow.addEventListener('click', resetInactivityTimer);
+            chatbotInput.addEventListener('input', resetInactivityTimer);
         });
+    </script>
 
-        function initializeRegistration() {
-            // Initialize file upload
-            setupProfilePictureUpload();
-
-            // Initialize password strength meter
-            setupPasswordStrength();
-
-            // Initialize form validation
-            setupFormValidation();
-        }
-
-        function setupEventListeners() {
-            // Password toggle handlers
-            setupPasswordToggle('togglePassword1', 'password', 'passwordIcon1');
-            setupPasswordToggle('togglePassword2', 'confirmPassword', 'passwordIcon2');
-
-            // Password strength checker
-            document.getElementById('password').addEventListener('input', checkPasswordStrength);
-
-            // Confirm password checker
-            document.getElementById('confirmPassword').addEventListener('input', checkPasswordMatch);
-
-            // CNIC formatter
-            document.getElementById('cnic').addEventListener('input', formatCNIC);
-
-            // Form submission - remove existing listener first to avoid conflicts
-            const form = document.querySelector('.registration-form');
-            const newForm = form.cloneNode(true);
-            form.parentNode.replaceChild(newForm, form);
-            newForm.addEventListener('submit', handleRegistration);
-        }
-
-        function setupProfilePictureUpload() {
-            const uploadArea = document.getElementById('profileUploadArea');
-            const fileInput = document.getElementById('profilePicture');
-            const preview = document.getElementById('profilePreview');
-            const removeBtn = document.getElementById('removePicture');
+    <!-- Registration Form JavaScript -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Profile Picture Upload Functionality
+            const profileUploadArea = document.getElementById('profileUploadArea');
+            const profilePicture = document.getElementById('profilePicture');
+            const profilePreview = document.getElementById('profilePreview');
+            const removePicture = document.getElementById('removePicture');
 
             // Click to upload
-            uploadArea.addEventListener('click', () => {
-                if (!uploadArea.classList.contains('has-image')) {
-                    fileInput.click();
-                }
+            profileUploadArea.addEventListener('click', function() {
+                profilePicture.click();
             });
 
-            // Drag and drop
-            uploadArea.addEventListener('dragover', (e) => {
+            // Drag and drop functionality
+            profileUploadArea.addEventListener('dragover', function(e) {
                 e.preventDefault();
-                uploadArea.classList.add('drag-over');
+                this.classList.add('drag-over');
             });
 
-            uploadArea.addEventListener('dragleave', () => {
-                uploadArea.classList.remove('drag-over');
-            });
-
-            uploadArea.addEventListener('drop', (e) => {
+            profileUploadArea.addEventListener('dragleave', function(e) {
                 e.preventDefault();
-                uploadArea.classList.remove('drag-over');
+                this.classList.remove('drag-over');
+            });
+
+            profileUploadArea.addEventListener('drop', function(e) {
+                e.preventDefault();
+                this.classList.remove('drag-over');
                 const files = e.dataTransfer.files;
                 if (files.length > 0) {
                     handleFileUpload(files[0]);
@@ -576,394 +758,173 @@
             });
 
             // File input change
-            fileInput.addEventListener('change', (e) => {
+            profilePicture.addEventListener('change', function(e) {
                 if (e.target.files.length > 0) {
                     handleFileUpload(e.target.files[0]);
                 }
             });
 
             // Remove picture
-            removeBtn.addEventListener('click', (e) => {
+            removePicture.addEventListener('click', function(e) {
                 e.stopPropagation();
-                removeProfilePicture();
+                resetProfilePicture();
             });
-        }
 
-        function handleFileUpload(file) {
-            // Validate file
-            if (!validateImageFile(file)) {
-                return;
-            }
-
-            // Show preview
-            const reader = new FileReader();
-            reader.onload = (e) => {
-                showImagePreview(e.target.result);
-            };
-            reader.readAsDataURL(file);
-        }
-
-        function validateImageFile(file) {
-            const allowedTypes = ['image/jpeg', 'image/jpg', 'image/png', 'image/webp'];
-            const maxSize = 5 * 1024 * 1024; // 5MB
-
-            if (!allowedTypes.includes(file.type)) {
-                if (window.AgriBidsMain) {
-                    window.AgriBidsMain.showNotification('Please select a valid image file (JPG, PNG, WebP)', 'error');
+            function handleFileUpload(file) {
+                // Validate file type
+                if (!file.type.startsWith('image/')) {
+                    alert('Please select an image file (JPG, PNG)');
+                    return;
                 }
-                return false;
-            }
 
-            if (file.size > maxSize) {
-                if (window.AgriBidsMain) {
-                    window.AgriBidsMain.showNotification('File size must be less than 5MB', 'error');
+                // Validate file size (5MB)
+                if (file.size > 5 * 1024 * 1024) {
+                    alert('File size must be less than 5MB');
+                    return;
                 }
-                return false;
+
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    profilePreview.innerHTML = `<img src="${e.target.result}" alt="Profile Picture">`;
+                    profileUploadArea.classList.add('has-image');
+                    removePicture.classList.remove('d-none');
+                };
+                reader.readAsDataURL(file);
             }
 
-            return true;
-        }
+            function resetProfilePicture() {
+                profilePreview.innerHTML = `
+                    <div class="upload-placeholder d-flex flex-column align-items-center justify-content-center h-100">
+                        <i class="bi bi-camera-fill text-success mb-2" style="font-size: 2rem;"></i>
+                        <small class="text-muted text-center px-2">Upload Photo</small>
+                    </div>
+                `;
+                profileUploadArea.classList.remove('has-image');
+                removePicture.classList.add('d-none');
+                profilePicture.value = '';
+            }
 
-        function showImagePreview(imageSrc) {
-            const uploadArea = document.getElementById('profileUploadArea');
-            const preview = document.getElementById('profilePreview');
-            const removeBtn = document.getElementById('removePicture');
+            // Password Toggle Functionality
+            const togglePassword1 = document.getElementById('togglePassword1');
+            const togglePassword2 = document.getElementById('togglePassword2');
+            const password1 = document.getElementById('password');
+            const password2 = document.getElementById('confirmPassword');
+            const passwordIcon1 = document.getElementById('passwordIcon1');
+            const passwordIcon2 = document.getElementById('passwordIcon2');
 
-            preview.innerHTML = `<img src="${imageSrc}" alt="Profile Preview">`;
-            uploadArea.classList.add('has-image');
-            removeBtn.classList.remove('d-none');
-        }
+            togglePassword1.addEventListener('click', function() {
+                const type = password1.getAttribute('type') === 'password' ? 'text' : 'password';
+                password1.setAttribute('type', type);
+                passwordIcon1.classList.toggle('bi-eye');
+                passwordIcon1.classList.toggle('bi-eye-slash');
+            });
 
-        function removeProfilePicture() {
-            const uploadArea = document.getElementById('profileUploadArea');
-            const preview = document.getElementById('profilePreview');
-            const removeBtn = document.getElementById('removePicture');
-            const fileInput = document.getElementById('profilePicture');
+            togglePassword2.addEventListener('click', function() {
+                const type = password2.getAttribute('type') === 'password' ? 'text' : 'password';
+                password2.setAttribute('type', type);
+                passwordIcon2.classList.toggle('bi-eye');
+                passwordIcon2.classList.toggle('bi-eye-slash');
+            });
 
-            preview.innerHTML = `
-                <div class="upload-placeholder d-flex flex-column align-items-center justify-content-center h-100">
-                    <i class="bi bi-camera-fill text-success mb-2" style="font-size: 2rem;"></i>
-                    <small class="text-muted text-center px-2" data-en="Upload Photo" data-ur="تصویر اپ لوڈ کریں" data-pn="ਫੋਟੋ ਅੱਪਲੋਡ ਕਰੋ" data-sd="فوٽو اپ لوڊ ڪريو">Upload Photo</small>
-                </div>
-            `;
-            uploadArea.classList.remove('has-image');
-            removeBtn.classList.add('d-none');
-            fileInput.value = '';
-        }
-
-        function setupPasswordStrength() {
-            const passwordInput = document.getElementById('password');
-            const strengthBar = document.getElementById('passwordStrength');
-            const strengthText = document.getElementById('passwordStrengthText');
-
-            passwordInput.addEventListener('input', () => {
-                const password = passwordInput.value;
+            // Password Strength Indicator
+            password1.addEventListener('input', function() {
+                const password = this.value;
                 const strength = calculatePasswordStrength(password);
-
-                strengthBar.style.width = strength.percentage + '%';
-                strengthBar.className = `progress-bar ${strength.class}`;
-                strengthText.textContent = strength.text;
+                updatePasswordStrengthIndicator(strength);
             });
-        }
 
-        function calculatePasswordStrength(password) {
-            let score = 0;
-            let text = 'Weak';
-            let className = 'bg-danger';
+            function calculatePasswordStrength(password) {
+                let score = 0;
+                
+                if (password.length >= 8) score += 25;
+                if (/[a-z]/.test(password)) score += 25;
+                if (/[A-Z]/.test(password)) score += 25;
+                if (/[0-9]/.test(password)) score += 25;
+                if (/[@$!%*?&]/.test(password)) score += 25;
 
-            if (password.length >= 8) score += 25;
-            if (/[a-z]/.test(password)) score += 25;
-            if (/[A-Z]/.test(password)) score += 25;
-            if (/[0-9]/.test(password)) score += 15;
-            if (/[^A-Za-z0-9]/.test(password)) score += 10;
-
-            if (score >= 75) {
-                text = 'Strong';
-                className = 'bg-success';
-            } else if (score >= 50) {
-                text = 'Medium';
-                className = 'bg-warning';
+                if (score >= 100) return 'strong';
+                if (score >= 75) return 'good';
+                if (score >= 50) return 'fair';
+                return 'weak';
             }
 
-            return {
-                percentage: Math.min(score, 100),
-                text: text,
-                class: className
-            };
-        }
-
-        function setupPasswordToggle(buttonId, inputId, iconId) {
-            document.getElementById(buttonId).addEventListener('click', () => {
-                const input = document.getElementById(inputId);
-                const icon = document.getElementById(iconId);
-
-                if (input.type === 'password') {
-                    input.type = 'text';
-                    icon.classList.remove('bi-eye');
-                    icon.classList.add('bi-eye-slash');
-                } else {
-                    input.type = 'password';
-                    icon.classList.remove('bi-eye-slash');
-                    icon.classList.add('bi-eye');
+            function updatePasswordStrengthIndicator(strength) {
+                const strengthBar = document.getElementById('passwordStrength');
+                const strengthText = document.getElementById('passwordStrengthText');
+                
+                let color, text;
+                switch(strength) {
+                    case 'strong':
+                        color = '#28a745';
+                        text = 'Strong password';
+                        break;
+                    case 'good':
+                        color = '#17a2b8';
+                        text = 'Good password';
+                        break;
+                    case 'fair':
+                        color = '#ffc107';
+                        text = 'Fair password';
+                        break;
+                    case 'weak':
+                        color = '#dc3545';
+                        text = 'Weak password';
+                        break;
                 }
-            });
-        }
-
-        function checkPasswordStrength() {
-            const password = document.getElementById('password').value;
-            const strengthBar = document.getElementById('passwordStrength');
-            const strengthText = document.getElementById('passwordStrengthText');
-
-            const strength = calculatePasswordStrength(password);
-            strengthBar.style.width = strength.percentage + '%';
-            strengthBar.className = `progress-bar ${strength.class}`;
-
-            const currentLang = localStorage.getItem('agribids_language') || 'en';
-            const strengthTexts = {
-                'Weak': { en: 'Weak', ur: 'کمزور', pn: 'ਕਮਜ਼ੋਰ', sd: 'ڪمزور' },
-                'Medium': { en: 'Medium', ur: 'درمیانہ', pn: 'ਮੱਧ���', sd: 'وچولو' },
-                'Strong': { en: 'Strong', ur: 'مضبوط', pn: '���ਜ਼ਬੂਤ', sd: 'مضبوط' }
-            };
-
-            strengthText.textContent = strengthTexts[strength.text][currentLang];
-        }
-
-        function checkPasswordMatch() {
-            const password = document.getElementById('password').value;
-            const confirmPassword = document.getElementById('confirmPassword').value;
-            const confirmInput = document.getElementById('confirmPassword');
-
-            if (confirmPassword && password !== confirmPassword) {
-                confirmInput.setCustomValidity('Passwords do not match');
-            } else {
-                confirmInput.setCustomValidity('');
-            }
-        }
-
-        function formatCNIC(e) {
-            let value = e.target.value.replace(/\D/g, '');
-
-            if (value.length >= 5) {
-                value = value.substring(0, 5) + '-' + value.substring(5);
-            }
-            if (value.length >= 13) {
-                value = value.substring(0, 13) + '-' + value.substring(13, 14);
+                
+                strengthBar.style.backgroundColor = color;
+                strengthBar.style.width = (strength === 'strong' ? 100 : strength === 'good' ? 75 : strength === 'fair' ? 50 : 25) + '%';
+                strengthText.textContent = text;
             }
 
-            e.target.value = value;
-        }
-
-        function setupFormValidation() {
+            // Form Validation
             const form = document.querySelector('.registration-form');
-
-            form.addEventListener('submit', (e) => {
-                if (!form.checkValidity()) {
-                    e.preventDefault();
-                    e.stopPropagation();
-                }
-                form.classList.add('was-validated');
-            });
-        }
-
-        function handleRegistration(e) {
-            e.preventDefault();
-
-            const form = e.target;
-            const formData = new FormData(form);
             const submitBtn = form.querySelector('button[type="submit"]');
 
-            // Show loading state
-            const originalText = submitBtn.innerHTML;
-            submitBtn.disabled = true;
-            submitBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Creating account...';
-
-            // Validate form
-            if (!form.checkValidity()) {
-                form.classList.add('was-validated');
-                submitBtn.disabled = false;
-                submitBtn.innerHTML = originalText;
-                showCustomNotification('Please fill in all required fields correctly.', 'error');
-                return;
-            }
-
-            // Additional validation
-            const password = formData.get('password');
-            const confirmPassword = formData.get('confirmPassword');
-            const agreeTerms = formData.get('agreeTerms');
-
-            if (password !== confirmPassword) {
-                showCustomNotification('Passwords do not match.', 'error');
-                submitBtn.disabled = false;
-                submitBtn.innerHTML = originalText;
-                return;
-            }
-
-            if (!agreeTerms) {
-                showCustomNotification('You must agree to the Terms & Conditions.', 'error');
-                submitBtn.disabled = false;
-                submitBtn.innerHTML = originalText;
-                return;
-            }
-
-            // Prepare user data for registration
-            const userData = {
-                name: formData.get('fullName'),
-                businessName: formData.get('businessName'),
-                businessType: formData.get('businessType'),
-                email: formData.get('email'),
-                phone: formData.get('phoneNumber'),
-                phoneNumber: formData.get('phoneNumber'),
-                password: formData.get('password'),
-                confirmPassword: formData.get('confirmPassword'),
-                userType: 'farmer', // Default to farmer
-                cnic: formData.get('cnic'),
-                province: formData.get('province'),
-                city: formData.get('city'),
-                address: formData.get('address'),
-                marketingConsent: formData.get('marketingConsent') === 'on'
-            };
-
-            // Simulate registration process
-            setTimeout(() => {
-                try {
-                    let newUser = null;
-
-                    // Check if auth.js registerUser function is available
-                    if (window.registerUser && typeof window.registerUser === 'function') {
-                        newUser = window.registerUser(userData);
-
-                        if (newUser) {
-                            handleSuccessfulRegistration(newUser);
-                        } else {
-                            showCustomNotification('Registration failed. Email or phone may already exist.', 'error');
-                            submitBtn.disabled = false;
-                            submitBtn.innerHTML = originalText;
-                        }
-                    } else {
-                        // Fallback registration if auth.js is not loaded properly
-                        console.log('Using fallback registration method');
-                        newUser = createUserDirectly(userData);
-                        handleSuccessfulRegistration(newUser);
-                    }
-                } catch (error) {
-                    console.error('Registration error:', error);
-                    showCustomNotification('An error occurred during registration. Please try again.', 'error');
-                    submitBtn.disabled = false;
-                    submitBtn.innerHTML = originalText;
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                if (form.checkValidity()) {
+                    // Show loading state
+                    const originalText = submitBtn.innerHTML;
+                    submitBtn.innerHTML = '<i class="bi bi-hourglass-split me-2"></i>Creating Account...';
+                    submitBtn.disabled = true;
+                    
+                    // Submit form
+                    form.submit();
+                } else {
+                    e.stopPropagation();
+                    form.classList.add('was-validated');
                 }
-            }, 2000);
-        }
-
-        function createUserDirectly(userData) {
-            // Create new user object
-            const newUser = {
-                id: Date.now(),
-                name: userData.name,
-                fullName: userData.name,
-                businessName: userData.businessName,
-                businessType: userData.businessType,
-                email: userData.email,
-                phone: userData.phone,
-                type: 'farmer',
-                cnic: userData.cnic,
-                province: userData.province,
-                city: userData.city,
-                address: userData.address,
-                marketingConsent: userData.marketingConsent,
-                verified: true,
-                registrationDate: new Date().toISOString()
-            };
-
-            return newUser;
-        }
-
-        function handleSuccessfulRegistration(user) {
-            // Store user data
-            localStorage.setItem('agribids_user', JSON.stringify(user));
-
-            // Show success message
-            const currentLang = localStorage.getItem('agribids_language') || 'en';
-            const successMessages = {
-                'en': 'Account created successfully! Welcome to AgriBids. Redirecting to your dashboard...',
-                'pn': 'Account created successfully! Welcome to AgriBids.',
-                'sd': 'Account created successfully! Welcome to AgriBids.'
-            };
-
-            showCustomNotification(successMessages[currentLang], 'success');
-
-            // Redirect to dashboard
-            setTimeout(() => {
-                window.location.href = 'farmer-dashboard.html';
-            }, 2000);
-        }
-
-        function showOTPVerification(phone) {
-            // This would show OTP modal similar to login page
-            const modalHTML = `
-                <div class="modal fade" id="otpVerificationModal" tabindex="-1">
-                    <div class="modal-dialog modal-dialog-centered">
-                        <div class="modal-content">
-                            <div class="modal-header border-0 text-center">
-                                <div class="w-100">
-                                    <i class="bi bi-shield-check display-4 text-success mb-3"></i>
-                                    <h4 class="modal-title">Phone Verification</h4>
-                                </div>
-                            </div>
-                            <div class="modal-body text-center">
-                                <p class="mb-4">We've sent a 6-digit verification code to<br><strong>${phone}</strong></p>
-                                <div class="otp-input-container mb-4">
-                                    <input type="text" class="form-control form-control-lg text-center" maxlength="6" placeholder="000000" id="otpCode">
-                                </div>
-                                <button class="btn btn-success btn-lg w-100 mb-3" onclick="verifyOTP()">Verify & Complete Registration</button>
-                                <button class="btn btn-link" onclick="resendOTP()">Resend Code</button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            `;
-
-            document.body.insertAdjacentHTML('beforeend', modalHTML);
-            const modal = new bootstrap.Modal(document.getElementById('otpVerificationModal'), {
-                backdrop: 'static',
-                keyboard: false
             });
-            modal.show();
-        }
 
-        function verifyOTP() {
-            const otpCode = document.getElementById('otpCode').value;
+            // Real-time validation
+            const inputs = form.querySelectorAll('input, select, textarea');
+            inputs.forEach(input => {
+                input.addEventListener('blur', function() {
+                    if (this.checkValidity()) {
+                        this.classList.remove('is-invalid');
+                        this.classList.add('is-valid');
+                    } else {
+                        this.classList.remove('is-valid');
+                        this.classList.add('is-invalid');
+                    }
+                });
+            });
 
-            if (otpCode.length === 6) {
-                // Simulate verification
-                const pendingUser = JSON.parse(localStorage.getItem('agribids_pending_user'));
-
-                // Move to verified users
-                localStorage.setItem('agribids_user', JSON.stringify(pendingUser));
-                localStorage.removeItem('agribids_pending_user');
-
-                if (window.AgriBidsMain) {
-                    window.AgriBidsMain.showNotification('Phone verified successfully! Welcome to AgriBids!', 'success');
+            // Password confirmation validation
+            password2.addEventListener('input', function() {
+                if (this.value === password1.value) {
+                    this.setCustomValidity('');
+                    this.classList.remove('is-invalid');
+                    this.classList.add('is-valid');
+                } else {
+                    this.setCustomValidity('Passwords do not match');
+                    this.classList.remove('is-valid');
+                    this.classList.add('is-invalid');
                 }
-
-                // Close modal and redirect
-                const modal = bootstrap.Modal.getInstance(document.getElementById('otpVerificationModal'));
-                modal.hide();
-
-                setTimeout(() => {
-                    window.location.href = 'farmer-dashboard.html';
-                }, 2000);
-            } else {
-                if (window.AgriBidsMain) {
-                    window.AgriBidsMain.showNotification('Please enter a valid 6-digit code', 'error');
-                }
-            }
-        }
-
-        function resendOTP() {
-            if (window.AgriBidsMain) {
-                window.AgriBidsMain.showNotification('Verification code sent again!', 'info');
-            }
-        }
+            });
+        });
     </script>
 </body>
 </html>

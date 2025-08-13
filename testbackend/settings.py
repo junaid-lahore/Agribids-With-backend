@@ -63,12 +63,8 @@ WSGI_APPLICATION = 'testbackend.wsgi.application'
 # ✅ PostgreSQL Database config
 DATABASES = {
     'default': {
-        'ENGINE': 'django.db.backends.postgresql',
-        'NAME': 'crypto',
-        'USER': 'ismaeel',
-        'PASSWORD': 'ismaeel9166',
-        'HOST': 'localhost',
-        'PORT': '',
+        'ENGINE': 'django.db.backends.sqlite3',
+        'NAME': BASE_DIR / 'db.sqlite3',
     }
 }
 
@@ -100,6 +96,11 @@ USE_TZ = True
 # Static files
 STATIC_URL = 'static/'
 STATICFILES_DIRS = [BASE_DIR / 'static' ]
+STATIC_ROOT = BASE_DIR / 'staticfiles'
+
+# Media files (for uploaded content)
+MEDIA_URL = '/media/'
+MEDIA_ROOT = BASE_DIR / 'media'
 
 # Primary key field
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
