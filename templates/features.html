@@ -1,43 +1,24 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title data-en="Features - AgriBids" data-ur="خدمات - AgriBids" data-pn="ਸੇਵਾਵਾਂ - AgriBids" data-sd="خدمتون - AgriBids">Features - AgriBids</title>
+    <title data-en="AgriBids - Farmer's Digital Partner">AgriBids - Farmer's Digital Partner</title>
 
     <!-- Bootstrap 5 CSS -->
+     <link rel="stylesheet" href="{% static 'css/styles.css' %}">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <!-- Bootstrap Icons -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
-    <!-- Custom CSS -->
-    <link rel="stylesheet" href="../css/styles.css">
 
-    <!-- Font for Urdu Support -->
+    <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Urdu:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
-    <!-- Language Switcher -->
-    <div class="language-switcher">
-        <div class="container">
-            <div class="row">
-                <div class="col-12 text-end py-2">
-                    <div class="dropdown">
-                        <button class="btn btn-sm btn-outline-success dropdown-toggle" type="button" id="languageDropdown" data-bs-toggle="dropdown">
-                            <i class="bi bi-translate"></i> English
-                        </button>
-                        <ul class="dropdown-menu">
-                            <li><a class="dropdown-item" href="#" onclick="changeLanguage('en')">English</a></li>
-                            <li><a class="dropdown-item" href="#" onclick="changeLanguage('ur')">اردو</a></li>
-                            <li><a class="dropdown-item" href="#" onclick="changeLanguage('pn')">ਪੰਜਾਬੀ</a></li>
-                            <li><a class="dropdown-item" href="#" onclick="changeLanguage('sd')">سنڌي</a></li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
+
 
     <!-- Navigation -->
     <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
@@ -51,29 +32,69 @@
             </button>
 
             <div class="collapse navbar-collapse" id="navbarNav">
+                <!-- Search Bar -->
+                <div class="navbar-search me-auto ms-3">
+                    <form class="d-flex" role="search">
+                        <div class="input-group">
+                            <input class="form-control search-input" type="search"
+                                placeholder="Search products, crops..."
+                                aria-label="Search"
+                                data-en="Search products, crops..."
+                                data-pn="ਉਤਪਾਦ, ਫਸਲਾਂ ਖੋਜੋ..."
+                                data-sd="پيداوار، فصل ڳوليو...">
+                            <button class="btn btn-outline-success search-btn" type="submit" aria-label="Search">
+                                <i class="bi bi-search"></i>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
                 <ul class="navbar-nav ms-auto">
                     <li class="nav-item">
-                        <a class="nav-link" href="../index.html" data-en="Home" data-ur="ہوم" data-pn="ਘਰ" data-sd="گھر">Home</a>
+                        <a class="nav-link" href="../index.html" data-en="Home">Home</a>
+                    </li>
+                    <li class="nav-item dropdown categories-dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="categoriesDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false" data-en="Categories">
+                            Categories
+                        </a>
+                        <ul class="dropdown-menu categories-menu" aria-labelledby="categoriesDropdown">
+                            <li><a class="dropdown-item" href="#" data-en="Wheat">Wheat</a></li>
+                            <li><a class="dropdown-item" href="#" data-en="Rice">Rice</a></li>
+                            <li><a class="dropdown-item" href="#" data-en="Corn/Maize">Corn/Maize</a></li>
+                            <li><a class="dropdown-item" href="#" data-en="Cotton">Cotton</a></li>
+                            <li><a class="dropdown-item" href="#" data-en="Sugarcane">Sugarcane</a></li>
+                            <li><a class="dropdown-item" href="#" data-en="Potato">Potato</a></li>
+                            <li><a class="dropdown-item" href="#" data-en="Onion">Onion</a></li>
+                            <li><a class="dropdown-item" href="#" data-en="Tomato">Tomato</a></li>
+                            <li><a class="dropdown-item" href="#" data-en="Mango">Mango</a></li>
+                            <li><a class="dropdown-item" href="#" data-en="Citrus Fruits">Citrus Fruits</a></li>
+                            <li><a class="dropdown-item" href="#" data-en="Banana">Banana</a></li>
+                            <li><a class="dropdown-item" href="#" data-en="Lentils">Lentils</a></li>
+                            <li><a class="dropdown-item" href="#" data-en="Chickpeas">Chickpeas</a></li>
+                            <li><a class="dropdown-item" href="#" data-en="Garlic">Garlic</a></li>
+                            <li><a class="dropdown-item" href="#" data-en="Ginger">Ginger</a></li>
+                            <li><a class="dropdown-item" href="#" data-en="Chili Peppers">Chili Peppers</a></li>
+                            <li><a class="dropdown-item" href="#" data-en="Dates">Dates</a></li>
+                            <li><a class="dropdown-item" href="#" data-en="Sesame">Sesame</a></li>
+                            <li><a class="dropdown-item" href="#" data-en="Sunflower">Sunflower</a></li>
+                            <li><a class="dropdown-item" href="#" data-en="Fodder Crops">Fodder Crops</a></li>
+                        </ul>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link active" href="features.html" data-en="Features" data-ur="خدمات" data-pn="ਸੇਵਾਵਾਂ" data-sd="خدمتون">Features</a>
+                        <a class="nav-link active" href="features.html" data-en="Features">Features</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link btn btn-success text-white px-3 ms-2" href="login.html" data-en="Login">Login</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="user-types.html" data-en="For Users" data-ur="صارفین کے لیے" data-pn="ਵਰਤਣ ਵਾਲਿਆਂ ਲਈ" data-sd="استعمال ڪندڙن لاءِ">For Users</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="advanced-tools.html" data-en="AI Tools" data-ur="AI ٹولز" data-pn="AI ਟੂਲਸ" data-sd="AI اوزار">AI Tools</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="crowdfunding.html" data-en="Invest" data-ur="سرمایہ کاری" data-pn="ਨਿਵੇਸ਼" data-sd="سيڙپڪاري">Invest</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link btn btn-success text-white px-3 ms-2" href="farmer-dashboard.html" data-en="Login" data-ur="لاگ ان" data-pn="ਲਾਗਇਨ" data-sd="لاگ ان">Login</a>
+                        <a class="nav-link btn btn-outline-success px-3 ms-2" href="register.html" data-en="Register">Register</a>
                     </li>
                 </ul>
             </div>
         </div>
     </nav>
+
 
     <!-- Farmer Features Hero Section -->
     <section class="py-5 bg-light">
@@ -105,7 +126,7 @@
             <div class="row mb-5">
                 <div class="col-12 text-center">
                     <h2 class="fw-bold text-success mb-4">
-                        <span class="badge bg-success rounded-pill me-3">1️⃣</span>
+                        <span class="badge bg-success rounded-pill me-3"></span>
                         <span data-en="What Are We Offering to Farmers?"
                               data-ur="ہم کسانوں کو کیا پیش کر رہے ہیں؟"
                               data-pn="ਅਸੀਂ ਕਿਸਾਨਾਂ ਨੂੰ ਕੀ ਪੇਸ਼ ਕਰ ਰਹੇ ਹਾਂ?"
@@ -326,7 +347,7 @@
             <div class="row mb-5">
                 <div class="col-12 text-center">
                     <h2 class="fw-bold text-success mb-4">
-                        <span class="badge bg-success rounded-pill me-3">2️⃣</span>
+                        <span class="badge bg-success rounded-pill me-3"></span>
                         <span data-en="Why Should Farmers Use AgriBids?"
                               data-ur="کسانوں کو AgriBids کیوں استعمال کرنا چاہیے؟"
                               data-pn="ਕਿਸਾਨਾਂ ਨੂੰ AgriBids ਕਿਉਂ ਵਰਤਣਾ ਚਾਹੀਦਾ ਹੈ?"
@@ -496,7 +517,7 @@
             <div class="row mb-5">
                 <div class="col-12 text-center">
                     <h2 class="fw-bold text-success mb-4">
-                        <span class="badge bg-success rounded-pill me-3">3️⃣</span>
+                        <span class="badge bg-success rounded-pill me-3"></span>
                         <span data-en="How Is AgriBids Different From Traditional Deals?"
                               data-ur="AgriBids روایتی سودوں سے کیسے مختلف ہے؟"
                               data-pn="AgriBids ਰਵਾਇਤੀ ਸੌਦਿਆਂ ਤੋਂ ਕਿਵੇਂ ਵੱਖਰਾ ਹੈ?"
@@ -777,7 +798,7 @@
             <div class="row mb-5">
                 <div class="col-12 text-center">
                     <h2 class="fw-bold text-success mb-4">
-                        <span class="badge bg-success rounded-pill me-3">4️⃣</span>
+                        <span class="badge bg-success rounded-pill me-3"></span>
                         <span data-en="Success Stories from Our Farmers"
                               data-ur="ہمارے کسانوں کی کامیابی کی کہانیاں"
                               data-pn="ਸਾਡੇ ਕਿਸਾਨਾਂ ਦੀਆਂ ਸਫਲਤਾ ਦੀਆਂ ਕਹਾਣੀਆਂ"
@@ -1233,12 +1254,76 @@
         </div>
     </section>
 
-    <!-- WhatsApp Floating Button -->
+   < <!-- Footer -->
+    <footer class="bg-dark text-white py-5">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <h5 class="text-success mb-3"><i class="bi bi-leaf-fill me-2"></i>AgriBids</h5>
+                    <p data-en="Pakistan's most trusted agricultural platform connecting farmers directly with buyers." data-pn="ਪਾਕਿਸਤਾਨ ���ਾ ਸਭ ਤੋਂ ਭਰੋਸੇਮੰਦ ਖੇਤੀବਾੜੀ ਪਲੇਟਫਾਰਮ ਜੋ ਕਿਸਾਨਾਂ ਨੂੰ ਸਿੱਧੇ ਖਰੀਦਦਾਰਾਂ ਨਾਲ ਜੋੜਦਾ ਹੈ।" data-sd="پاڪستان جو سڀ کان قابل اعتماد زرعي پليٽ فارم جيڪو هارين کي سڌو خريدارن سان ڳنڍي ٿو.">
+                        Pakistan's most trusted agricultural platform connecting farmers directly with buyers.
+                    </p>
+                </div>
+
+                <div class="col-md-2">
+                    <h6 data-en="Quick Links" data-pn="ਤੁਰੰਤ ਲਿੰਕ" data-sd="فوري لنڪس">Quick Links</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="pages/features.html" class="text-light text-decoration-none" data-en="Features" data-pn="ਸੇਵਾਵਾਂ" data-sd="خدمتون">Features</a></li>
+                        <li><a href="pages/user-types.html" class="text-light text-decoration-none" data-en="For Users" data-pn="ਵਰਤਣ ਵਾਲਿਆਂ ਲਈ" data-sd="استعمال ڪندڙن لاءِ">For Users</a></li>
+                        <li><a href="pages/advanced-tools.html" class="text-light text-decoration-none" data-en="AI Tools" data-pn="AI ਟੂਲ���" data-sd="AI اوزار">AI Tools</a></li>
+                        <li><a href="pages/crowdfunding.html" class="text-light text-decoration-none" data-en="Invest" data-pn="ਨਿਵੇਸ਼" data-sd="سيڙپڪاري">Invest</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-md-2">
+                    <h6 data-en="Support" data-pn="ਸਹਾਇਤਾ" data-sd="مدد">Support</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-light text-decoration-none" data-en="Help Center" data-pn="ਮਦਦ ਕੇਂਦਰ" data-sd="مدد مرڪز">Help Center</a></li>
+                        <li><a href="#" class="text-light text-decoration-none" data-en="Contact Us" data-pn="ਸਾਡੇ ਨਾਲ ਸੰਪਰਕ" data-sd="اسان سان رابطو">Contact Us</a></li>
+                        <li><a href="#" class="text-light text-decoration-none" data-en="Privacy Policy" data-pn="ਨਿੱਜਤਾ ���ੀਤੀ" data-sd="پرائيويسي پاليسي">Privacy Policy</a></li>
+                        <li><a href="#" class="text-light text-decoration-none" data-en="Terms of Service" data-pn="ਸੇਵਾ ਦੀਆਂ ਸ਼ਰਤਾਂ" data-sd="خدمت جون شرطون">Terms of Service</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-md-4">
+                    <h6 data-en="Contact Information" data-pn="ਸੰਪਰਕ ਜਾਣਕਾਰੀ" data-sd="رابطي جي معلومات">Contact Information</h6>
+                    <p><i class="bi bi-telephone me-2"></i>+92 300 1234567</p>
+                    <p><i class="bi bi-envelope me-2"></i>support@agribids.pk</p>
+                    <p><i class="bi bi-geo-alt me-2"></i>Lahore, Pakistan</p>
+
+                    <div class="social-links mt-3">
+                        <a href="#" class="text-light me-3"><i class="bi bi-facebook fs-4"></i></a>
+                        <a href="#" class="text-light me-3"><i class="bi bi-twitter fs-4"></i></a>
+                        <a href="#" class="text-light me-3"><i class="bi bi-instagram fs-4"></i></a>
+                        <a href="#" class="text-light me-3"><i class="bi bi-whatsapp fs-4"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <hr class="my-4">
+
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <p class="mb-0" data-en="© 2024 AgriBids. All rights reserved." data-pn="© 2024 AgriBids. ਸਾਰੇ ਅਧਿਕਾਰ ਸੁਰੱਖਿਤ ਹਨ।" data-sd="© 2024 AgriBids. سموري حق محفوظ آهن.">
+                        © 2024 AgriBids. All rights reserved.
+                    </p>
+                </div>
+                <div class="col-md-6 text-end">
+                    <small data-en="Made with ❤️ for Pakistani Farmers" data-pn="ਪਾਕਿਸਤਾਨੀ ਕਿਸਾਨਾਂ ਲਈ ❤️ ਨਾਲ ਬਣਾਇਆ ਗਿਆ" data-sd="پاڪستاني هارين لاءِ ❤️ سان ٺاهيو ويو">
+                        Made with ❤️ for Pakistani Farmers
+                    </small>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Float Button -->
     <div class="whatsapp-float">
-        <a href="https://wa.me/923001234567" target="_blank" class="btn btn-success rounded-circle d-flex align-items-center justify-content-center" style="width: 60px; height: 60px; position: fixed; bottom: 20px; right: 20px; z-index: 1000;">
+        <a href="https://wa.me/923001234567" target="_blank" class="btn btn-success rounded-circle shadow-lg">
             <i class="bi bi-whatsapp fs-4"></i>
         </a>
     </div>
+
 
     <!-- Bootstrap 5 JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
