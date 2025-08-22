@@ -18,26 +18,6 @@
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Urdu:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body class="bg-light">
-    <!-- Language Switcher -->
-    <div class="language-switcher">
-        <div class="container">
-            <div class="row">
-                <div class="col-12 text-end py-2">
-                    <div class="dropdown">
-                        <button class="btn btn-sm btn-outline-success dropdown-toggle" type="button" id="languageDropdown" data-bs-toggle="dropdown">
-                            <i class="bi bi-translate"></i> English
-                        </button>
-                        <ul class="dropdown-menu">
-                            <li><a class="dropdown-item" href="#" onclick="changeLanguage('en')">English</a></li>
-                            <li><a class="dropdown-item" href="#" onclick="changeLanguage('ur')">اردو</a></li>
-                            <li><a class="dropdown-item" href="#" onclick="changeLanguage('pn')">ਪੰਜਾਬੀ</a></li>
-                            <li><a class="dropdown-item" href="#" onclick="changeLanguage('sd')">سن��ي</a></li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
 
     <!-- Navigation -->
     <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
@@ -59,7 +39,7 @@
                         <a class="nav-link" href="features.html" data-en="Features" data-ur="خدمات" data-pn="ਸੇਵਾਵਾਂ" data-sd="خدمتون">Features</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="register.html" data-en="Register" data-ur="رجسٹر" data-pn="ਰਜਿਸਟਰ" data-sd="رجسٽر">Register</a>
+                        <a class="nav-link btn btn-outline-success px-3 ms-2" href="pages/register.html" data-en="Register">Register</a>
                     </li>
                 </ul>
             </div>
@@ -232,48 +212,6 @@
                 </div>
             </div>
 
-            <!-- Quick Access Cards -->
-            <div class="row mt-5">
-                <div class="col-12 text-center mb-4">
-                    <h4 class="fw-bold text-dark" data-en="Quick Access" data-ur="فوری رسائی" data-pn="ਤੁਰੰਤ ਪਹੁੰਚ" data-sd="فوري پهچ">Quick Access</h4>
-                    <p class="text-muted" data-en="New to AgriBids? Learn more about our services" data-ur="AgriBids میں نئے ہیں؟ ہماری خدمات کے بارے میں مزید جانیں" data-pn="AgriBids ਵਿੱਚ ਨਵੇਂ ਹੋ? ਸਾਡੀਆਂ ਸੇਵਾਵਾਂ ਬਾਰੇ ਹੋਰ ਜਾਣੋ" data-sd="AgriBids ۾ نوان آهيو؟ اسان جي خدمتن بابت وڌيڪ ڄاڻو">New to AgriBids? Learn more about our services</p>
-                </div>
-                <div class="col-lg-4 mb-4">
-                    <div class="card h-100 border-0 shadow-sm hover-lift">
-                        <div class="card-body text-center p-4">
-                            <div class="mb-3">
-                                <i class="bi bi-person-fill-gear display-4 text-success"></i>
-                            </div>
-                            <h5 class="fw-bold mb-2" data-en="For Farmers" data-ur="کسانوں کے لیے" data-pn="ਕ��ਸਾਨਾਂ ਲਈ" data-sd="هارين لاءِ">For Farmers</h5>
-                            <p class="text-muted small" data-en="Sell your crops directly to buyers and get the best prices" data-ur="اپنی فصلیں براہ راست خریداروں کو بیچیں اور بہترین قیمت حاصل کریں" data-pn="ਆਪਣੀਆਂ ਫਸਲਾਂ ਸਿੱਧੇ ਖਰੀਦਦਾਰਾਂ ਨੂੰ ਵੇਚੋ ਅਤੇ ਸਭ ਤੋਂ ਵਧੀਆ ਕੀਮਤ ਪਾਓ" data-sd="پنهنجون فصل سڌو خريدارن کي وڪيو ۽ بهترين قيمت حاصل ڪريو">Sell your crops directly to buyers and get the best prices</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-lg-4 mb-4">
-                    <div class="card h-100 border-0 shadow-sm hover-lift">
-                        <div class="card-body text-center p-4">
-                            <div class="mb-3">
-                                <i class="bi bi-cart-fill display-4 text-success"></i>
-                            </div>
-                            <h5 class="fw-bold mb-2" data-en="For Buyers" data-ur="خریداروں کے لیے" data-pn="ਖਰੀਦਦਾਰਾਂ ਲਈ" data-sd="خريدارن لاءِ">For Buyers</h5>
-                            <p class="text-muted small" data-en="Source fresh produce directly from verified farmers" data-ur="تصدیق شدہ کسانوں سے براہ راست تازہ پیداوار حاصل کریں" data-pn="ਤਸਦੀਕ਼ਸ਼ੁਦਾ ਕਿਸਾਨਾਂ ਤੋਂ ਸਿੱਧੇ ਤਾਜ਼ੇ ਉਤਪਾਦ ਪ੍ਰਾਪਤ ਕਰੋ" data-sd="تصديق ٿيل هارين کان سڌو تازو پيداوار حاصل ڪريو">Source fresh produce directly from verified farmers</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-lg-4 mb-4">
-                    <div class="card h-100 border-0 shadow-sm hover-lift">
-                        <div class="card-body text-center p-4">
-                            <div class="mb-3">
-                                <i class="bi bi-cash-coin display-4 text-success"></i>
-                            </div>
-                            <h5 class="fw-bold mb-2" data-en="For Sponsors" data-ur="سپانسرز کے لیے" data-pn="ਸਪਾਂਸਰਾਂ ਲਈ" data-sd="اسپانسرن لاءِ">For Sponsors</h5>
-                            <p class="text-muted small" data-en="Invest in agricultural projects and support farmer growth" data-ur="زرعی منصوبوں میں سرمایہ کاری کریں اور کسانوں کی ترقی میں مدد کریں" data-pn="ਖੇਤੀਬਾੜੀ ਪ੍ਰੋਜੈਕਟਾਂ ਵਿੱਚ ਨਿਵੇਸ਼ ਕਰੋ ਅਤੇ ਕਿਸਾਨਾਂ ਦੇ ਵਿਕਾਸ ਵਿੱਚ ਸਹਾਇਤਾ ਕਰੋ" data-sd="زراعتي منصوبن ۾ سيڙپڪاري ڪريو ۽ هارين جي ترقي ۾ مدد ڪريو">Invest in agricultural projects and support farmer growth</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
 
     <!-- Forgot Password Modal -->
     <div class="modal fade" id="forgotPasswordModal" tabindex="-1">
@@ -299,25 +237,6 @@
         </div>
     </div>
 
-    <!-- Footer -->
-    <footer class="bg-dark text-light py-4 mt-5">
-        <div class="container">
-            <div class="row align-items-center">
-                <div class="col-md-6">
-                    <div class="d-flex align-items-center">
-                        <i class="bi bi-leaf-fill text-success me-2"></i>
-                        <span class="fw-bold">AgriBids</span>
-                        <span class="ms-2 text-muted">© 2024 All rights reserved</span>
-                    </div>
-                </div>
-                <div class="col-md-6 text-md-end">
-                    <a href="#" class="text-light text-decoration-none me-3" data-en="Privacy Policy" data-ur="پرائیویسی پالی��ی" data-pn="ਗੁਪਤਤਾ ਨੀਤੀ" data-sd="پرائيويسي پاليسي">Privacy Policy</a>
-                    <a href="#" class="text-light text-decoration-none me-3" data-en="Terms of Service" data-ur="خدمات کی شرائط" data-pn="ਸੇਵਾ ਦੀਆਂ ਸ਼ਰਤਾਂ" data-sd="خدمت جون شرطون">Terms of Service</a>
-                    <a href="#" class="text-light text-decoration-none" data-en="Support" data-ur="سپورٹ" data-pn="ਸਹਾਇਤਾ" data-sd="مدد">Support</a>
-                </div>
-            </div>
-        </div>
-    </footer>
 
     <!-- WhatsApp Float -->
     <div class="whatsapp-float position-fixed bottom-0 end-0 m-4">

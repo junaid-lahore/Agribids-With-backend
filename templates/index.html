@@ -150,27 +150,719 @@
 
 
 
-    <!-- Products Section -->
-    <section class="products-section py-5">
-        <div class="container">
-            <div class="row text-center mb-5">
-                <div class="col-12">
-                    <h2 class="fw-bold text-success mb-3">Fresh Products</h2>
-                    <p class="lead text-muted">Direct from verified farmers to your doorstep</p>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GreenHarvest - Agriculture Marketplace</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-green: #2e7d32;
+            --light-green: #4caf50;
+            --white: #ffffff;
+            --light-gray: #f5f5f5;
+            --dark-green: #1b5e20;
+            --card-green: #e8f5e9;
+        }
+
+        body {
+            background-color: #f8fff8;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #333;
+        }
+
+        .header {
+            background: linear-gradient(to right, var(--primary-green), var(--light-green));
+            padding: 20px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            font-weight: 700;
+            color: var(--white);
+            font-size: 1.8rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo i {
+            margin-right: 10px;
+        }
+
+        .page-title {
+            color: var(--primary-green);
+            border-bottom: 2px solid var(--light-green);
+            padding-bottom: 10px;
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .page-title:after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 80px;
+            height: 2px;
+            background: var(--dark-green);
+        }
+
+        .product-card {
+            border-radius: 12px;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+            margin-bottom: 30px;
+            background: var(--white);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            border: 1px solid #e0e0e0;
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 25px rgba(46, 125, 50, 0.15);
+        }
+
+        .product-img {
+            height: 220px;
+            width: 100%;
+            object-fit: cover;
+            cursor: pointer;
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: var(--primary-green);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .product-content {
+            padding: 20px;
+        }
+
+        .product-title {
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 12px;
+            font-size: 1.3rem;
+        }
+
+        .product-desc {
+            color: #555;
+            margin-bottom: 15px;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        .price-container {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .current-price {
+            color: var(--primary-green);
+            font-weight: 700;
+            font-size: 1.5rem;
+            margin-right: 15px;
+        }
+
+        .original-price {
+            color: #888;
+            font-weight: 500;
+            text-decoration: line-through;
+            font-size: 1.2rem;
+        }
+
+        .unit {
+            color: #666;
+            margin-left: 5px;
+            font-size: 0.9rem;
+        }
+
+        .seller-info {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            background: var(--card-green);
+            border-top: 1px solid #e0f2e1;
+        }
+
+        .seller-img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--light-green);
+        }
+
+        .seller-details {
+            margin-left: 15px;
+        }
+
+        .seller-name {
+            font-weight: 600;
+            margin-bottom: 3px;
+            color: #333;
+        }
+
+        .seller-location {
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .seller-location i {
+            color: var(--primary-green);
+            margin-right: 5px;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+            padding: 0 15px 15px;
+        }
+
+        .btn-action {
+            flex: 1;
+            padding: 10px;
+            font-weight: 600;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+
+        .btn-cart {
+            background-color: var(--primary-green);
+            color: white;
+            border: none;
+        }
+
+        .btn-cart:hover {
+            background-color: var(--dark-green);
+        }
+
+        .btn-order {
+            background-color: #ff9800;
+            color: white;
+            border: none;
+        }
+
+        .btn-order:hover {
+            background-color: #f57c00;
+        }
+
+        .product-page {
+            display: none;
+            padding: 30px 0;
+        }
+
+        .product-detail {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .detail-img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+        }
+
+        .detail-content {
+            padding: 30px;
+        }
+
+        .detail-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary-green);
+            margin-bottom: 20px;
+        }
+
+        .detail-desc {
+            font-size: 1.1rem;
+            line-height: 1.7;
+            color: #555;
+            margin-bottom: 25px;
+        }
+
+        .detail-price {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-green);
+            margin-bottom: 30px;
+        }
+
+        .detail-actions {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .btn-detail {
+            flex: 1;
+            padding: 12px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 8px;
+        }
+
+        .btn-chat {
+            background-color: #2196f3;
+            color: white;
+            border: none;
+        }
+
+        .btn-chat:hover {
+            background-color: #0b7dda;
+        }
+
+        .back-to-products {
+            background-color: var(--primary-green);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s;
+        }
+
+        .back-to-products:hover {
+            background-color: var(--dark-green);
+        }
+
+        .footer {
+            background: linear-gradient(to right, var(--dark-green), var(--primary-green));
+            color: var(--white);
+            padding: 40px 0 20px;
+            margin-top: 50px;
+        }
+
+        .footer-title {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-links {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: #e0f7fa;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: white;
+            text-decoration: underline;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            margin-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.2);
+        }
+
+        @media (max-width: 768px) {
+            .action-buttons {
+                flex-direction: column;
+            }
+
+            .detail-actions {
+                flex-direction: column;
+            }
+
+            .product-img {
+                height: 180px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+
+    <!-- Main Content -->
+    <main class="container my-5">
+        <h1 class="page-title">Fresh Farm Products</h1>
+
+        <div class="row">
+            <!-- Product Card 1 -->
+            <div class="col-lg-4 col-md-6">
+                <div class="product-card">
+                    <span class="product-badge">Organic</span>
+                    <img src="https://images.unsplash.com/photo-1561136594-7f68413baa99?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&h=400&q=80"
+                         alt="Fresh Tomatoes" class="product-img" onclick="showProduct(1)">
+                    <div class="product-content">
+                        <h3 class="product-title">Fresh Tomatoes</h3>
+                        <p class="product-desc">Fresh, organic tomatoes directly from our farms. Perfect for salads, sauces, and cooking.</p>
+                        <div class="price-container">
+                            <span class="current-price">PKR 120</span>
+                            <span class="original-price">PKR 150</span>
+                            <span class="unit">per kg</span>
+                        </div>
+                    </div>
+                    <div class="seller-info">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-1.2.1&auto=format&fit=crop&w=100&h=100&q=80"
+                             alt="Seller" class="seller-img">
+                        <div class="seller-details">
+                            <div class="seller-name">Muhammad Ali</div>
+                            <div class="seller-location"><i class="fas fa-map-marker-alt"></i> Punjab</div>
+                        </div>
+                    </div>
+                    <div class="action-buttons">
+                        <button class="btn-action btn-cart">
+                            <i class="fas fa-shopping-cart me-2"></i>Add to Cart
+                        </button>
+                        <button class="btn-action btn-order">
+                            <i class="fas fa-bag-shopping me-2"></i>Order Now
+                        </button>
+                    </div>
                 </div>
             </div>
 
-            <div class="row g-4" id="productsGrid">
-                <!-- Products will be loaded here dynamically -->
+            <!-- Product Card 2 -->
+            <div class="col-lg-4 col-md-6">
+                <div class="product-card">
+                    <span class="product-badge">New</span>
+                    <img src="https://images.unsplash.com/photo-1518977676601-b53f82aba655?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&h=400&q=80"
+                         alt="Organic Potatoes" class="product-img" onclick="showProduct(2)">
+                    <div class="product-content">
+                        <h3 class="product-title">Organic Potatoes</h3>
+                        <p class="product-desc">Premium quality organic potatoes, grown without pesticides or chemicals. Great for all recipes.</p>
+                        <div class="price-container">
+                            <span class="current-price">PKR 80</span>
+                            <span class="original-price">PKR 100</span>
+                            <span class="unit">per kg</span>
+                        </div>
+                    </div>
+                    <div class="seller-info">
+                        <img src="https://images.unsplash.com/photo-1570295999919-56ceb5ecca61?ixlib=rb-1.2.1&auto=format&fit=crop&w=100&h=100&q=80"
+                             alt="Seller" class="seller-img">
+                        <div class="seller-details">
+                            <div class="seller-name">Ahmed Hassan</div>
+                            <div class="seller-location"><i class="fas fa-map-marker-alt"></i> Sindh</div>
+                        </div>
+                    </div>
+                    <div class="action-buttons">
+                        <button class="btn-action btn-cart">
+                            <i class="fas fa-shopping-cart me-2"></i>Add to Cart
+                        </button>
+                        <button class="btn-action btn-order">
+                            <i class="fas fa-bag-shopping me-2"></i>Order Now
+                        </button>
+                    </div>
+                </div>
             </div>
 
-            <div class="text-center mt-5">
-                <a href="agribid-shop.html" class="btn btn-success btn-lg">
-                    <i class="bi bi-shop me-2"></i>View All Products
-                </a>
+            <!-- Product Card 3 -->
+            <div class="col-lg-4 col-md-6">
+                <div class="product-card">
+                    <span class="product-badge">Seasonal</span>
+                    <img src="https://images.unsplash.com/photo-1550258987-190a2d41a8ba?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&h=400&q=80"
+                         alt="Fresh Mangoes" class="product-img" onclick="showProduct(3)">
+                    <div class="product-content">
+                        <h3 class="product-title">Fresh Mangoes</h3>
+                        <p class="product-desc">Sweet and juicy mangoes from the finest orchards in Pakistan. Perfect for desserts and juices.</p>
+                        <div class="price-container">
+                            <span class="current-price">PKR 300</span>
+                            <span class="original-price">PKR 350</span>
+                            <span class="unit">per dozen</span>
+                        </div>
+                    </div>
+                    <div class="seller-info">
+                        <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?ixlib=rb-1.2.1&auto=format&fit=crop&w=100&h=100&q=80"
+                             alt="Seller" class="seller-img">
+                        <div class="seller-details">
+                            <div class="seller-name">Fatima Khan</div>
+                            <div class="seller-location"><i class="fas fa-map-marker-alt"></i> KPK</div>
+                        </div>
+                    </div>
+                    <div class="action-buttons">
+                        <button class="btn-action btn-cart">
+                            <i class="fas fa-shopping-cart me-2"></i>Add to Cart
+                        </button>
+                        <button class="btn-action btn-order">
+                            <i class="fas fa-bag-shopping me-2"></i>Order Now
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- Product Card 4 -->
+            <div class="col-lg-4 col-md-6">
+                <div class="product-card">
+                    <span class="product-badge">Organic</span>
+                    <img src="https://images.unsplash.com/photo-1598170845058-32b9d6a5da37?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&h=400&q=80"
+                         alt="Fresh Apples" class="product-img" onclick="showProduct(5)">
+                    <div class="product-content">
+                        <h3 class="product-title">Fresh Apples</h3>
+                        <p class="product-desc">Crisp and juicy apples from northern orchards. Rich in nutrients and perfect for healthy snacking.</p>
+                        <div class="price-container">
+                            <span class="current-price">PKR 180</span>
+                            <span class="original-price">PKR 220</span>
+                            <span class="unit">per kg</span>
+                        </div>
+                    </div>
+                    <div class="seller-info">
+                        <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?ixlib=rb-1.2.1&auto=format&fit=crop&w=100&h=100&q=80"
+                             alt="Seller" class="seller-img">
+                        <div class="seller-details">
+                            <div class="seller-name">Ali Raza</div>
+                            <div class="seller-location"><i class="fas fa-map-marker-alt"></i> Gilgit</div>
+                        </div>
+                    </div>
+                    <div class="action-buttons">
+                        <button class="btn-action btn-cart">
+                            <i class="fas fa-shopping-cart me-2"></i>Add to Cart
+                        </button>
+                        <button class="btn-action btn-order">
+                            <i class="fas fa-bag-shopping me-2"></i>Order Now
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product Card 5-->
+            <div class="col-lg-4 col-md-6">
+                <div class="product-card">
+                    <span class="product-badge">Pure</span>
+                    <img src="https://images.unsplash.com/photo-1587049633312-d628ae50a8ae?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&h=400&q=80"
+                         alt="Pure Honey" class="product-img" onclick="showProduct(6)">
+                    <div class="product-content">
+                        <h3 class="product-title">Pure Honey</h3>
+                        <p class="product-desc">100% pure, natural honey collected from wild forests. Unprocessed and packed with health benefits.</p>
+                        <div class="price-container">
+                            <span class="current-price">PKR 500</span>
+                            <span class="original-price">PKR 600</span>
+                            <span class="unit">per kg</span>
+                        </div>
+                    </div>
+                    <div class="seller-info">
+                        <img src="https://images.unsplash.com/photo-1548142813-c348350df52b?ixlib=rb-1.2.1&auto=format&fit=crop&w=100&h=100&q=80"
+                             alt="Seller" class="seller-img">
+                        <div class="seller-details">
+                            <div class="seller-name">Sana Ahmed</div>
+                            <div class="seller-location"><i class="fas fa-map-marker-alt"></i> Balochistan</div>
+                        </div>
+                    </div>
+                    <div class="action-buttons">
+                        <button class="btn-action btn-cart">
+                            <i class="fas fa-shopping-cart me-2"></i>Add to Cart
+                        </button>
+                        <button class="btn-action btn-order">
+                            <i class="fas fa-bag-shopping me-2"></i>Order Now
+                        </button>
+                    </div>
+                </div>
             </div>
         </div>
-    </section>
+    </main>
+
+    <!-- Product Detail Page -->
+    <div id="productDetail" class="product-page">
+        <div class="container">
+            <button class="back-to-products" onclick="hideProduct()">
+                <i class="fas fa-arrow-left"></i> Back to Products
+            </button>
+
+            <div class="product-detail">
+                <div class="row">
+                    <div class="col-md-6">
+                        <img id="detailImage" src="" alt="Product Image" class="detail-img">
+                    </div>
+                    <div class="col-md-6">
+                        <div class="detail-content">
+                            <h2 id="detailTitle" class="detail-title"></h2>
+                            <p id="detailDesc" class="detail-desc"></p>
+
+                            <div class="d-flex align-items-center mb-4">
+                                <div class="detail-price" id="detailPrice"></div>
+                                <div class="original-price ms-3" id="originalPrice"></div>
+                                <div class="unit ms-2" id="detailUnit"></div>
+                            </div>
+
+                            <div class="seller-info p-3 rounded mb-4">
+                                <div class="d-flex align-items-center">
+                                    <img id="detailSellerImg" src="" alt="Seller" class="seller-img">
+                                    <div class="seller-details ms-3">
+                                        <div class="seller-name" id="detailSellerName"></div>
+                                        <div class="seller-location" id="detailSellerLocation"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="mb-4">
+                                <label for="quantity" class="form-label fw-bold">Quantity:</label>
+                                <select class="form-select" id="quantity" style="max-width: 200px;">
+                                    <option>1</option>
+                                    <option>2</option>
+                                    <option>3</option>
+                                    <option>4</option>
+                                    <option>5</option>
+                                </select>
+                            </div>
+
+                            <div class="detail-actions">
+                                <button class="btn-detail btn-cart">
+                                    <i class="fas fa-shopping-cart me-2"></i>Add to Cart
+                                </button>
+                                <button class="btn-detail btn-chat">
+                                    <i class="fas fa-comments me-2"></i>Chat with Seller
+                                </button>
+                                <button class="btn-detail btn-order">
+                                    <i class="fas fa-bag-shopping me-2"></i>Order Now
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+    <script>
+        // Product data
+        const products = {
+            1: {
+                title: "Fresh Tomatoes",
+                description: "Fresh, organic tomatoes directly from our farms. Perfect for salads, sauces, and cooking. Grown without synthetic pesticides or fertilizers. Harvested at peak ripeness for maximum flavor and nutrition.",
+                currentPrice: "PKR 120",
+                originalPrice: "PKR 150",
+                unit: "per kg",
+                sellerName: "Muhammad Ali",
+                sellerLocation: "Punjab",
+                image: "https://images.unsplash.com/photo-1561136594-7f68413baa99?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&h=400&q=80",
+                sellerImage: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-1.2.1&auto=format&fit=crop&w=100&h=100&q=80"
+            },
+            2: {
+                title: "Organic Potatoes",
+                description: "Premium quality organic potatoes, grown without pesticides or chemicals. These potatoes are perfect for all your cooking needs - boiling, baking, frying, or roasting. Rich in vitamins and minerals.",
+                currentPrice: "PKR 80",
+                originalPrice: "PKR 100",
+                unit: "per kg",
+                sellerName: "Ahmed Hassan",
+                sellerLocation: "Sindh",
+                image: "https://images.unsplash.com/photo-1518977676601-b53f82aba655?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&h=400&q=80",
+                sellerImage: "https://images.unsplash.com/photo-1570295999919-56ceb5ecca61?ixlib=rb-1.2.1&auto=format&fit=crop&w=100&h=100&q=80"
+            },
+            3: {
+                title: "Fresh Mangoes",
+                description: "Sweet and juicy mangoes from the finest orchards in Pakistan. These mangoes are harvested at the perfect stage of ripeness to ensure maximum sweetness and flavor. Perfect for desserts, juices, or enjoying fresh.",
+                currentPrice: "PKR 300",
+                originalPrice: "PKR 350",
+                unit: "per dozen",
+                sellerName: "Fatima Khan",
+                sellerLocation: "KPK",
+                image: "https://images.unsplash.com/photo-1550258987-190a2d41a8ba?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&h=400&q=80",
+                sellerImage: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?ixlib=rb-1.2.1&auto=format&fit=crop&w=100&h=100&q=80"
+            },
+            4: {
+                title: "Basmati Rice",
+                description: "Premium Basmati rice with authentic aroma and taste. This long-grain rice is known for its distinctive fragrance and delicate flavor. Non-sticky when cooked, making it perfect for biryani, pulao, and other rice dishes.",
+                currentPrice: "PKR 200",
+                originalPrice: "PKR 250",
+                unit: "per kg",
+                sellerName: "Usman Malik",
+                sellerLocation: "Punjab",
+                image: "https://images.unsplash.com/photo-1556805890-4ce2a950d682?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&h=400&q=80",
+                sellerImage: "https://images.unsplash.com/photo-1567532939604-b6b5b0e160de?ixlib=rb-1.2.1&auto=format&fit=crop&w=100&h=100&q=80"
+            },
+            5: {
+                title: "Fresh Apples",
+                description: "Crisp and juicy apples from northern orchards. These apples are rich in nutrients, antioxidants, and dietary fiber. Perfect for healthy snacking, baking, or adding to salads. Grown in the cool climate of northern Pakistan.",
+                currentPrice: "PKR 180",
+                originalPrice: "PKR 220",
+                unit: "per kg",
+                sellerName: "Ali Raza",
+                sellerLocation: "Gilgit",
+                image: "https://images.unsplash.com/photo-1598170845058-32b9d6a5da37?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&h=400&q=80",
+                sellerImage: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?ixlib=rb-1.2.1&auto=format&fit=crop&w=100&h=100&q=80"
+            },
+            6: {
+                title: "Pure Honey",
+                description: "100% pure, natural honey collected from wild forests. This unprocessed honey retains all its natural enzymes, antioxidants, and health benefits. Great as a natural sweetener, for immunity boosting, or as a home remedy.",
+                currentPrice: "PKR 500",
+                originalPrice: "PKR 600",
+                unit: "per kg",
+                sellerName: "Sana Ahmed",
+                sellerLocation: "Balochistan",
+                image: "https://images.unsplash.com/photo-1587049633312-d628ae50a8ae?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&h=400&q=80",
+                sellerImage: "https://images.unsplash.com/photo-1548142813-c348350df52b?ixlib=rb-1.2.1&auto=format&fit=crop&w=100&h=100&q=80"
+            }
+        };
+
+        // Function to show product details
+        function showProduct(productId) {
+            const product = products[productId];
+            if (product) {
+                document.getElementById('detailTitle').textContent = product.title;
+                document.getElementById('detailDesc').textContent = product.description;
+                document.getElementById('detailPrice').textContent = product.currentPrice;
+                document.getElementById('originalPrice').textContent = product.originalPrice;
+                document.getElementById('detailUnit').textContent = product.unit;
+                document.getElementById('detailSellerName').textContent = product.sellerName;
+                document.getElementById('detailSellerLocation').innerHTML = `<i class="fas fa-map-marker-alt"></i> ${product.sellerLocation}`;
+                document.getElementById('detailImage').src = product.image;
+                document.getElementById('detailSellerImg').src = product.sellerImage;
+
+                // Show product detail page
+                document.getElementById('productDetail').style.display = 'block';
+
+                // Scroll to top
+                window.scrollTo(0, 0);
+            }
+        }
+
+        // Function to hide product details
+        function hideProduct() {
+            document.getElementById('productDetail').style.display = 'none';
+        }
+
+        // Add event listeners to "Add to Cart" buttons
+        document.querySelectorAll('.btn-cart').forEach(button => {
+            button.addEventListener('click', function() {
+                const productCard = this.closest('.product-card');
+                const productName = productCard.querySelector('.product-title').textContent;
+                alert(`Added ${productName} to your cart!`);
+            });
+        });
+
+        // Add event listeners to "Order Now" buttons
+        document.querySelectorAll('.btn-order').forEach(button => {
+            button.addEventListener('click', function() {
+                const productCard = this.closest('.product-card');
+                const productName = productCard.querySelector('.product-title').textContent;
+                alert(`Order placed for ${productName}!`);
+            });
+        });
+    </script>
+</body>
+</html>
 
     <!-- Key Features -->
     <section class="features-section py-5">
