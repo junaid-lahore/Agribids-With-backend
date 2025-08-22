@@ -1,1192 +1,1147 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Farmer Dashboard - AgriBids</title>
-
-    <!-- Bootstrap 5 CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <!-- Bootstrap Icons -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
-    <!-- Material Icons -->
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0" />
-    <!-- Inter Font -->
-    <link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Inter:300,400,500,600,700,900" />
-    <!-- Custom CSS -->
-    <link rel="stylesheet" href="../css/styles.css">
-
+    <title>Agribids - Farmer Seller Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.3/font/bootstrap-icons.css">
     <style>
         :root {
-            --primary-green: #4CAF50;
-            --primary-green-light: #66BB6A;
-            --primary-green-dark: #388E3C;
-            --secondary-green: #E8F5E8;
-            --accent-orange: #FF9800;
-            --text-dark: #2c3e50;
-            --text-muted: #6c757d;
-            --bg-light: #f8f9fa;
-            --shadow: 0 4px 20px 0px rgba(0, 0, 0, 0.14), 0 7px 10px -5px rgba(76, 175, 80, 0.4);
+            --primary-color: #2e7d32;
+            --secondary-color: #4caf50;
+            --light-color: #e8f5e9;
+            --dark-color: #1b5e20;
         }
 
         body {
-            font-family: 'Inter', sans-serif;
-            background-color: var(--bg-light);
+            background-color: #f8f9fa;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
 
-        .sidenav {
-            position: fixed;
-            top: 0;
-            left: 0;
+        .sidebar {
+            background-color: var(--primary-color);
+            color: white;
             height: 100vh;
-            width: 280px;
-            background: white;
-            box-shadow: 0 0 20px rgba(0,0,0,0.1);
-            transition: all 0.3s ease;
-            z-index: 1000;
+            position: fixed;
+            padding-top: 60px;
         }
 
-        .sidenav-header {
-            padding: 1.5rem;
-            border-bottom: 1px solid #e9ecef;
-        }
-
-        .navbar-brand {
-            display: flex;
-            align-items: center;
-            font-size: 1.25rem;
-            font-weight: 700;
-            color: var(--primary-green) !important;
+        .sidebar a {
+            color: white;
+            padding: 15px 20px;
+            display: block;
             text-decoration: none;
+            transition: all 0.3s;
         }
 
-        .nav-link {
-            display: flex;
-            align-items: center;
-            padding: 12px 24px;
-            color: var(--text-dark);
-            text-decoration: none;
-            border-radius: 8px;
-            margin: 2px 16px;
-            transition: all 0.3s ease;
+        .sidebar a:hover, .sidebar a.active {
+            background-color: var(--dark-color);
+            border-left: 4px solid white;
         }
 
-        .nav-link:hover, .nav-link.active {
-            background: linear-gradient(135deg, var(--primary-green), var(--primary-green-light));
-            color: white !important;
-            box-shadow: var(--shadow);
-        }
-
-        .nav-link i {
-            margin-right: 12px;
-            font-size: 1.2rem;
+        .sidebar a i {
+            margin-right: 10px;
         }
 
         .main-content {
-            margin-left: 280px;
-            min-height: 100vh;
-            padding: 0;
+            margin-left: 250px;
+            padding: 20px;
         }
 
-        .navbar-main {
-            background: white;
-            backdrop-filter: blur(20px);
-            padding: 16px 24px;
-            box-shadow: 0 1px 20px rgba(0,0,0,0.08);
+        .navbar {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            padding: 15px 20px;
         }
 
-        .dashboard-header {
-            background: linear-gradient(135deg, var(--primary-green), var(--primary-green-light));
-            color: white;
-            padding: 2rem 0;
-            margin-bottom: 2rem;
+        .card {
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+            border: none;
+        }
+
+        .card-header {
+            background-color: white;
+            border-bottom: 2px solid var(--light-color);
+            font-weight: 600;
         }
 
         .stats-card {
-            background: white;
-            border-radius: 12px;
-            padding: 1.5rem;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
-            border: none;
-            height: 100%;
-            transition: transform 0.3s ease;
+            text-align: center;
+            padding: 20px;
+            transition: transform 0.3s;
         }
 
         .stats-card:hover {
             transform: translateY(-5px);
         }
 
-        .stats-number {
-            font-size: 2rem;
-            font-weight: 700;
-            color: var(--primary-green);
-            margin-bottom: 0.5rem;
+        .stats-card i {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
         }
 
-        .stats-label {
-            color: var(--text-muted);
-            font-size: 0.875rem;
-            font-weight: 500;
+        .stats-card h2 {
+            font-size: 1.8rem;
+            color: var(--dark-color);
+            margin: 10px 0;
         }
 
-        .stats-icon {
-            width: 60px;
-            height: 60px;
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.5rem;
-            color: white;
-        }
-
-        .icon-earnings { background: linear-gradient(135deg, #4CAF50, #66BB6A); }
-        .icon-products { background: linear-gradient(135deg, #2196F3, #42A5F5); }
-        .icon-orders { background: linear-gradient(135deg, #FF9800, #FFB74D); }
-        .icon-rating { background: linear-gradient(135deg, #E91E63, #F06292); }
-
-        .card {
-            border: none;
-            border-radius: 12px;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
-            margin-bottom: 1.5rem;
-        }
-
-        .card-header {
-            background: white;
-            border-bottom: 1px solid #e9ecef;
-            padding: 1.5rem;
-            border-radius: 12px 12px 0 0 !important;
-        }
-
-        .card-body {
-            padding: 1.5rem;
+        .stats-card p {
+            color: #6c757d;
         }
 
         .btn-primary {
-            background: linear-gradient(135deg, var(--primary-green), var(--primary-green-light));
-            border: none;
-            border-radius: 8px;
-            padding: 8px 20px;
-            font-weight: 500;
-            box-shadow: var(--shadow);
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
         }
 
         .btn-primary:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 25px rgba(76, 175, 80, 0.4);
+            background-color: var(--dark-color);
+            border-color: var(--dark-color);
         }
 
         .btn-outline-primary {
-            border-color: var(--primary-green);
-            color: var(--primary-green);
-            border-radius: 8px;
-            padding: 8px 20px;
-            font-weight: 500;
+            color: var(--primary-color);
+            border-color: var(--primary-color);
         }
 
         .btn-outline-primary:hover {
-            background: var(--primary-green);
-            border-color: var(--primary-green);
-        }
-
-        .table {
-            border-radius: 8px;
-            overflow: hidden;
-        }
-
-        .table thead th {
-            background: var(--secondary-green);
-            border: none;
-            padding: 1rem;
-            font-weight: 600;
-            color: var(--text-dark);
-        }
-
-        .table tbody td {
-            padding: 1rem;
-            border-color: #f1f3f4;
-            vertical-align: middle;
-        }
-
-        .badge {
-            border-radius: 20px;
-            padding: 0.5rem 1rem;
-            font-weight: 500;
-        }
-
-        .badge.bg-success {
-            background: linear-gradient(135deg, #4CAF50, #66BB6A) !important;
-        }
-
-        .badge.bg-warning {
-            background: linear-gradient(135deg, #FF9800, #FFB74D) !important;
-        }
-
-        .badge.bg-danger {
-            background: linear-gradient(135deg, #F44336, #EF5350) !important;
-        }
-
-        .product-card {
-            border-radius: 12px;
-            overflow: hidden;
-            transition: transform 0.3s ease;
-            height: 100%;
-        }
-
-        .product-card:hover {
-            transform: translateY(-5px);
-        }
-
-        .product-image {
-            height: 200px;
-            object-fit: cover;
-            width: 100%;
-        }
-
-        .nav-tabs .nav-link {
-            border: none;
-            border-radius: 8px;
-            margin-right: 8px;
-            color: var(--text-muted);
-            background: transparent;
-        }
-
-        .nav-tabs .nav-link.active {
-            background: var(--primary-green);
+            background-color: var(--primary-color);
             color: white;
         }
 
-        .form-control, .form-select {
-            border-radius: 8px;
-            border: 1px solid #e0e0e0;
-            padding: 12px 16px;
+        .table th {
+            background-color: var(--light-color);
         }
 
-        .form-control:focus, .form-select:focus {
-            border-color: var(--primary-green);
-            box-shadow: 0 0 0 0.2rem rgba(76, 175, 80, 0.25);
+        .badge-success {
+            background-color: var(--secondary-color);
         }
 
-        .modal-content {
-            border-radius: 12px;
-            border: none;
+        .chart-container {
+            position: relative;
+            height: 300px;
         }
 
-        .profile-avatar {
-            width: 120px;
-            height: 120px;
-            border-radius: 50%;
+        .product-img {
+            width: 60px;
+            height: 60px;
             object-fit: cover;
-            border: 4px solid white;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            border-radius: 5px;
         }
 
-        .order-status-pending { color: #FF9800; }
-        .order-status-confirmed { color: #4CAF50; }
-        .order-status-delivered { color: #2196F3; }
-        .order-status-cancelled { color: #F44336; }
+        .page {
+            display: none;
+        }
 
-        @media (max-width: 768px) {
-            .sidenav {
-                transform: translateX(-100%);
-            }
+        .page.active {
+            display: block;
+        }
 
-            .sidenav.show {
-                transform: translateX(0);
-            }
+        .profile-img {
+            width: 150px;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 5px solid var(--light-color);
+        }
 
-            .main-content {
-                margin-left: 0;
-            }
+        .daily-earnings-container {
+            background: linear-gradient(135deg, var(--primary-color), var(--dark-color));
+            color: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .daily-earnings-container h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+
+        .daily-earnings-container .amount {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .daily-earnings-container .comparison {
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .daily-earnings-container .comparison.positive {
+            color: #a5d6a7;
+        }
+
+        .daily-earnings-container .comparison.negative {
+            color: #ef9a9a;
+        }
+
+        .media-preview {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .media-preview-item {
+            position: relative;
+            width: 100px;
+            height: 100px;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .media-preview-item img, .media-preview-item video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .media-preview-item .remove-media {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
         }
     </style>
 </head>
 <body>
     <!-- Sidebar -->
-    <aside class="sidenav" id="sidenav">
-        <div class="sidenav-header">
-            <a class="navbar-brand" href="../index.html">
-                <i class="bi bi-leaf-fill me-2"></i>AgriBids
-            </a>
+    <div class="sidebar col-md-3 col-lg-2 d-md-block">
+        <div class="text-center mb-4">
+            <h3>Agribids</h3>
+            <p class="text-light">Farmer Seller Dashboard</p>
         </div>
-
-        <nav class="pt-3">
-            <ul class="nav flex-column">
-                <li class="nav-item">
-                    <a class="nav-link active" href="#dashboard" data-section="dashboard">
-                        <i class="material-symbols-rounded">dashboard</i>
-                        <span>Dashboard</span>
-                    </a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="#orders" data-section="orders">
-                        <i class="material-symbols-rounded">shopping_cart</i>
-                        <span>Orders</span>
-                    </a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="#products" data-section="products">
-                        <i class="material-symbols-rounded">inventory_2</i>
-                        <span>My Products</span>
-                    </a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="#profile" data-section="profile">
-                        <i class="material-symbols-rounded">person</i>
-                        <span>Profile</span>
-                    </a>
-                </li>
-                <li class="nav-item mt-4">
-                    <h6 class="ps-4 text-uppercase text-xs text-muted font-weight-bolder opacity-75">Quick Actions</h6>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="#" data-bs-toggle="modal" data-bs-target="#addProductModal">
-                        <i class="material-symbols-rounded">add_circle</i>
-                        <span>Add Product</span>
-                    </a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="../index.html">
-                        <i class="material-symbols-rounded">logout</i>
-                        <span>Logout</span>
-                    </a>
-                </li>
-            </ul>
-        </nav>
-    </aside>
+        <hr>
+        <a href="#" class="active" data-page="dashboard">
+            <i class="bi bi-speedometer2"></i> Dashboard
+        </a>
+        <a href="#" data-page="orders">
+            <i class="bi bi-cart-check"></i> Orders
+        </a>
+        <a href="#" data-page="products">
+            <i class="bi bi-box-seam"></i> Products
+        </a>
+        <a href="#" data-page="add-product">
+            <i class="bi bi-plus-circle"></i> Add Product
+        </a>
+        <a href="#" data-page="profile">
+            <i class="bi bi-person-circle"></i> Profile
+        </a>
+        <a href="#" id="logout-btn">
+            <i class="bi bi-box-arrow-right"></i> Logout
+        </a>
+    </div>
 
     <!-- Main Content -->
-    <main class="main-content">
-        <!-- Top Navigation -->
-        <nav class="navbar navbar-main">
+    <div class="main-content">
+        <!-- Navbar -->
+        <nav class="navbar navbar-expand-lg">
             <div class="container-fluid">
-                <button class="btn btn-link d-md-none" id="sidenavToggle">
-                    <i class="bi bi-list fs-4"></i>
+                <button class="navbar-toggler" type="button">
+                    <span class="navbar-toggler-icon"></span>
                 </button>
-
-                <div class="navbar-nav ms-auto">
-                    <div class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle d-flex align-items-center" href="#" role="button" data-bs-toggle="dropdown">
-                            <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&h=100&fit=crop&crop=face"
-                                 alt="Profile" class="rounded-circle me-2" width="40" height="40">
-                            <span class="fw-medium">Muhammad Ali</span>
+                <div class="d-flex align-items-center">
+                    <div class="dropdown ms-3">
+                        <a href="#" class="d-flex align-items-center text-decoration-none dropdown-toggle" id="dropdownUser" data-bs-toggle="dropdown" aria-expanded="false">
+                            <img src="https://placehold.co/40x40" alt="Profile" width="40" height="40" class="rounded-circle me-2">
+                            <!-- Removed "Farmer User" text as requested -->
                         </a>
-                        <ul class="dropdown-menu dropdown-menu-end">
-                            <li><a class="dropdown-item" href="#profile" data-section="profile">Profile Settings</a></li>
-                            <li><a class="dropdown-item" href="#orders" data-section="orders">My Orders</a></li>
+                        <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="dropdownUser">
+                            <li><a class="dropdown-item" href="#" data-page="profile">Profile</a></li>
                             <li><hr class="dropdown-divider"></li>
-                            <li><a class="dropdown-item" href="../index.html">Logout</a></li>
+                            <li><a class="dropdown-item" href="#" id="logout-btn2">Logout</a></li>
                         </ul>
                     </div>
                 </div>
             </div>
         </nav>
 
-        <!-- Dashboard Header -->
-        <div class="dashboard-header">
-            <div class="container-fluid px-4">
+        <!-- Dashboard Page -->
+        <div id="dashboard" class="page active">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2>Dashboard</h2>
+                <button class="btn btn-primary" data-page="add-product">
+                    <i class="bi bi-plus-circle"></i> Add Product
+                </button>
+            </div>
+
+            <!-- Daily Earnings Box -->
+            <div class="daily-earnings-container">
                 <div class="row align-items-center">
                     <div class="col-md-8">
-                        <h1 class="h3 mb-2">Welcome back, Muhammad Ali!</h1>
-                        <p class="mb-0 opacity-75">Manage your agricultural business and track your success</p>
+                        <h3>Today's Earnings</h3>
+                        <div class="amount">Rs 12,800</div>
+                        <div class="comparison positive">
+                            <i class="bi bi-arrow-up-circle-fill me-2"></i>
+                            <span>15% increase from yesterday</span>
+                        </div>
                     </div>
                     <div class="col-md-4 text-end">
-                        <button class="btn btn-light btn-lg" data-bs-toggle="modal" data-bs-target="#addProductModal">
-                            <i class="bi bi-plus-circle me-2"></i>Add New Product
-                        </button>
+                        <i class="bi bi-currency-exchange" style="font-size: 3.5rem;"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stats Cards -->
+            <div class="row">
+                <div class="col-md-3">
+                    <div class="card stats-card">
+                        <i class="bi bi-currency-rupee"></i>
+                        <p>Total Earnings</p>
+                        <h2>Rs 85,250</h2> <!-- Added Rs sign as requested -->
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card stats-card">
+                        <i class="bi bi-cart"></i>
+                        <p>Total Orders</p>
+                        <h2>128</h2>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card stats-card">
+                        <i class="bi bi-bag"></i>
+                        <p>Today's Orders</p>
+                        <h2>5</h2>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card stats-card">
+                        <i class="bi bi-box"></i>
+                        <p>Total Products</p>
+                        <h2>24</h2>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Charts Row -->
+            <div class="row mt-4">
+                <div class="col-md-8">
+                    <div class="card">
+                        <div class="card-header">
+                            Monthly Earnings (Rs)
+                        </div>
+                        <div class="card-body">
+                            <div class="chart-container">
+                                <canvas id="earningsChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card">
+                        <div class="card-header">
+                            Order Analytics
+                        </div>
+                        <div class="card-body">
+                            <div class="chart-container">
+                                <canvas id="ordersChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Orders -->
+            <div class="card mt-4">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <span>Recent Orders</span>
+                    <a href="#" data-page="orders" class="btn btn-sm btn-outline-primary">View All</a>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Order ID</th>
+                                    <th>Customer</th>
+                                    <th>Date</th>
+                                    <th>Amount</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>#ORD-701</td>
+                                    <td>Ali Ahmed</td>
+                                    <td>12 Nov 2023</td>
+                                    <td>4,500</td> <!-- Removed Rs as requested -->
+                                    <td><span class="badge bg-success">Completed</span></td>
+                                </tr>
+                                <tr>
+                                    <td>#ORD-702</td>
+                                    <td>Fatima Khan</td>
+                                    <td>12 Nov 2023</td>
+                                    <td>3,200</td> <!-- Removed Rs as requested -->
+                                    <td><span class="badge bg-warning">Pending</span></td>
+                                </tr>
+                                <tr>
+                                    <td>#ORD-703</td>
+                                    <td>Usman Malik</td>
+                                    <td>11 Nov 2023</td>
+                                    <td>7,800</td> <!-- Removed Rs as requested -->
+                                    <td><span class="badge bg-success">Completed</span></td>
+                                </tr>
+                                <tr>
+                                    <td>#ORD-704</td>
+                                    <td>Zainab Ali</td>
+                                    <td>11 Nov 2023</td>
+                                    <td>2,500</td> <!-- Removed Rs as requested -->
+                                    <td><span class="badge bg-danger">Cancelled</span></td>
+                                </tr>
+                                <tr>
+                                    <td>#ORD-705</td>
+                                    <td>Bilal Hassan</td>
+                                    <td>10 Nov 2023</td>
+                                    <td>5,600</td> <!-- Removed Rs as requested -->
+                                    <td><span class="badge bg-success">Completed</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
                     </div>
                 </div>
             </div>
         </div>
 
-        <!-- Dashboard Section -->
-        <section id="dashboard" class="content-section">
-            <div class="container-fluid px-4">
-                <!-- Stats Cards -->
-                <div class="row mb-4">
-                    <div class="col-xl-3 col-md-6">
-                        <div class="stats-card">
-                            <div class="d-flex justify-content-between align-items-center">
-                                <div>
-                                    <div class="stats-number">Rs 45,250</div>
-                                    <div class="stats-label">Monthly Earnings</div>
-                                    <small class="text-success"><i class="bi bi-arrow-up"></i> +12% from last month</small>
-                                </div>
-                                <div class="stats-icon icon-earnings">
-                                    <i class="material-symbols-rounded">payments</i>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-xl-3 col-md-6">
-                        <div class="stats-card">
-                            <div class="d-flex justify-content-between align-items-center">
-                                <div>
-                                    <div class="stats-number">Rs 1,875</div>
-                                    <div class="stats-label">Daily Earnings</div>
-                                    <small class="text-success"><i class="bi bi-arrow-up"></i> +8% from yesterday</small>
-                                </div>
-                                <div class="stats-icon icon-earnings">
-                                    <i class="material-symbols-rounded">trending_up</i>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-xl-3 col-md-6">
-                        <div class="stats-card">
-                            <div class="d-flex justify-content-between align-items-center">
-                                <div>
-                                    <div class="stats-number">18</div>
-                                    <div class="stats-label">Products Listed</div>
-                                    <small class="text-muted">4 pending approval</small>
-                                </div>
-                                <div class="stats-icon icon-products">
-                                    <i class="material-symbols-rounded">inventory_2</i>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-xl-3 col-md-6">
-                        <div class="stats-card">
-                            <div class="d-flex justify-content-between align-items-center">
-                                <div>
-                                    <div class="stats-number">4.8★</div>
-                                    <div class="stats-label">Farmer Rating</div>
-                                    <small class="text-info">Based on 127 reviews</small>
-                                </div>
-                                <div class="stats-icon icon-rating">
-                                    <i class="material-symbols-rounded">star</i>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+        <!-- Orders Page -->
+        <div id="orders" class="page">
+            <h2 class="mb-4">Order Management</h2>
 
-                <!-- Recent Activity & Charts -->
-                <div class="row">
-                    <div class="col-lg-8">
-                        <div class="card">
-                            <div class="card-header">
-                                <h5 class="mb-0">Sales Overview</h5>
-                                <p class="text-muted mb-0">Monthly performance analysis</p>
-                            </div>
-                            <div class="card-body">
-                                <canvas id="salesChart" height="100"></canvas>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-lg-4">
-                        <div class="card">
-                            <div class="card-header">
-                                <h5 class="mb-0">Recent Activities</h5>
-                            </div>
-                            <div class="card-body">
-                                <div class="activity-item d-flex align-items-center mb-3">
-                                    <div class="activity-icon bg-success text-white rounded-circle me-3 d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
-                                        <i class="bi bi-check"></i>
-                                    </div>
-                                    <div>
-                                        <h6 class="mb-1">Order Completed</h6>
-                                        <small class="text-muted">Wheat - 500kg delivered to Ahmed Mills</small>
-                                        <br><small class="text-muted">2 hours ago</small>
-                                    </div>
-                                </div>
-                                <div class="activity-item d-flex align-items-center mb-3">
-                                    <div class="activity-icon bg-info text-white rounded-circle me-3 d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
-                                        <i class="bi bi-plus"></i>
-                                    </div>
-                                    <div>
-                                        <h6 class="mb-1">New Product Added</h6>
-                                        <small class="text-muted">Fresh Tomatoes listed for sale</small>
-                                        <br><small class="text-muted">5 hours ago</small>
-                                    </div>
-                                </div>
-                                <div class="activity-item d-flex align-items-center">
-                                    <div class="activity-icon bg-warning text-white rounded-circle me-3 d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
-                                        <i class="bi bi-currency-rupee"></i>
-                                    </div>
-                                    <div>
-                                        <h6 class="mb-1">Payment Received</h6>
-                                        <small class="text-muted">Rs 15,000 for corn sale</small>
-                                        <br><small class="text-muted">1 day ago</small>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
+            <div class="card">
+                <div class="card-header">
+                    All Orders
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Order ID</th>
+                                    <th>Customer</th>
+                                    <th>Date</th>
+                                    <th>Items</th>
+                                    <th>Amount</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>#ORD-701</td>
+                                    <td>Ali Ahmed</td>
+                                    <td>12 Nov 2023</td>
+                                    <td>Wheat (50kg), Rice (25kg)</td>
+                                    <td>4,500</td> <!-- Removed Rs as requested -->
+                                    <td><span class="badge bg-success">Completed</span></td>
+                                    <td>
+                                        <button class="btn btn-sm btn-outline-primary view-order" data-order-id="701">View</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>#ORD-702</td>
+                                    <td>Fatima Khan</td>
+                                    <td>12 Nov 2023</td>
+                                    <td>Organic Vegetables (10kg)</td>
+                                    <td>3,200</td> <!-- Removed Rs as requested -->
+                                    <td><span class="badge bg-warning">Pending</span></td>
+                                    <td>
+                                        <button class="btn btn-sm btn-outline-primary view-order" data-order-id="702">View</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>#ORD-703</td>
+                                    <td>Usman Malik</td>
+                                    <td>11 Nov 2023</td>
+                                    <td>Rice (100kg), Lentils (20kg)</td>
+                                    <td>7,800</td> <!-- Removed Rs as requested -->
+                                    <td><span class="badge bg-success">Completed</span></td>
+                                    <td>
+                                        <button class="btn btn-sm btn-outline-primary view-order" data-order-id="703">View</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>#ORD-704</td>
+                                    <td>Zainab Ali</td>
+                                    <td>11 Nov 2023</td>
+                                    <td>Fresh Fruits (15kg)</td>
+                                    <td>2,500</td> <!-- Removed Rs as requested -->
+                                    <td><span class="badge bg-danger">Cancelled</span></td>
+                                    <td>
+                                        <button class="btn btn-sm btn-outline-primary view-order" data-order-id="704">View</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>#ORD-705</td>
+                                    <td>Bilal Hassan</td>
+                                    <td>10 Nov 2023</td>
+                                    <td>Wheat (75kg)</td>
+                                    <td>5,600</td> <!-- Removed Rs as requested -->
+                                    <td><span class="badge bg-success">Completed</span></td>
+                                    <td>
+                                        <button class="btn btn-sm btn-outline-primary view-order" data-order-id="705">View</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
                     </div>
                 </div>
             </div>
-        </section>
+        </div>
 
-        <!-- Orders Section -->
-        <section id="orders" class="content-section" style="display: none;">
-            <div class="container-fluid px-4">
-                <div class="row mb-4">
-                    <div class="col-md-6">
-                        <h3 class="h4 mb-2">Order Management</h3>
-                        <p class="text-muted">Track and manage all your product orders</p>
-                    </div>
-                    <div class="col-md-6 text-end">
-                        <div class="btn-group" role="group">
-                            <button type="button" class="btn btn-outline-primary active">All Orders</button>
-                            <button type="button" class="btn btn-outline-primary">Pending</button>
-                            <button type="button" class="btn btn-outline-primary">Confirmed</button>
-                            <button type="button" class="btn btn-outline-primary">Delivered</button>
-                        </div>
-                    </div>
+        <!-- Products Page -->
+        <div id="products" class="page">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2>Product Management</h2>
+                <button class="btn btn-primary" data-page="add-product">
+                    <i class="bi bi-plus-circle"></i> Add Product
+                </button>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    All Products
                 </div>
-
-                <div class="card">
-                    <div class="card-body">
-                        <div class="table-responsive">
-                            <table class="table">
-                                <thead>
-                                    <tr>
-                                        <th>Order ID</th>
-                                        <th>Product</th>
-                                        <th>Buyer</th>
-                                        <th>Quantity</th>
-                                        <th>Amount</th>
-                                        <th>Status</th>
-                                        <th>Date</th>
-                                        <th>Actions</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    <tr>
-                                        <td><strong>#ORD-2024-001</strong></td>
-                                        <td>
-                                            <div class="d-flex align-items-center">
-                                                <img src="https://images.unsplash.com/photo-1574943320219-553eb213f72d?w=50&h=50&fit=crop"
-                                                     class="rounded me-2" width="40" height="40" alt="Wheat">
-                                                <span>Premium Wheat</span>
-                                            </div>
-                                        </td>
-                                        <td>
-                                            <div>
-                                                <strong>Ahmed Mills Ltd.</strong>
-                                                <br><small class="text-muted">ahmed@mills.com</small>
-                                            </div>
-                                        </td>
-                                        <td>500kg</td>
-                                        <td><strong>Rs 32,000</strong></td>
-                                        <td><span class="badge bg-success">Delivered</span></td>
-                                        <td>Dec 25, 2023</td>
-                                        <td>
-                                            <button class="btn btn-sm btn-outline-primary">View</button>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td><strong>#ORD-2024-002</strong></td>
-                                        <td>
-                                            <div class="d-flex align-items-center">
-                                                <img src="https://images.unsplash.com/photo-1586297135537-94bc9ba060aa?w=50&h=50&fit=crop"
-                                                     class="rounded me-2" width="40" height="40" alt="Tomatoes">
-                                                <span>Fresh Tomatoes</span>
-                                            </div>
-                                        </td>
-                                        <td>
-                                            <div>
-                                                <strong>Fresh Market Co.</strong>
-                                                <br><small class="text-muted">orders@freshmarket.pk</small>
-                                            </div>
-                                        </td>
-                                        <td>200kg</td>
-                                        <td><strong>Rs 18,500</strong></td>
-                                        <td><span class="badge bg-warning">Confirmed</span></td>
-                                        <td>Dec 26, 2023</td>
-                                        <td>
-                                            <button class="btn btn-sm btn-outline-success">Ship</button>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td><strong>#ORD-2024-003</strong></td>
-                                        <td>
-                                            <div class="d-flex align-items-center">
-                                                <img src="https://images.unsplash.com/photo-1550989460-0adf9ea622e2?w=50&h=50&fit=crop"
-                                                     class="rounded me-2" width="40" height="40" alt="Corn">
-                                                <span>Sweet Corn</span>
-                                            </div>
-                                        </td>
-                                        <td>
-                                            <div>
-                                                <strong>Karachi Traders</strong>
-                                                <br><small class="text-muted">trading@karachi.com</small>
-                                            </div>
-                                        </td>
-                                        <td>300kg</td>
-                                        <td><strong>Rs 15,000</strong></td>
-                                        <td><span class="badge bg-warning">Pending</span></td>
-                                        <td>Dec 27, 2023</td>
-                                        <td>
-                                            <button class="btn btn-sm btn-outline-success">Accept</button>
-                                        </td>
-                                    </tr>
-                                </tbody>
-                            </table>
-                        </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Image</th>
+                                    <th>Name</th>
+                                    <th>Category</th>
+                                    <th>Price</th>
+                                    <th>Stock</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><img src="https://placehold.co/100x100?text=Wheat" class="product-img" alt="Wheat"></td>
+                                    <td>Premium Wheat</td>
+                                    <td>Grains</td>
+                                    <td>2,500 / 50kg</td> <!-- Removed Rs as requested -->
+                                    <td>200kg</td>
+                                    <td><span class="badge bg-success">Active</span></td>
+                                    <td>
+                                        <button class="btn btn-sm btn-outline-primary view-product" data-product-id="1">View</button>
+                                        <button class="btn btn-sm btn-outline-success edit-product" data-product-id="1">Edit</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><img src="https://placehold.co/100x100?text=Rice" class="product-img" alt="Rice"></td>
+                                    <td>Basmati Rice</td>
+                                    <td>Grains</td>
+                                    <td>4,200 / 50kg</td> <!-- Removed Rs as requested -->
+                                    <td>150kg</td>
+                                    <td><span class="badge bg-success">Active</span></td>
+                                    <td>
+                                        <button class="btn btn-sm btn-outline-primary view-product" data-product-id="2">View</button>
+                                        <button class="btn btn-sm btn-outline-success edit-product" data-product-id="2">Edit</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><img src="https://placehold.co/100x100?text=Tomato" class="product-img" alt="Tomato"></td>
+                                    <td>Organic Tomatoes</td>
+                                    <td>Vegetables</td>
+                                    <td>150 / kg</td> <!-- Removed Rs as requested -->
+                                    <td>50kg</td>
+                                    <td><span class="badge bg-success">Active</span></td>
+                                    <td>
+                                        <button class="btn btn-sm btn-outline-primary view-product" data-product-id="3">View</button>
+                                        <button class="btn btn-sm btn-outline-success edit-product" data-product-id="3">Edit</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><img src="https://placehold.co/100x100?text=Mango" class="product-img" alt="Mango"></td>
+                                    <td>Sindhri Mangoes</td>
+                                    <td>Fruits</td>
+                                    <td>300 / kg</td> <!-- Removed Rs as requested -->
+                                    <td>0kg</td>
+                                    <td><span class="badge bg-danger">Out of Stock</span></td>
+                                    <td>
+                                        <button class="btn btn-sm btn-outline-primary view-product" data-product-id="4">View</button>
+                                        <button class="btn btn-sm btn-outline-success edit-product" data-product-id="4">Edit</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
                     </div>
                 </div>
             </div>
-        </section>
+        </div>
 
-        <!-- Products Section -->
-        <section id="products" class="content-section" style="display: none;">
-            <div class="container-fluid px-4">
-                <div class="row mb-4">
-                    <div class="col-md-6">
-                        <h3 class="h4 mb-2">My Products</h3>
-                        <p class="text-muted">Manage your product listings and inventory</p>
-                    </div>
-                    <div class="col-md-6 text-end">
-                        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addProductModal">
-                            <i class="bi bi-plus-circle me-2"></i>Add New Product
-                        </button>
-                    </div>
+        <!-- Add Product Page -->
+        <div id="add-product" class="page">
+            <h2 class="mb-4">Add New Product</h2>
+
+            <div class="card">
+                <div class="card-header">
+                    Product Information
                 </div>
-
-                <div class="row mb-3">
-                    <div class="col-md-8">
-                        <div class="input-group">
-                            <input type="text" class="form-control" placeholder="Search products...">
-                            <button class="btn btn-outline-primary">
-                                <i class="bi bi-search"></i>
-                            </button>
-                        </div>
-                    </div>
-                    <div class="col-md-4">
-                        <select class="form-select">
-                            <option>All Categories</option>
-                            <option>Grains</option>
-                            <option>Vegetables</option>
-                            <option>Fruits</option>
-                        </select>
-                    </div>
-                </div>
-
-                <div class="row">
-                    <div class="col-lg-4 col-md-6">
-                        <div class="card product-card">
-                            <img src="https://images.unsplash.com/photo-1574943320219-553eb213f72d?w=400&h=200&fit=crop"
-                                 class="product-image" alt="Premium Wheat">
-                            <div class="card-body">
-                                <div class="d-flex justify-content-between align-items-start mb-2">
-                                    <h5 class="card-title">Premium Wheat</h5>
-                                    <span class="badge bg-success">Active</span>
-                                </div>
-                                <p class="card-text text-muted">High-quality wheat grain perfect for flour production</p>
-                                <div class="product-details">
-                                    <div class="row text-sm">
-                                        <div class="col-6">
-                                            <strong>Price:</strong> Rs 80/kg
-                                        </div>
-                                        <div class="col-6">
-                                            <strong>Stock:</strong> 500kg
-                                        </div>
-                                        <div class="col-12 mt-2">
-                                            <strong>Location:</strong> Lahore, Punjab
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="d-flex justify-content-between align-items-center mt-3">
-                                    <small class="text-muted">Posted 2 days ago</small>
-                                    <div class="btn-group btn-group-sm">
-                                        <button class="btn btn-outline-primary">Edit</button>
-                                        <button class="btn btn-outline-danger">Delete</button>
-                                    </div>
-                                </div>
-                                <div class="mt-2">
-                                    <small class="text-success"><i class="bi bi-eye"></i> 24 views | <i class="bi bi-heart"></i> 3 interests</small>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="col-lg-4 col-md-6">
-                        <div class="card product-card">
-                            <img src="https://images.unsplash.com/photo-1586297135537-94bc9ba060aa?w=400&h=200&fit=crop"
-                                 class="product-image" alt="Fresh Tomatoes">
-                            <div class="card-body">
-                                <div class="d-flex justify-content-between align-items-start mb-2">
-                                    <h5 class="card-title">Fresh Tomatoes</h5>
-                                    <span class="badge bg-warning">Pending</span>
-                                </div>
-                                <p class="card-text text-muted">Juicy red tomatoes grown organically</p>
-                                <div class="product-details">
-                                    <div class="row text-sm">
-                                        <div class="col-6">
-                                            <strong>Price:</strong> Rs 120/kg
-                                        </div>
-                                        <div class="col-6">
-                                            <strong>Stock:</strong> 200kg
-                                        </div>
-                                        <div class="col-12 mt-2">
-                                            <strong>Location:</strong> Sahiwal, Punjab
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="d-flex justify-content-between align-items-center mt-3">
-                                    <small class="text-muted">Posted 1 hour ago</small>
-                                    <div class="btn-group btn-group-sm">
-                                        <button class="btn btn-outline-primary">Edit</button>
-                                        <button class="btn btn-outline-danger">Delete</button>
-                                    </div>
-                                </div>
-                                <div class="mt-2">
-                                    <small class="text-warning"><i class="bi bi-clock"></i> Awaiting approval</small>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="col-lg-4 col-md-6">
-                        <div class="card product-card">
-                            <img src="https://images.unsplash.com/photo-1550989460-0adf9ea622e2?w=400&h=200&fit=crop"
-                                 class="product-image" alt="Sweet Corn">
-                            <div class="card-body">
-                                <div class="d-flex justify-content-between align-items-start mb-2">
-                                    <h5 class="card-title">Sweet Corn</h5>
-                                    <span class="badge bg-success">Active</span>
-                                </div>
-                                <p class="card-text text-muted">Farm fresh sweet corn, perfect for cooking</p>
-                                <div class="product-details">
-                                    <div class="row text-sm">
-                                        <div class="col-6">
-                                            <strong>Price:</strong> Rs 50/kg
-                                        </div>
-                                        <div class="col-6">
-                                            <strong>Stock:</strong> 300kg
-                                        </div>
-                                        <div class="col-12 mt-2">
-                                            <strong>Location:</strong> Faisalabad, Punjab
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="d-flex justify-content-between align-items-center mt-3">
-                                    <small class="text-muted">Posted 1 week ago</small>
-                                    <div class="btn-group btn-group-sm">
-                                        <button class="btn btn-outline-primary">Edit</button>
-                                        <button class="btn btn-outline-danger">Delete</button>
-                                    </div>
-                                </div>
-                                <div class="mt-2">
-                                    <small class="text-success"><i class="bi bi-eye"></i> 15 views | <i class="bi bi-heart"></i> 2 interests</small>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Profile Section -->
-        <section id="profile" class="content-section" style="display: none;">
-            <div class="container-fluid px-4">
-                <div class="row">
-                    <div class="col-md-4">
-                        <div class="card">
-                            <div class="card-body text-center">
-                                <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=200&h=200&fit=crop&crop=face"
-                                     class="profile-avatar mb-3" alt="Profile Picture">
-                                <h4>Muhammad Ali</h4>
-                                <p class="text-muted">Farmer & Agricultural Entrepreneur</p>
-                                <p class="mb-3">
-                                    <i class="bi bi-geo-alt text-muted"></i> Lahore, Punjab, Pakistan
-                                </p>
-                                <div class="row text-center">
-                                    <div class="col-4">
-                                        <h5 class="text-primary">4.8★</h5>
-                                        <small class="text-muted">Rating</small>
-                                    </div>
-                                    <div class="col-4">
-                                        <h5 class="text-success">127</h5>
-                                        <small class="text-muted">Reviews</small>
-                                    </div>
-                                    <div class="col-4">
-                                        <h5 class="text-info">5</h5>
-                                        <small class="text-muted">Years</small>
-                                    </div>
-                                </div>
-                                <button class="btn btn-outline-primary mt-3">Change Photo</button>
-                            </div>
-                        </div>
-
-                        <div class="card mt-3">
-                            <div class="card-header">
-                                <h6 class="mb-0">Farm Information</h6>
-                            </div>
-                            <div class="card-body">
-                                <p><strong>Farm Size:</strong> 25 Acres</p>
-                                <p><strong>Primary Crops:</strong> Wheat, Rice, Corn</p>
-                                <p><strong>Farming Type:</strong> Organic & Traditional</p>
-                                <p><strong>Experience:</strong> 15 Years</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="col-md-8">
-                        <div class="card">
-                            <div class="card-header">
-                                <h5 class="mb-0">Personal Information</h5>
-                            </div>
-                            <div class="card-body">
-                                <form>
-                                    <div class="row">
-                                        <div class="col-md-6 mb-3">
-                                            <label class="form-label">Full Name</label>
-                                            <input type="text" class="form-control" value="Muhammad Ali Khan">
-                                        </div>
-                                        <div class="col-md-6 mb-3">
-                                            <label class="form-label">Email Address</label>
-                                            <input type="email" class="form-control" value="muhammad.ali@gmail.com">
-                                        </div>
-                                        <div class="col-md-6 mb-3">
-                                            <label class="form-label">Phone Number</label>
-                                            <input type="tel" class="form-control" value="+92 300 1234567">
-                                        </div>
-                                        <div class="col-md-6 mb-3">
-                                            <label class="form-label">WhatsApp Number</label>
-                                            <input type="tel" class="form-control" value="+92 300 1234567">
-                                        </div>
-                                        <div class="col-12 mb-3">
-                                            <label class="form-label">Farm Address</label>
-                                            <textarea class="form-control" rows="2">Village Chak No. 123, Tehsil Kasur, District Kasur, Punjab, Pakistan</textarea>
-                                        </div>
-                                        <div class="col-md-6 mb-3">
-                                            <label class="form-label">City</label>
-                                            <input type="text" class="form-control" value="Kasur">
-                                        </div>
-                                        <div class="col-md-6 mb-3">
-                                            <label class="form-label">Province</label>
-                                            <select class="form-select">
-                                                <option>Punjab</option>
-                                                <option>Sindh</option>
-                                                <option>KPK</option>
-                                                <option>Balochistan</option>
-                                            </select>
-                                        </div>
-                                    </div>
-                                </form>
-                            </div>
-                        </div>
-
-                        <div class="card mt-3">
-                            <div class="card-header">
-                                <h5 class="mb-0">Banking Information</h5>
-                            </div>
-                            <div class="card-body">
-                                <form>
-                                    <div class="row">
-                                        <div class="col-md-6 mb-3">
-                                            <label class="form-label">Bank Name</label>
-                                            <select class="form-select">
-                                                <option>HBL - Habib Bank Limited</option>
-                                                <option>UBL - United Bank Limited</option>
-                                                <option>MCB - Muslim Commercial Bank</option>
-                                                <option>NBP - National Bank of Pakistan</option>
-                                                <option>Allied Bank</option>
-                                            </select>
-                                        </div>
-                                        <div class="col-md-6 mb-3">
-                                            <label class="form-label">Account Title</label>
-                                            <input type="text" class="form-control" value="Muhammad Ali Khan">
-                                        </div>
-                                        <div class="col-md-6 mb-3">
-                                            <label class="form-label">Account Number</label>
-                                            <input type="text" class="form-control" value="12345678901234">
-                                        </div>
-                                        <div class="col-md-6 mb-3">
-                                            <label class="form-label">IBAN</label>
-                                            <input type="text" class="form-control" value="PK36HABB0012345678901234">
-                                        </div>
-                                    </div>
-                                </form>
-                            </div>
-                        </div>
-
-                        <div class="card mt-3">
-                            <div class="card-header">
-                                <h5 class="mb-0">Account Settings</h5>
-                            </div>
-                            <div class="card-body">
-                                <form>
-                                    <div class="row">
-                                        <div class="col-md-6 mb-3">
-                                            <label class="form-label">Current Password</label>
-                                            <input type="password" class="form-control">
-                                        </div>
-                                        <div class="col-md-6 mb-3">
-                                            <label class="form-label">New Password</label>
-                                            <input type="password" class="form-control">
-                                        </div>
-                                        <div class="col-md-6 mb-3">
-                                            <label class="form-label">Confirm New Password</label>
-                                            <input type="password" class="form-control">
-                                        </div>
-                                        <div class="col-md-6 mb-3">
-                                            <label class="form-label">Language Preference</label>
-                                            <select class="form-select">
-                                                <option>English</option>
-                                                <option>اردو (Urdu)</option>
-                                                <option>ਪੰਜਾਬੀ (Punjabi)</option>
-                                                <option>سنڌي (Sindhi)</option>
-                                            </select>
-                                        </div>
-                                    </div>
-                                    <div class="d-flex gap-2">
-                                        <button type="submit" class="btn btn-primary">Update Profile</button>
-                                        <button type="button" class="btn btn-outline-secondary">Cancel</button>
-                                    </div>
-                                </form>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <!-- Add Product Modal -->
-    <div class="modal fade" id="addProductModal" tabindex="-1">
-        <div class="modal-dialog modal-lg">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title">Add New Product</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-                </div>
-                <div class="modal-body">
-                    <form id="addProductForm">
+                <div class="card-body">
+                    <form id="add-product-form">
                         <div class="row">
-                            <div class="col-md-6 mb-3">
-                                <label class="form-label">Product Name</label>
-                                <input type="text" class="form-control" placeholder="e.g., Premium Wheat" required>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="productName" class="form-label">Product Name</label>
+                                    <input type="text" class="form-control" id="productName" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="productCategory" class="form-label">Category</label>
+                                    <select class="form-select" id="productCategory" required>
+                                        <option value="">Select Category</option>
+                                        <option value="grains">Grains</option>
+                                        <option value="vegetables">Vegetables</option>
+                                        <option value="fruits">Fruits</option>
+                                        <option value="spices">Spices</option>
+                                        <option value="other">Other</option>
+                                    </select>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="productPrice" class="form-label">Price (Rs)</label>
+                                    <input type="number" class="form-control" id="productPrice" required>
+                                </div>
                             </div>
-                            <div class="col-md-6 mb-3">
-                                <label class="form-label">Category</label>
-                                <select class="form-select" required>
-                                    <option value="">Select Category</option>
-                                    <option value="grains">Grains</option>
-                                    <option value="vegetables">Vegetables</option>
-                                    <option value="fruits">Fruits</option>
-                                    <option value="pulses">Pulses</option>
-                                </select>
-                            </div>
-                            <div class="col-md-6 mb-3">
-                                <label class="form-label">Price per kg (Rs)</label>
-                                <input type="number" class="form-control" placeholder="80" required>
-                            </div>
-                            <div class="col-md-6 mb-3">
-                                <label class="form-label">Available Quantity (kg)</label>
-                                <input type="number" class="form-control" placeholder="500" required>
-                            </div>
-                            <div class="col-12 mb-3">
-                                <label class="form-label">Product Description</label>
-                                <textarea class="form-control" rows="3" placeholder="Describe your product quality, farming method, etc."></textarea>
-                            </div>
-                            <div class="col-md-6 mb-3">
-                                <label class="form-label">Location</label>
-                                <input type="text" class="form-control" placeholder="City, Province" required>
-                            </div>
-                            <div class="col-md-6 mb-3">
-                                <label class="form-label">Harvest Date</label>
-                                <input type="date" class="form-control" required>
-                            </div>
-                            <div class="col-12 mb-3">
-                                <label class="form-label">Product Images</label>
-                                <input type="file" class="form-control" multiple accept="image/*" required>
-                                <small class="text-muted">Upload up to 5 high-quality photos</small>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="productStock" class="form-label">Stock (kg/unit)</label>
+                                    <input type="number" class="form-control" id="productStock" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="productImage" class="form-label">Product Media (Images & Videos)</label>
+                                    <input type="file" class="form-control" id="productImage" accept="image/*,video/*" multiple>
+                                    <small class="form-text text-muted">Select multiple images and videos to upload. No size limit for videos.</small>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="productStatus" class="form-label">Status</label>
+                                    <select class="form-select" id="productStatus" required>
+                                        <option value="active">Active</option>
+                                        <option value="inactive">Inactive</option>
+                                    </select>
+                                </div>
                             </div>
                         </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Media Preview</label>
+                            <div class="media-preview" id="mediaPreview">
+                                <!-- Media preview will be added here by JavaScript -->
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="productDescription" class="form-label">Description</label>
+                            <textarea class="form-control" id="productDescription" rows="4" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Add Product</button>
+                        <button type="button" class="btn btn-secondary" data-page="products">Cancel</button>
                     </form>
                 </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
-                    <button type="submit" form="addProductForm" class="btn btn-primary">Add Product</button>
+            </div>
+        </div>
+
+        <!-- Profile Page -->
+        <div id="profile" class="page">
+            <h2 class="mb-4">Profile Settings</h2>
+
+            <div class="card">
+                <div class="card-header">
+                    Personal Information
+                </div>
+                <div class="card-body">
+                    <form id="profile-form">
+                        <div class="text-center mb-4">
+                            <img src="https://placehold.co/150x150?text=Farmer" class="profile-img" alt="Profile">
+                            <div class="mt-3">
+                                <button type="button" class="btn btn-outline-primary btn-sm">Change Photo</button>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="firstName" class="form-label">First Name</label>
+                                    <input type="text" class="form-control" id="firstName" value="Ali">
+                                </div>
+                                <div class="mb-3">
+                                    <label for="email" class="form-label">Email</label>
+                                    <input type="email" class="form-control" id="email" value="ali.farmer@example.com">
+                                </div>
+                                <div class="mb-3">
+                                    <label for="phone" class="form-label">Phone Number</label>
+                                    <input type="tel" class="form-control" id="phone" value="+92 300 1234567">
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="lastName" class="form-label">Last Name</label>
+                                    <input type="text" class="form-control" id="lastName" value="Ahmed">
+                                </div>
+                                <div class="mb-3">
+                                    <label for="farmName" class="form-label">Farm Name</label>
+                                    <input type="text" class="form-control" id="farmName" value="Green Fields Farm">
+                                </div>
+                                <div class="mb-3">
+                                    <label for="address" class="form-label">Address</label>
+                                    <textarea class="form-control" id="address" rows="3">Lahore, Punjab, Pakistan</textarea>
+                                </div>
+                            </div>
+                        </div>
+
+                        <hr>
+
+                        <h5 class="mb-3">Change Password</h5>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="currentPassword" class="form-label">Current Password</label>
+                                    <input type="password" class="form-control" id="currentPassword">
+                                </div>
+                                <div class="mb-3">
+                                    <label for="newPassword" class="form-label">New Password</label>
+                                    <input type="password" class="form-control" id="newPassword">
+                                </div>
+                                <div class="mb-3">
+                                    <label for="confirmPassword" class="form-label">Confirm New Password</label>
+                                    <input type="password" class="form-control" id="confirmPassword">
+                                </div>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">Update Profile</button>
+                    </form>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- Bootstrap JS -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-    <!-- Chart.js -->
+    <!-- Order Detail Modal -->
+    <div class="modal fade" id="orderDetailModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Order Details #<span id="order-id"></span></h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row mb-4">
+                        <div class="col-md-6">
+                            <h6>Customer Information</h6>
+                            <p id="customer-detail">Loading...</p>
+                        </div>
+                        <div class="col-md-6">
+                            <h6>Order Information</h6>
+                            <p id="order-detail">Loading...</p>
+                        </div>
+                    </div>
+
+                    <h6>Order Items</h6>
+                    <div class="table-responsive">
+                        <table class="table table-bordered">
+                            <thead>
+                                <tr>
+                                    <th>Product</th>
+                                    <th>Quantity</th>
+                                    <th>Price</th>
+                                    <th>Total</th>
+                                </tr>
+                            </thead>
+                            <tbody id="order-items">
+                                <!-- Items will be inserted here by JavaScript -->
+                            </tbody>
+                            <tfoot>
+                                <tr>
+                                    <th colspan="3" class="text-end">Subtotal:</th>
+                                    <td>Rs <span id="order-subtotal">0</span></td>
+                                </tr>
+                                <tr>
+                                    <th colspan="3" class="text-end">Shipping:</th>
+                                    <td>Rs <span id="order-shipping">0</span></td>
+                                </tr>
+                                <tr>
+                                    <th colspan="3" class="text-end">Total:</th>
+                                    <td>Rs <span id="order-total">0</span></td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Product Detail Modal -->
+    <div class="modal fade" id="productDetailModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="product-modal-title">Product Details</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <img src="https://placehold.co/400x400?text=Product+Image" class="img-fluid rounded" alt="Product Image" id="product-modal-image">
+                        </div>
+                        <div class="col-md-6">
+                            <h3 id="product-modal-name">Product Name</h3>
+                            <p class="text-muted" id="product-modal-category">Category</p>
+                            <h4 class="my-3">Rs <span id="product-modal-price">0</span></h4>
+                            <p>Stock: <span id="product-modal-stock">0</span> kg</p>
+                            <p>Status: <span id="product-modal-status" class="badge bg-success">Active</span></p>
+                            <hr>
+                            <h5>Description</h5>
+                            <p id="product-modal-description">No description available.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-
     <script>
-        // Session management and authentication
-        function checkUserSession() {
-            const savedUser = localStorage.getItem('agribids_user') || sessionStorage.getItem('agribids_user');
-            if (!savedUser) {
-                // Redirect to login if no user session
-                window.location.href = 'login.html';
-                return;
-            }
-
-            const user = JSON.parse(savedUser);
-            updateUserProfile(user);
-        }
-
-        function updateUserProfile(user) {
-            // Update user name in dashboard
-            const userNameElements = document.querySelectorAll('.navbar-nav .dropdown-toggle span');
-            userNameElements.forEach(element => {
-                if (element.textContent === 'Muhammad Ali') {
-                    element.textContent = user.name || 'User';
-                }
-            });
-
-            // Update welcome message
-            const welcomeElement = document.querySelector('.dashboard-header h1');
-            if (welcomeElement) {
-                const name = user.name || 'User';
-                welcomeElement.innerHTML = `Welcome back, ${name}!`;
-            }
-        }
-
-        function logout() {
-            localStorage.removeItem('agribids_user');
-            sessionStorage.removeItem('agribids_user');
-            window.location.href = '../index.html';
-        }
-
-        // Dashboard Navigation
-        document.addEventListener('DOMContentLoaded', function() {
-            // Check user session first
-            checkUserSession();
-
-            const navLinks = document.querySelectorAll('[data-section]');
-            const sections = document.querySelectorAll('.content-section');
-
-            // Mobile sidebar toggle
-            const sidenavToggle = document.getElementById('sidenavToggle');
-            const sidenav = document.getElementById('sidenav');
-
-            if (sidenavToggle) {
-                sidenavToggle.addEventListener('click', function() {
-                    sidenav.classList.toggle('show');
-                });
-            }
-
-            // Add logout functionality
-            const logoutLinks = document.querySelectorAll('a[href="../index.html"]');
-            logoutLinks.forEach(link => {
-                if (link.textContent.includes('Logout')) {
-                    link.addEventListener('click', function(e) {
-                        e.preventDefault();
-                        logout();
-                    });
-                }
-            });
-
-            // Section navigation
-            navLinks.forEach(link => {
-                link.addEventListener('click', function(e) {
+        // Page Navigation
+        document.querySelectorAll('.sidebar a, [data-page]').forEach(item => {
+            item.addEventListener('click', function(e) {
+                if (this.id === 'logout-btn' || this.id === 'logout-btn2') {
                     e.preventDefault();
+                    if (confirm('Kya aap logout karna chahtay hain?')) {
+                        alert('Logout successful!');
+                        // Redirect to login page would happen here
+                    }
+                    return;
+                }
 
-                    const targetSection = this.getAttribute('data-section');
-
-                    // Update active nav link
-                    navLinks.forEach(nl => nl.classList.remove('active'));
-                    this.classList.add('active');
-
-                    // Show target section
-                    sections.forEach(section => {
-                        section.style.display = 'none';
+                e.preventDefault();
+                const pageId = this.getAttribute('data-page');
+                if (pageId) {
+                    // Hide all pages
+                    document.querySelectorAll('.page').forEach(page => {
+                        page.classList.remove('active');
                     });
 
-                    const targetElement = document.getElementById(targetSection);
-                    if (targetElement) {
-                        targetElement.style.display = 'block';
-                    }
+                    // Show selected page
+                    document.getElementById(pageId).classList.add('active');
 
-                    // Close mobile menu
-                    if (window.innerWidth <= 768) {
-                        sidenav.classList.remove('show');
-                    }
-                });
+                    // Update active link in sidebar
+                    document.querySelectorAll('.sidebar a').forEach(link => {
+                        link.classList.remove('active');
+                    });
+                    this.classList.add('active');
+                }
             });
+        });
 
-            // Sales Chart
-            const ctx = document.getElementById('salesChart');
-            if (ctx) {
-                new Chart(ctx, {
-                    type: 'line',
-                    data: {
-                        labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
-                        datasets: [{
-                            label: 'Monthly Sales (Rs)',
-                            data: [32000, 45000, 38000, 52000, 48000, 55000, 62000, 58000, 65000, 70000, 68000, 75000],
-                            borderColor: '#4CAF50',
-                            backgroundColor: 'rgba(76, 175, 80, 0.1)',
-                            borderWidth: 3,
-                            fill: true,
-                            tension: 0.4
-                        }]
+        // Order Details Modal
+        document.querySelectorAll('.view-order').forEach(button => {
+            button.addEventListener('click', function() {
+                const orderId = this.getAttribute('data-order-id');
+                document.getElementById('order-id').textContent = orderId;
+
+                // Simulate loading order data
+                const orderData = {
+                    customer: {
+                        name: orderId === '701' ? 'Ali Ahmed' :
+                              orderId === '702' ? 'Fatima Khan' :
+                              orderId === '703' ? 'Usman Malik' :
+                              orderId === '704' ? 'Zainab Ali' : 'Bilal Hassan',
+                        email: 'customer@example.com',
+                        phone: '+92 300 1234567',
+                        address: 'Lahore, Punjab, Pakistan'
                     },
-                    options: {
-                        responsive: true,
-                        maintainAspectRatio: false,
-                        plugins: {
-                            legend: {
-                                display: false
-                            }
-                        },
-                        scales: {
-                            y: {
-                                beginAtZero: true,
-                                grid: {
-                                    color: 'rgba(0,0,0,0.05)'
-                                },
-                                ticks: {
-                                    callback: function(value) {
-                                        return 'Rs ' + value.toLocaleString();
-                                    }
-                                }
-                            },
-                            x: {
-                                grid: {
-                                    color: 'rgba(0,0,0,0.05)'
+                    date: '12 Nov 2023',
+                    status: orderId === '702' ? 'Pending' :
+                           orderId === '704' ? 'Cancelled' : 'Completed',
+                    items: orderId === '701' ? [
+                        { name: 'Wheat', quantity: '50kg', price: 2500, total: 2500 },
+                        { name: 'Rice', quantity: '25kg', price: 2000, total: 2000 }
+                    ] : orderId === '702' ? [
+                        { name: 'Organic Vegetables', quantity: '10kg', price: 3200, total: 3200 }
+                    ] : orderId === '703' ? [
+                        { name: 'Rice', quantity: '100kg', price: 6000, total: 6000 },
+                        { name: 'Lentils', quantity: '20kg', price: 1800, total: 1800 }
+                    ] : orderId === '704' ? [
+                        { name: 'Fresh Fruits', quantity: '15kg', price: 2500, total: 2500 }
+                    ] : [
+                        { name: 'Wheat', quantity: '75kg', price: 5600, total: 5600 }
+                    ],
+                    subtotal: orderId === '701' ? 4500 :
+                             orderId === '702' ? 3200 :
+                             orderId === '703' ? 7800 :
+                             orderId === '704' ? 2500 : 5600,
+                    shipping: 300,
+                    total: orderId === '701' ? 4800 :
+                          orderId === '702' ? 3500 :
+                          orderId === '703' ? 8100 :
+                          orderId === '704' ? 2800 : 5900
+                };
+
+                // Populate customer details
+                document.getElementById('customer-detail').innerHTML = `
+                    <strong>${orderData.customer.name}</strong><br>
+                    ${orderData.customer.email}<br>
+                    ${orderData.customer.phone}<br>
+                    ${orderData.customer.address}
+                `;
+
+                // Populate order details
+                document.getElementById('order-detail').innerHTML = `
+                    <strong>Date:</strong> ${orderData.date}<br>
+                    <strong>Status:</strong> <span class="badge ${orderData.status === 'Completed' ? 'bg-success' : orderData.status === 'Pending' ? 'bg-warning' : 'bg-danger'}">${orderData.status}</span><br>
+                    <strong>Payment Method:</strong> Cash on Delivery
+                `;
+
+                // Populate order items
+                const itemsContainer = document.getElementById('order-items');
+                itemsContainer.innerHTML = '';
+                orderData.items.forEach(item => {
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td>${item.name}</td>
+                        <td>${item.quantity}</td>
+                        <td>${item.price}</td>
+                        <td>${item.total}</td>
+                    `;
+                    itemsContainer.appendChild(row);
+                });
+
+                // Set totals
+                document.getElementById('order-subtotal').textContent = orderData.subtotal;
+                document.getElementById('order-shipping').textContent = orderData.shipping;
+                document.getElementById('order-total').textContent = orderData.total;
+
+                // Show the modal
+                const modal = new bootstrap.Modal(document.getElementById('orderDetailModal'));
+                modal.show();
+            });
+        });
+
+        // Product View Modal
+        document.querySelectorAll('.view-product').forEach(button => {
+            button.addEventListener('click', function() {
+                const productId = this.getAttribute('data-product-id');
+
+                // Simulate product data
+                const productData = productId === '1' ? {
+                    name: 'Premium Wheat',
+                    category: 'Grains',
+                    price: '2,500 / 50kg',
+                    stock: '200kg',
+                    status: 'Active',
+                    description: 'High-quality premium wheat grown with organic practices. Rich in nutrients and perfect for making traditional chapatis and bread.',
+                    image: 'https://placehold.co/400x400?text=Wheat'
+                } : productId === '2' ? {
+                    name: 'Basmati Rice',
+                    category: 'Grains',
+                    price: '4,200 / 50kg',
+                    stock: '150kg',
+                    status: 'Active',
+                    description: 'Authentic Basmati rice with long grains and aromatic flavor. Perfect for biryani and pulao dishes.',
+                    image: 'https://placehold.co/400x400?text=Rice'
+                } : productId === '3' ? {
+                    name: 'Organic Tomatoes',
+                    category: 'Vegetables',
+                    price: '150 / kg',
+                    stock: '50kg',
+                    status: 'Active',
+                    description: 'Fresh organic tomatoes grown without pesticides. Rich in flavor and perfect for salads, curries, and sauces.',
+                    image: 'https://placehold.co/400x400?text=Tomato'
+                } : {
+                    name: 'Sindhri Mangoes',
+                    category: 'Fruits',
+                    price: '300 / kg',
+                    stock: '0kg',
+                    status: 'Out of Stock',
+                    description: 'Sweet and juicy Sindhri mangoes from Sindh region. Known as the king of mangoes for their exceptional taste and texture.',
+                    image: 'https://placehold.co/400x400?text=Mango'
+                };
+
+                // Populate product data
+                document.getElementById('product-modal-title').textContent = productData.name;
+                document.getElementById('product-modal-name').textContent = productData.name;
+                document.getElementById('product-modal-category').textContent = productData.category;
+                document.getElementById('product-modal-price').textContent = productData.price;
+                document.getElementById('product-modal-stock').textContent = productData.stock;
+                document.getElementById('product-modal-status').textContent = productData.status;
+                document.getElementById('product-modal-status').className = `badge ${productData.status === 'Active' ? 'bg-success' : 'bg-danger'}`;
+                document.getElementById('product-modal-description').textContent = productData.description;
+                document.getElementById('product-modal-image').src = productData.image;
+
+                // Show the modal
+                const modal = new bootstrap.Modal(document.getElementById('productDetailModal'));
+                modal.show();
+            });
+        });
+
+        // Edit Product - redirect to Add Product page with edit mode
+        document.querySelectorAll('.edit-product').forEach(button => {
+            button.addEventListener('click', function() {
+                // Hide all pages
+                document.querySelectorAll('.page').forEach(page => {
+                    page.classList.remove('active');
+                });
+
+                // Show add product page
+                document.getElementById('add-product').classList.add('active');
+
+                // Update active link in sidebar
+                document.querySelectorAll('.sidebar a').forEach(link => {
+                    link.classList.remove('active');
+                });
+                document.querySelector('[data-page="add-product"]').classlassList.add('active');
+
+                // Here we would populate the form with product data
+                alert('Edit product form would be populated with existing data.');
+            });
+        });
+
+        // Add Product Form Submission
+        document.getElementById('add-product-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Product successfully added!');
+            // Hide all pages
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            // Show products page
+            document.getElementById('products').classList.add('active');
+            // Update active link in sidebar
+            document.querySelectorAll('.sidebar a').forEach(link => {
+                link.classList.remove('active');
+            });
+            document.querySelector('[data-page="products"]').classList.add('active');
+        });
+
+        // Profile Form Submission
+        document.getElementById('profile-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Profile successfully updated!');
+        });
+
+        // Media Upload Preview
+        document.getElementById('productImage').addEventListener('change', function(e) {
+            const mediaPreview = document.getElementById('mediaPreview');
+            mediaPreview.innerHTML = '';
+
+            for (let i = 0; i < this.files.length; i++) {
+                const file = this.files[i];
+                const reader = new FileReader();
+
+                reader.onload = function(e) {
+                    const mediaItem = document.createElement('div');
+                    mediaItem.className = 'media-preview-item';
+
+                    if (file.type.startsWith('image/')) {
+                        const img = document.createElement('img');
+                        img.src = e.target.result;
+                        mediaItem.appendChild(img);
+                    } else if (file.type.startsWith('video/')) {
+                        const video = document.createElement('video');
+                        video.src = e.target.result;
+                        video.controls = true;
+                        mediaItem.appendChild(video);
+                    }
+
+                    const removeBtn = document.createElement('div');
+                    removeBtn.className = 'remove-media';
+                    removeBtn.innerHTML = '<i class="bi bi-x"></i>';
+                    removeBtn.addEventListener('click', function() {
+                        mediaItem.remove();
+                    });
+
+                    mediaItem.appendChild(removeBtn);
+                    mediaPreview.appendChild(mediaItem);
+                };
+
+                reader.readAsDataURL(file);
+            }
+        });
+
+        // Charts
+        document.addEventListener('DOMContentLoaded', function() {
+            // Earnings Chart
+            const earningsCtx = document.getElementById('earningsChart').getContext('2d');
+            const earningsChart = new Chart(earningsCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov'],
+                    datasets: [{
+                        label: 'Monthly Earnings (Rs)',
+                        data: [12000, 19000, 15000, 25000, 22000, 30000, 28000, 35000, 32000, 40000, 38000],
+                        backgroundColor: '#2e7d32',
+                        borderColor: '#1b5e20',
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                callback: function(value) {
+                                    return 'Rs ' + value;
                                 }
                             }
                         }
                     }
-                });
-            }
-
-            // Form submissions
-            const addProductForm = document.getElementById('addProductForm');
-            if (addProductForm) {
-                addProductForm.addEventListener('submit', function(e) {
-                    e.preventDefault();
-                    // Handle form submission
-                    alert('Product added successfully!');
-                    bootstrap.Modal.getInstance(document.getElementById('addProductModal')).hide();
-                });
-            }
-        });
-
-        // Load authentication and personalize dashboard
-        document.addEventListener('DOMContentLoaded', function() {
-            const currentUser = JSON.parse(localStorage.getItem('agribids_user'));
-            if (currentUser) {
-                // Update user name displays
-                const userNameElements = document.querySelectorAll('#userDisplayName, .user-name');
-                userNameElements.forEach(el => {
-                    if (el) el.textContent = currentUser.name;
-                });
-
-                // Update welcome message
-                const welcomeMessage = document.querySelector('.dashboard-header h1');
-                if (welcomeMessage) {
-                    welcomeMessage.innerHTML = `Welcome back, <span class="text-white">${currentUser.name}!</span>`;
                 }
-            } else {
-                // Redirect to login if not authenticated
-                window.location.href = 'login.html';
-            }
+            });
+
+            // Orders Chart
+            const ordersCtx = document.getElementById('ordersChart').getContext('2d');
+            const ordersChart = new Chart(ordersCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Completed', 'Pending', 'Cancelled'],
+                    datasets: [{
+                        data: [75, 15, 10],
+                        backgroundColor: [
+                            '#2e7d32',
+                            '#ffc107',
+                            '#dc3545'
+                        ],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom'
+                        }
+                    }
+                }
+            });
         });
     </script>
-    <script src="../js/auth.js"></script>
 </body>
 </html>
