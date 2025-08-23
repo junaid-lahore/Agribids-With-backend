@@ -2,3 +2,6 @@ ismaeel/
 echo "__pycache__/" >> .gitignore
 echo "*.pyc" >> .gitignore
 echo "ismaeel/" >> .gitignore
+__pycache__/
+*.pyc
+ismaeel/

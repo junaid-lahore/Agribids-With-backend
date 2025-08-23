@@ -17,6 +17,8 @@ urlpatterns = [
     path('agribid-checkout.html', views.checkout_page, name='checkout_page'),
     path('cart.html', views.cart_page, name='cart_page'),
     path('farmer-dashboard.html', views.farmer_dashboard, name='farmer_dashboard'),  # Add farmer dashboard URL
+    path('verify-email/<uuid:token>/', views.verify_email, name='verify_email'),  # Email verification URL
+    path('resend-verification/', views.resend_verification, name='resend_verification'),  # Resend verification URL
     path('admin/', admin.site.urls),                                     
     path('api/accounts/', include('accounts.urls')), 
     path('test/', lambda request: HttpResponse("Test OK")),                   

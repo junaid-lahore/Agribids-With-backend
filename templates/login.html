@@ -105,6 +105,13 @@
                                     <i class="bi bi-check-circle-fill me-2"></i>
                                     {{ success }}
                                     <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                                    {% if redirect_to_dashboard %}
+                                    <script>
+                                        setTimeout(() => {
+                                            window.location.href = 'farmer-dashboard.html';
+                                        }, 2000);
+                                    </script>
+                                    {% endif %}
                                 </div>
                                 {% endif %}
                                 
@@ -113,10 +120,37 @@
                                     <i class="bi bi-exclamation-triangle-fill me-2"></i>
                                     {{ error }}
                                     <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                                    
+                                    {% if show_resend %}
+                                    <div class="mt-3">
+                                        <form method="POST" action="/resend-verification/" class="d-inline">
+                                            {% csrf_token %}
+                                            <input type="hidden" name="email" value="{{ user_email }}">
+                                            <button type="submit" class="btn btn-outline-success btn-sm">
+                                                <i class="bi bi-envelope-fill me-1"></i>
+                                                Resend Verification Email
+                                            </button>
+                                        </form>
+                                    </div>
+                                    {% endif %}
                                 </div>
                                 {% endif %}
 
+                                {% if email_sent %}
+                                <div class="alert alert-info alert-dismissible fade show" role="alert">
+                                    <i class="bi bi-envelope-check-fill me-2"></i>
+                                    Please check your email inbox and click the verification link to activate your account.
+                                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                                </div>
+                                {% endif %}
 
+                                {% if email_verified %}
+                                <div class="alert alert-success alert-dismissible fade show" role="alert">
+                                    <i class="bi bi-patch-check-fill me-2"></i>
+                                    Your email has been successfully verified! You can now log in to your account.
+                                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                                </div>
+                                {% endif %}
 
                                 <!-- Login Form -->
                                 <form class="login-form needs-validation" method="POST" novalidate>
