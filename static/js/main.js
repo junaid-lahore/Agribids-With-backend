@@ -1008,8 +1008,119 @@ function generateStarRating(rating) {
 }
 
 function viewProduct(productId) {
-    // For homepage, redirect to shop with product focus
-    window.location.href = `agribid-shop.html?product=${productId}`;
+    // Find the product from the sample data
+    const sampleProducts = [
+        {
+            id: 1,
+            name: "Fresh Tomatoes",
+            nameUrdu: "تازہ ٹماٹر",
+            price: 120,
+            originalPrice: 150,
+            unit: "kg",
+            category: "vegetables",
+            image: "https://images.unsplash.com/photo-1592924357228-91a4daadcfea?w=400&h=300&fit=crop",
+            description: "Fresh, organic tomatoes directly from our farms. Perfect for cooking and salads.",
+            farmer: "Muhammad Ali",
+            location: "Punjab",
+            rating: 4.8,
+            inStock: true,
+            harvest: "2024-01-15",
+            seller: "Muhammad Ali"
+        },
+        {
+            id: 2,
+            name: "Organic Potatoes",
+            nameUrdu: "آرگینک آلو",
+            price: 80,
+            originalPrice: 100,
+            unit: "kg",
+            category: "vegetables",
+            image: "https://images.unsplash.com/photo-1518977676601-b53f82aba655?w=400&h=300&fit=crop",
+            description: "Premium quality organic potatoes, grown without pesticides.",
+            farmer: "Ahmed Hassan",
+            location: "Sindh",
+            rating: 4.6,
+            inStock: true,
+            harvest: "2024-01-10",
+            seller: "Ahmed Hassan"
+        },
+        {
+            id: 3,
+            name: "Fresh Mangoes",
+            nameUrdu: "تازہ آم",
+            price: 300,
+            originalPrice: 350,
+            unit: "dozen",
+            category: "fruits",
+            image: "https://images.unsplash.com/photo-1553279768-865429a0bda4?w=400&h=300&fit=crop",
+            description: "Sweet and juicy mangoes from the finest orchards in Pakistan.",
+            farmer: "Fatima Khan",
+            location: "KPK",
+            rating: 4.9,
+            inStock: true,
+            harvest: "2024-01-20",
+            seller: "Fatima Khan"
+        },
+        {
+            id: 4,
+            name: "Basmati Rice",
+            nameUrdu: "بسماتی چاول",
+            price: 200,
+            originalPrice: 250,
+            unit: "kg",
+            category: "grains",
+            image: "https://images.unsplash.com/photo-1586201375761-83865001e31c?w=400&h=300&fit=crop",
+            description: "Premium Basmati rice with authentic aroma and taste.",
+            farmer: "Usman Malik",
+            location: "Punjab",
+            rating: 4.7,
+            inStock: true,
+            harvest: "2024-01-05",
+            seller: "Usman Malik"
+        },
+        {
+            id: 5,
+            name: "Fresh Milk",
+            nameUrdu: "تازہ دودھ",
+            price: 150,
+            originalPrice: 180,
+            unit: "liter",
+            category: "dairy",
+            image: "https://images.unsplash.com/photo-1563636619-e9143da7973b?w=400&h=300&fit=crop",
+            description: "Pure, fresh milk from grass-fed cows.",
+            farmer: "Hassan Ali",
+            location: "Balochistan",
+            rating: 4.5,
+            inStock: true,
+            harvest: "2024-01-25",
+            seller: "Hassan Ali"
+        },
+        {
+            id: 6,
+            name: "Red Onions",
+            nameUrdu: "سرخ پیاز",
+            price: 90,
+            originalPrice: 110,
+            unit: "kg",
+            category: "vegetables",
+            image: "https://images.unsplash.com/photo-1518977676601-b53f82aba655?w=400&h=300&fit=crop",
+            description: "Fresh red onions with strong flavor, perfect for cooking.",
+            farmer: "Abdul Rahman",
+            location: "Sindh",
+            rating: 4.4,
+            inStock: true,
+            harvest: "2024-01-12",
+            seller: "Abdul Rahman"
+        }
+    ];
+    
+    const product = sampleProducts.find(p => p.id === productId);
+    if (product) {
+        // Store product data in localStorage for the detail page
+        localStorage.setItem('selectedProduct', JSON.stringify(product));
+        // Redirect to product detail page
+        window.location.href = 'agribid-product.html';
+    }
 }
 
 // Export functions for global use

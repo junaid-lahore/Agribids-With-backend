@@ -493,7 +493,9 @@ function addToCart(productId) {
 
     localStorage.setItem('agribids_cart', JSON.stringify(cart));
     updateCartUI();
-    showNotification(`${product.name} added to cart!`, 'success');
+    
+    // Show notification with options
+    showCartNotification(`${product.name} added to cart!`);
 }
 
 function removeFromCart(productId) {
@@ -651,6 +653,37 @@ function showNotification(message, type = 'info') {
             notification.remove();
         }
     }, 5000);
+}
+
+function showCartNotification(message) {
+    const notification = document.createElement('div');
+    notification.className = 'alert alert-success alert-dismissible fade show position-fixed';
+    notification.style.cssText = 'top: 20px; right: 20px; z-index: 9999; min-width: 350px;';
+
+    notification.innerHTML = `
+        <div class="d-flex align-items-center mb-2">
+            <i class="bi bi-check-circle me-2"></i>
+            <span>${message}</span>
+            <button type="button" class="btn-close ms-auto" onclick="this.parentElement.parentElement.remove()"></button>
+        </div>
+        <div class="d-flex gap-2">
+            <button type="button" class="btn btn-outline-success btn-sm" onclick="this.parentElement.parentElement.remove()">
+                <i class="bi bi-arrow-left me-1"></i>Continue Shopping
+            </button>
+            <button type="button" class="btn btn-success btn-sm" onclick="window.location.href='/cart/'">
+                <i class="bi bi-cart me-1"></i>View Cart
+            </button>
+        </div>
+    `;
+
+    document.body.appendChild(notification);
+
+    // Auto remove after 10 seconds
+    setTimeout(() => {
+        if (notification.parentElement) {
+            notification.remove();
+        }
+    }, 10000);
 }
 
 function debounce(func, wait) {

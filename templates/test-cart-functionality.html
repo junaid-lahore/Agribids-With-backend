@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Cart Functionality - AgriBids</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="/static/css/styles.css" rel="stylesheet">
+    <style>
+        .debug-console {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            font-family: monospace;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+        .test-product {
+            max-width: 400px;
+            margin: 20px auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="container mt-5">
+        <h1 class="text-center mb-4">Test Cart Functionality</h1>
+        
+        <!-- Test Product Card -->
+        <div class="test-product">
+            <div class="product-card">
+                <span class="product-badge">Test</span>
+                <img src="https://images.unsplash.com/photo-1560493676-04071c5f467b?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&h=400&q=80"
+                     alt="Test Tomatoes" class="product-img" onclick="showProduct(1)">
+                <div class="product-content">
+                    <h3 class="product-title">Test Tomatoes</h3>
+                    <p class="product-desc">Fresh organic tomatoes for testing cart functionality.</p>
+                    <div class="price-container">
+                        <span class="current-price">PKR 120</span>
+                        <span class="unit">per kg</span>
+                    </div>
+                </div>
+                <div class="action-buttons">
+                    <button class="btn-action btn-cart">
+                        <i class="fas fa-shopping-cart me-2"></i>Add to Cart
+                    </button>
+                    <button class="btn-action btn-order">
+                        <i class="fas fa-bag-shopping me-2"></i>Order Now
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Debug Console -->
+        <div class="debug-console">
+            <h5>Debug Console:</h5>
+            <div id="console-output"></div>
+        </div>
+
+        <!-- Test Buttons -->
+        <div class="text-center mt-4">
+            <button class="btn btn-primary me-2" onclick="testAddToCart()">Test Add to Cart</button>
+            <button class="btn btn-secondary me-2" onclick="clearConsole()">Clear Console</button>
+            <button class="btn btn-success" onclick="goToCart()">Go to Cart</button>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/static/js/ecommerce.js"></script>
+    
+    <script>
+        // Override console.log to show in our debug console
+        const originalConsoleLog = console.log;
+        const consoleOutput = document.getElementById('console-output');
+        
+        console.log = function(...args) {
+            originalConsoleLog.apply(console, args);
+            const message = args.map(arg => 
+                typeof arg === 'object' ? JSON.stringify(arg, null, 2) : String(arg)
+            ).join(' ');
+            
+            const logEntry = document.createElement('div');
+            logEntry.style.marginBottom = '5px';
+            logEntry.style.padding = '5px';
+            logEntry.style.backgroundColor = '#e9ecef';
+            logEntry.style.borderRadius = '3px';
+            logEntry.textContent = `[${new Date().toLocaleTimeString()}] ${message}`;
+            
+            consoleOutput.appendChild(logEntry);
+            consoleOutput.scrollTop = consoleOutput.scrollHeight;
+        };
+
+        function clearConsole() {
+            consoleOutput.innerHTML = '';
+        }
+
+        function testAddToCart() {
+            console.log('Testing Add to Cart functionality...');
+            addToCart(1);
+        }
+
+        function goToCart() {
+            window.location.href = '/cart/';
+        }
+
+        // Add event listeners when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Page loaded, setting up event listeners...');
+            
+            const cartButtons = document.querySelectorAll('.btn-cart');
+            console.log('Found cart buttons:', cartButtons.length);
+            
+            cartButtons.forEach(button => {
+                button.addEventListener('click', function(e) {
+                    console.log('Add to Cart button clicked!');
+                    e.preventDefault();
+                    
+                    const productCard = this.closest('.product-card');
+                    if (!productCard) {
+                        console.log('ERROR: Product card not found!');
+                        return;
+                    }
+                    
+                    const productImg = productCard.querySelector('.product-img');
+                    if (!productImg) {
+                        console.log('ERROR: Product image not found!');
+                        return;
+                    }
+                    
+                    const onclickAttr = productImg.getAttribute('onclick');
+                    console.log('Onclick attribute:', onclickAttr);
+                    
+                    if (!onclickAttr) {
+                        console.log('ERROR: No onclick attribute found!');
+                        return;
+                    }
+                    
+                    const match = onclickAttr.match(/showProduct\((\d+)\)/);
+                    console.log('Product ID match:', match);
+                    
+                    if (!match) {
+                        console.log('ERROR: Could not extract product ID!');
+                        return;
+                    }
+                    
+                    const productId = parseInt(match[1]);
+                    console.log('Extracted product ID:', productId);
+                    console.log('Calling addToCart with ID:', productId);
+                    
+                    addToCart(productId);
+                });
+            });
+            
+            console.log('Event listeners setup complete!');
+        });
+    </script>
+</body>
+</html>
