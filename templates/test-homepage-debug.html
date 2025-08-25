@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Homepage Debug Test</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container mt-5">
+        <h2>Homepage Add to Cart Debug Test</h2>
+        <div id="console-output" class="alert alert-info mb-4">
+            <strong>Console Output:</strong>
+            <div id="console-log"></div>
+        </div>
+        
+        <!-- Sample Product Card -->
+        <div class="product-card border p-3 mb-3">
+            <img src="https://images.unsplash.com/photo-1560472354-b33ff0c44a43?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&h=400&q=80"
+                 alt="Fresh Tomatoes" class="product-img img-fluid mb-2" onclick="showProduct(1)">
+            <h3 class="product-title">Fresh Tomatoes</h3>
+            <p class="product-desc">Farm-fresh organic tomatoes, perfect for cooking and salads.</p>
+            <div class="price-container">
+                <span class="current-price">PKR 120</span>
+                <span class="original-price">PKR 150</span>
+                <span class="unit">per kg</span>
+            </div>
+            <div class="action-buttons mt-3">
+                <button class="btn btn-primary btn-cart">
+                    <i class="fas fa-shopping-cart me-2"></i>Add to Cart
+                </button>
+                <button class="btn btn-success btn-order">
+                    <i class="fas fa-bag-shopping me-2"></i>Order Now
+                </button>
+            </div>
+        </div>
+        
+        <button id="test-direct" class="btn btn-warning">Test Direct addToCart Call</button>
+    </div>
+
+    <script>
+        // Console logging function
+        function logToConsole(message) {
+            const logDiv = document.getElementById('console-log');
+            logDiv.innerHTML += '<div>' + new Date().toLocaleTimeString() + ': ' + message + '</div>';
+            console.log(message);
+        }
+
+        // Add to cart functionality (copied from homepage)
+        function addToCart(productId, productName, productPrice, productImage) {
+            logToConsole('addToCart function called with: ' + JSON.stringify({productId, productName, productPrice, productImage}));
+            
+            // Create cart item
+            const cartItem = {
+                id: productId,
+                name: productName,
+                price: productPrice,
+                image: productImage,
+                quantity: 1
+            };
+
+            // Get existing cart from localStorage
+            let cart = JSON.parse(localStorage.getItem('agribids_cart') || '[]');
+            logToConsole('Existing cart: ' + JSON.stringify(cart));
+
+            // Check if product already exists in cart
+            const existingItemIndex = cart.findIndex(item => item.id === productId);
+
+            if (existingItemIndex > -1) {
+                // Increase quantity if already exists
+                cart[existingItemIndex].quantity += 1;
+                logToConsole(productName + ' quantity increased in cart!');
+            } else {
+                // Add new item to cart
+                cart.push(cartItem);
+                logToConsole(productName + ' added to cart!');
+            }
+
+            // Save cart to localStorage
+            localStorage.setItem('agribids_cart', JSON.stringify(cart));
+            logToConsole('Cart saved to localStorage: ' + JSON.stringify(cart));
+
+            // Update cart count if cart icon exists
+            updateCartCount();
+            
+            // Redirect to cart page
+            logToConsole('Redirecting to /cart/ page...');
+            setTimeout(() => {
+                window.location.href = '/cart/';
+            }, 2000); // 2 second delay to see the logs
+        }
+        
+        // Update cart count function
+        function updateCartCount() {
+            const cart = JSON.parse(localStorage.getItem('agribids_cart') || '[]');
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            logToConsole('Cart count updated: ' + totalItems);
+        }
+
+        // Wait for DOM to be fully loaded
+        document.addEventListener('DOMContentLoaded', function() {
+            logToConsole('DOM Content Loaded');
+            
+            // Add event listeners to "Add to Cart" buttons
+            logToConsole('Setting up Add to Cart buttons...');
+            const cartButtons = document.querySelectorAll('.btn-cart');
+            logToConsole('Found cart buttons: ' + cartButtons.length);
+            
+            cartButtons.forEach(button => {
+                button.addEventListener('click', function(e) {
+                    logToConsole('Add to Cart button clicked!');
+                    e.preventDefault();
+                    
+                    const productCard = this.closest('.product-card');
+                    logToConsole('Product card found: ' + (productCard ? 'Yes' : 'No'));
+                    if (!productCard) return;
+                    
+                    const productName = productCard.querySelector('.product-title').textContent;
+                    const productPrice = productCard.querySelector('.current-price').textContent;
+                    const productImage = productCard.querySelector('.product-img').src;
+                    
+                    logToConsole('Product details: ' + JSON.stringify({productName, productPrice, productImage}));
+                    
+                    // Get product ID from the image onclick attribute
+                    const onclickAttr = productCard.querySelector('.product-img').getAttribute('onclick');
+                    logToConsole('Onclick attribute: ' + onclickAttr);
+                    if (!onclickAttr) return;
+                    
+                    const match = onclickAttr.match(/showProduct\((\d+)\)/);
+                    logToConsole('Product ID match: ' + JSON.stringify(match));
+                    if (!match) return;
+                    
+                    const productId = match[1];
+                    logToConsole('Calling addToCart with ID: ' + productId);
+                    addToCart(productId, productName, productPrice, productImage);
+                });
+            });
+            
+            // Test direct call button
+            document.getElementById('test-direct').addEventListener('click', function() {
+                logToConsole('Testing direct addToCart call...');
+                addToCart('999', 'Test Product', 'PKR 100', 'test-image.jpg');
+            });
+            
+            logToConsole('Setup complete!');
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Details - AgriBids</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="/static/css/styles.css" rel="stylesheet">
+    <style>
+        .order-container {
+            max-width: 800px;
+            margin: 2rem auto;
+            padding: 2rem;
+        }
+        .product-summary {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        .delivery-form {
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .form-section {
+            margin-bottom: 2rem;
+        }
+        .section-title {
+            color: #2c5530;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            border-bottom: 2px solid #4CAF50;
+            padding-bottom: 0.5rem;
+        }
+        .btn-place-order {
+            background: linear-gradient(135deg, #4CAF50, #45a049);
+            border: none;
+            padding: 12px 30px;
+            font-weight: 600;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+        }
+        .btn-place-order:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(76, 175, 80, 0.3);
+        }
+        .order-summary {
+            background: #e8f5e8;
+            border-radius: 10px;
+            padding: 1.5rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold text-success" href="/">
+                <i class="fas fa-seedling me-2"></i>AgriBids
+            </a>
+            <div class="navbar-nav ms-auto">
+                <a class="nav-link" href="/"><i class="fas fa-home me-1"></i>Home</a>
+                <a class="nav-link" href="/cart/"><i class="fas fa-shopping-cart me-1"></i>Cart</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container order-container">
+        <!-- Page Header -->
+        <div class="text-center mb-4">
+            <h2 class="text-success"><i class="fas fa-clipboard-list me-2"></i>Order Details</h2>
+            <p class="text-muted">Complete your order by providing delivery information</p>
+        </div>
+
+        <!-- Product Summary -->
+        <div class="product-summary" id="productSummary">
+            <h4 class="section-title"><i class="fas fa-box me-2"></i>Product Summary</h4>
+            <div class="row align-items-center" id="productInfo">
+                <!-- Product info will be loaded here -->
+            </div>
+        </div>
+
+        <!-- Delivery Form -->
+        <div class="delivery-form">
+            <form id="orderForm">
+                <!-- Customer Information -->
+                <div class="form-section">
+                    <h5 class="section-title"><i class="fas fa-user me-2"></i>Customer Information</h5>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="customerName" class="form-label">Full Name *</label>
+                            <input type="text" class="form-control" id="customerName" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="customerPhone" class="form-label">Phone Number *</label>
+                            <input type="tel" class="form-control" id="customerPhone" required>
+                        </div>
+                        <div class="col-12 mb-3">
+                            <label for="customerEmail" class="form-label">Email Address</label>
+                            <input type="email" class="form-control" id="customerEmail">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Delivery Address -->
+                <div class="form-section">
+                    <h5 class="section-title"><i class="fas fa-map-marker-alt me-2"></i>Delivery Address</h5>
+                    <div class="row">
+                        <div class="col-12 mb-3">
+                            <label for="deliveryAddress" class="form-label">Complete Address *</label>
+                            <textarea class="form-control" id="deliveryAddress" rows="3" placeholder="House/Flat No, Street, Area" required></textarea>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="city" class="form-label">City *</label>
+                            <input type="text" class="form-control" id="city" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="postalCode" class="form-label">Postal Code</label>
+                            <input type="text" class="form-control" id="postalCode">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Delivery Preferences -->
+                <div class="form-section">
+                    <h5 class="section-title"><i class="fas fa-truck me-2"></i>Delivery Preferences</h5>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="deliveryDate" class="form-label">Preferred Delivery Date</label>
+                            <input type="date" class="form-control" id="deliveryDate">
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="deliveryTime" class="form-label">Preferred Time</label>
+                            <select class="form-control" id="deliveryTime">
+                                <option value="">Any Time</option>
+                                <option value="morning">Morning (9 AM - 12 PM)</option>
+                                <option value="afternoon">Afternoon (12 PM - 4 PM)</option>
+                                <option value="evening">Evening (4 PM - 8 PM)</option>
+                            </select>
+                        </div>
+                        <div class="col-12 mb-3">
+                            <label for="specialInstructions" class="form-label">Special Instructions</label>
+                            <textarea class="form-control" id="specialInstructions" rows="2" placeholder="Any special delivery instructions..."></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Payment Method -->
+                <div class="form-section">
+                    <h5 class="section-title"><i class="fas fa-credit-card me-2"></i>Payment Method</h5>
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="form-check mb-2">
+                                <input class="form-check-input" type="radio" name="paymentMethod" id="cod" value="cod" checked>
+                                <label class="form-check-label" for="cod">
+                                    <i class="fas fa-money-bill-wave me-2"></i>Cash on Delivery (COD)
+                                </label>
+                            </div>
+                            <div class="form-check mb-2">
+                                <input class="form-check-input" type="radio" name="paymentMethod" id="online" value="online">
+                                <label class="form-check-label" for="online">
+                                    <i class="fas fa-credit-card me-2"></i>Online Payment
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Order Summary -->
+                <div class="order-summary">
+                    <h5 class="section-title"><i class="fas fa-receipt me-2"></i>Order Summary</h5>
+                    <div class="row">
+                        <div class="col-md-8">
+                            <div id="orderSummaryDetails">
+                                <!-- Order details will be loaded here -->
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="text-end">
+                                <p class="mb-1">Subtotal: <span id="subtotal" class="fw-bold">PKR 0</span></p>
+                                <p class="mb-1">Delivery: <span class="fw-bold">PKR 50</span></p>
+                                <hr>
+                                <h5 class="text-success">Total: <span id="totalAmount" class="fw-bold">PKR 50</span></h5>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="text-center mt-4">
+                    <button type="button" class="btn btn-outline-secondary me-3" onclick="window.history.back()">
+                        <i class="fas fa-arrow-left me-2"></i>Back
+                    </button>
+                    <button type="submit" class="btn btn-place-order text-white">
+                        <i class="fas fa-check me-2"></i>Place Order
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div class="modal fade" id="successModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-body text-center p-4">
+                    <i class="fas fa-check-circle text-success" style="font-size: 3rem;"></i>
+                    <h4 class="mt-3 text-success">Order Placed Successfully!</h4>
+                    <p class="text-muted">Your order has been received and will be processed soon.</p>
+                    <p><strong>Order ID:</strong> <span id="orderIdDisplay"></span></p>
+                    <div class="mt-4">
+                        <button type="button" class="btn btn-success" onclick="window.location.href='/'">
+                            Continue Shopping
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Get order data from URL parameters or localStorage
+        function loadOrderData() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const productId = urlParams.get('productId');
+            const productName = urlParams.get('productName');
+            const productPrice = urlParams.get('productPrice');
+            const productImage = urlParams.get('productImage');
+            const quantity = urlParams.get('quantity') || 1;
+
+            if (productId && productName && productPrice) {
+                displayProductInfo({
+                    id: productId,
+                    name: productName,
+                    price: parseFloat(productPrice),
+                    image: productImage,
+                    quantity: parseInt(quantity)
+                });
+            } else {
+                // Fallback: try to get from localStorage
+                const orderData = JSON.parse(localStorage.getItem('currentOrder') || '{}');
+                if (orderData.id) {
+                    displayProductInfo(orderData);
+                } else {
+                    // No order data found, redirect to homepage
+                    alert('No order data found. Redirecting to homepage.');
+                    window.location.href = '/';
+                }
+            }
+        }
+
+        function displayProductInfo(product) {
+            const productInfo = document.getElementById('productInfo');
+            const orderSummaryDetails = document.getElementById('orderSummaryDetails');
+            const subtotal = product.price * product.quantity;
+            const total = subtotal + 50; // Adding delivery charges
+
+            productInfo.innerHTML = `
+                <div class="col-md-3">
+                    <img src="${product.image || '/static/images/default-product.jpg'}" alt="${product.name}" class="img-fluid rounded">
+                </div>
+                <div class="col-md-9">
+                    <h5 class="mb-1">${product.name}</h5>
+                    <p class="text-muted mb-1">Price: PKR ${product.price}</p>
+                    <p class="text-muted mb-0">Quantity: ${product.quantity}</p>
+                </div>
+            `;
+
+            orderSummaryDetails.innerHTML = `
+                <p class="mb-1">${product.name} × ${product.quantity}</p>
+            `;
+
+            document.getElementById('subtotal').textContent = `PKR ${subtotal}`;
+            document.getElementById('totalAmount').textContent = `PKR ${total}`;
+
+            // Store product data for form submission
+            window.currentOrderData = product;
+        }
+
+        // Handle form submission
+        document.getElementById('orderForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            // Get form data
+            const formData = {
+                customer: {
+                    name: document.getElementById('customerName').value,
+                    phone: document.getElementById('customerPhone').value,
+                    email: document.getElementById('customerEmail').value
+                },
+                delivery: {
+                    address: document.getElementById('deliveryAddress').value,
+                    city: document.getElementById('city').value,
+                    postalCode: document.getElementById('postalCode').value,
+                    date: document.getElementById('deliveryDate').value,
+                    time: document.getElementById('deliveryTime').value,
+                    instructions: document.getElementById('specialInstructions').value
+                },
+                payment: {
+                    method: document.querySelector('input[name="paymentMethod"]:checked').value
+                },
+                product: window.currentOrderData,
+                orderDate: new Date().toISOString(),
+                orderId: 'ORD' + Date.now(),
+                status: 'pending',
+                total: (window.currentOrderData.price * window.currentOrderData.quantity) + 50
+            };
+
+            // Save order to localStorage
+            let orders = JSON.parse(localStorage.getItem('agribids_orders') || '[]');
+            orders.push(formData);
+            localStorage.setItem('agribids_orders', JSON.stringify(orders));
+
+            // Show success modal
+            document.getElementById('orderIdDisplay').textContent = formData.orderId;
+            const successModal = new bootstrap.Modal(document.getElementById('successModal'));
+            successModal.show();
+
+            // Clear current order data
+            localStorage.removeItem('currentOrder');
+        });
+
+        // Set minimum date to today
+        document.getElementById('deliveryDate').min = new Date().toISOString().split('T')[0];
+
+        // Load order data when page loads
+        document.addEventListener('DOMContentLoaded', loadOrderData);
+    </script>
+</body>
+</html>

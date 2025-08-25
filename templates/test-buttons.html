@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Button Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+        .test-card {
+            border: 1px solid #ddd;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+        }
+        .btn {
+            padding: 10px 20px;
+            margin: 5px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .btn-cart {
+            background-color: #28a745;
+            color: white;
+        }
+        .btn-order {
+            background-color: #007bff;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <h1>Button Functionality Test</h1>
+    
+    <div class="test-card product-card">
+        <h3 class="product-title">Test Product</h3>
+        <p class="current-price">PKR 100</p>
+        <img src="https://via.placeholder.com/150" alt="Test Product" class="product-img" onclick="showProduct(1)">
+        
+        <div class="action-buttons">
+            <button class="btn btn-cart">Add to Cart</button>
+            <button class="btn btn-order">Order Now</button>
+        </div>
+    </div>
+    
+    <div id="console-output">
+        <h3>Console Output:</h3>
+        <div id="logs"></div>
+    </div>
+
+    <script>
+        // Override console.log to display on page
+        const originalLog = console.log;
+        const logsDiv = document.getElementById('logs');
+        
+        console.log = function(...args) {
+            originalLog.apply(console, args);
+            const logEntry = document.createElement('div');
+            logEntry.textContent = args.join(' ');
+            logEntry.style.margin = '2px 0';
+            logEntry.style.padding = '2px';
+            logEntry.style.backgroundColor = '#f0f0f0';
+            logsDiv.appendChild(logEntry);
+        };
+
+        // Add the same functions from index.html
+        function addToCart(productId, productName, productPrice, productImage) {
+            console.log('addToCart function called with:', {productId, productName, productPrice, productImage});
+            
+            const cartItem = {
+                id: productId,
+                name: productName,
+                price: productPrice,
+                image: productImage,
+                quantity: 1
+            };
+
+            let cart = JSON.parse(localStorage.getItem('agribids_cart') || '[]');
+            const existingItemIndex = cart.findIndex(item => item.id === productId);
+
+            if (existingItemIndex > -1) {
+                cart[existingItemIndex].quantity += 1;
+                alert(`${productName} quantity increased in cart!`);
+            } else {
+                cart.push(cartItem);
+                alert(`${productName} added to cart!`);
+            }
+
+            localStorage.setItem('agribids_cart', JSON.stringify(cart));
+            console.log('Cart updated:', cart);
+        }
+
+        function orderNow(productId, productName, productPrice, productImage) {
+            console.log('orderNow function called with:', {productId, productName, productPrice, productImage});
+            
+            const orderItem = {
+                id: productId,
+                name: productName,
+                price: productPrice,
+                image: productImage,
+                quantity: 1
+            };
+
+            // Store current order data for the checkout page
+            localStorage.setItem('currentOrder', JSON.stringify(orderItem));
+            
+            // Redirect to checkout page
+            window.location.href = '/agribid-checkout.html';
+            console.log('Redirecting to checkout with order:', orderItem);
+        }
+
+        function showProduct(id) {
+            console.log('showProduct called with ID:', id);
+        }
+
+        // Add event listeners when DOM is loaded
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('DOM loaded, setting up event listeners...');
+            
+            // Add to Cart buttons
+            console.log('Setting up Add to Cart buttons...');
+            const cartButtons = document.querySelectorAll('.btn-cart');
+            console.log('Found cart buttons:', cartButtons.length);
+            
+            cartButtons.forEach(button => {
+                button.addEventListener('click', function(e) {
+                    console.log('Add to Cart button clicked!');
+                    e.preventDefault();
+                    
+                    const productCard = this.closest('.product-card');
+                    console.log('Product card found:', productCard);
+                    if (!productCard) return;
+                    
+                    const productName = productCard.querySelector('.product-title').textContent;
+                    const productPrice = productCard.querySelector('.current-price').textContent;
+                    const productImage = productCard.querySelector('.product-img').src;
+                    
+                    console.log('Product details:', {productName, productPrice, productImage});
+                    
+                    const onclickAttr = productCard.querySelector('.product-img').getAttribute('onclick');
+                    console.log('Onclick attribute:', onclickAttr);
+                    if (!onclickAttr) return;
+                    
+                    const match = onclickAttr.match(/showProduct\((\d+)\)/);
+                    console.log('Product ID match:', match);
+                    if (!match) return;
+                    
+                    const productId = match[1];
+                    console.log('Calling addToCart with ID:', productId);
+                    addToCart(productId, productName, productPrice, productImage);
+                });
+            });
+
+            // Order Now buttons
+            console.log('Setting up Order Now buttons...');
+            const orderButtons = document.querySelectorAll('.btn-order');
+            console.log('Found order buttons:', orderButtons.length);
+            
+            orderButtons.forEach(button => {
+                button.addEventListener('click', function(e) {
+                    console.log('Order Now button clicked!');
+                    e.preventDefault();
+                    
+                    const productCard = this.closest('.product-card');
+                    console.log('Product card found:', productCard);
+                    if (!productCard) return;
+                    
+                    const productName = productCard.querySelector('.product-title').textContent;
+                    const productPrice = productCard.querySelector('.current-price').textContent;
+                    const productImage = productCard.querySelector('.product-img').src;
+                    
+                    console.log('Product details:', {productName, productPrice, productImage});
+                    
+                    const onclickAttr = productCard.querySelector('.product-img').getAttribute('onclick');
+                    console.log('Onclick attribute:', onclickAttr);
+                    if (!onclickAttr) return;
+                    
+                    const match = onclickAttr.match(/showProduct\((\d+)\)/);
+                    console.log('Product ID match:', match);
+                    if (!match) return;
+                    
+                    const productId = match[1];
+                    console.log('Calling orderNow with ID:', productId);
+                    orderNow(productId, productName, productPrice, productImage);
+                });
+            });
+        });
+    </script>
+</body>
+</html>

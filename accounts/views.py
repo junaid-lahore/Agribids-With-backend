@@ -399,6 +399,23 @@ def farmer_dashboard(request):
     }
     return render(request, 'farmer-dashboard.html', context)
 
+def test_buttons_page(request):
+    return render(request, 'test-buttons.html')
+
+def test_cart_debug_page(request):
+    return render(request, 'test-cart-debug.html')
+
+def test_homepage_debug_page(request):
+    return render(request, 'test-homepage-debug.html')
+
+def test_cart_functionality_page(request):
+    """Test cart functionality page"""
+    return render(request, 'test-cart-functionality.html')
+
+def simple_cart_test_page(request):
+    """Simple cart test page"""
+    return render(request, 'simple-cart-test.html')
+
 def verify_email(request, token):
     """Verify user email with token"""
     try:
@@ -530,6 +547,10 @@ class PasswordResetRequestView(APIView):
             'success': False,
             'errors': serializer.errors
         }, status=status.HTTP_400_BAD_REQUEST)
+
+def order_details_page(request):
+    """Render order details page"""
+    return render(request, 'order-details.html')
 
 class PasswordResetConfirmView(APIView):
     """

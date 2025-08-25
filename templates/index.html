@@ -78,6 +78,11 @@
                     <li class="nav-item">
                         <a class="nav-link" href="pages/features.html" data-en="Features">Features</a>
                     </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/cart/" data-en="Cart">
+                            <i class="bi bi-cart"></i> Cart <span id="cart-count" class="badge bg-danger">0</span>
+                        </a>
+                    </li>
 
                     <li class="nav-item">
                         <a class="nav-link btn btn-success text-white px-3 ms-2" href="pages/login.html" data-en="Login">Login</a>
@@ -747,7 +752,7 @@
 
     <script>
         // Product data
-        const products = {
+        const homePageProducts = {
             1: {
                 title: "Fresh Tomatoes",
                 description: "Fresh, organic tomatoes directly from our farms. Perfect for salads, sauces, and cooking. Grown without synthetic pesticides or fertilizers. Harvested at peak ripeness for maximum flavor and nutrition.",
@@ -818,23 +823,13 @@
 
         // Function to show product details
         function showProduct(productId) {
-            const product = products[productId];
+            const product = homePageProducts[productId];
             if (product) {
-                document.getElementById('detailTitle').textContent = product.title;
-                document.getElementById('detailDesc').textContent = product.description;
-                document.getElementById('detailPrice').textContent = product.currentPrice;
-                document.getElementById('originalPrice').textContent = product.originalPrice;
-                document.getElementById('detailUnit').textContent = product.unit;
-                document.getElementById('detailSellerName').textContent = product.sellerName;
-                document.getElementById('detailSellerLocation').innerHTML = `<i class="fas fa-map-marker-alt"></i> ${product.sellerLocation}`;
-                document.getElementById('detailImage').src = product.image;
-                document.getElementById('detailSellerImg').src = product.sellerImage;
-
-                // Show product detail page
-                document.getElementById('productDetail').style.display = 'block';
-
-                // Scroll to top
-                window.scrollTo(0, 0);
+                // Store product data in localStorage
+                localStorage.setItem('selectedProduct', JSON.stringify(product));
+                
+                // Redirect to product detail page
+                window.location.href = 'agribid-product.html';
             }
         }
 
@@ -843,23 +838,78 @@
             document.getElementById('productDetail').style.display = 'none';
         }
 
-        // Add event listeners to "Add to Cart" buttons
-        document.querySelectorAll('.btn-cart').forEach(button => {
-            button.addEventListener('click', function() {
-                const productCard = this.closest('.product-card');
-                const productName = productCard.querySelector('.product-title').textContent;
-                alert(`Added ${productName} to your cart!`);
+        // Wait for DOM to be fully loaded
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add event listeners to "Add to Cart" buttons
+            console.log('Setting up Add to Cart buttons...');
+            const cartButtons = document.querySelectorAll('.btn-cart');
+            console.log('Found cart buttons:', cartButtons.length);
+            
+            cartButtons.forEach(button => {
+                button.addEventListener('click', function(e) {
+                    console.log('Add to Cart button clicked!');
+                    e.preventDefault();
+                    
+                    const productCard = this.closest('.product-card');
+                    console.log('Product card found:', productCard);
+                    if (!productCard) return;
+                    
+                    const productName = productCard.querySelector('.product-title').textContent;
+                    const productPrice = productCard.querySelector('.current-price').textContent;
+                    const productImage = productCard.querySelector('.product-img').src;
+                    
+                    console.log('Product details:', {productName, productPrice, productImage});
+                    
+                    // Get product ID from the image onclick attribute
+                    const onclickAttr = productCard.querySelector('.product-img').getAttribute('onclick');
+                    console.log('Onclick attribute:', onclickAttr);
+                    if (!onclickAttr) return;
+                    
+                    const match = onclickAttr.match(/showProduct\((\d+)\)/);
+                    console.log('Product ID match:', match);
+                    if (!match) return;
+                    
+                    const productId = parseInt(match[1]);
+                    console.log('Calling addToCart with ID:', productId);
+                    addToCart(productId);
+                });
             });
-        });
 
-        // Add event listeners to "Order Now" buttons
-        document.querySelectorAll('.btn-order').forEach(button => {
-            button.addEventListener('click', function() {
-                const productCard = this.closest('.product-card');
-                const productName = productCard.querySelector('.product-title').textContent;
-                alert(`Order placed for ${productName}!`);
+            // Add event listeners to "Order Now" buttons
+            console.log('Setting up Order Now buttons...');
+            const orderButtons = document.querySelectorAll('.btn-order');
+            console.log('Found order buttons:', orderButtons.length);
+            
+            orderButtons.forEach(button => {
+                button.addEventListener('click', function(e) {
+                    console.log('Order Now button clicked!');
+                    e.preventDefault();
+                    
+                    const productCard = this.closest('.product-card');
+                    console.log('Product card found:', productCard);
+                    if (!productCard) return;
+                    
+                    const productName = productCard.querySelector('.product-title').textContent;
+                    const productPrice = productCard.querySelector('.current-price').textContent;
+                    const productImage = productCard.querySelector('.product-img').src;
+                    
+                    console.log('Product details:', {productName, productPrice, productImage});
+                    
+                    // Get product ID from the image onclick attribute
+                    const onclickAttr = productCard.querySelector('.product-img').getAttribute('onclick');
+                    console.log('Onclick attribute:', onclickAttr);
+                    if (!onclickAttr) return;
+                    
+                    const match = onclickAttr.match(/showProduct\((\d+)\)/);
+                    console.log('Product ID match:', match);
+                    if (!match) return;
+                    
+                    const productId = match[1];
+                    console.log('Calling orderNow with ID:', productId);
+                    orderNow(productId, productName, productPrice, productImage);
+                });
             });
-        });
+         });
     </script>
 </body>
 </html>
@@ -2086,13 +2136,7 @@
         }
 
         // Add to cart functionality
-        function addToCart(productId) {
-            // Get product details
-            const productCard = event.target.closest('.product-card');
-            const productName = productCard.querySelector('.product-title').textContent;
-            const productPrice = productCard.querySelector('.product-price').textContent;
-            const productImage = productCard.querySelector('.product-image').src;
-
+        function addToCart(productId, productName, productPrice, productImage) {
             // Create cart item
             const cartItem = {
                 id: productId,
@@ -2111,59 +2155,51 @@
             if (existingItemIndex > -1) {
                 // Increase quantity if already exists
                 cart[existingItemIndex].quantity += 1;
+                alert(`${productName} quantity increased in cart!`);
             } else {
                 // Add new item to cart
                 cart.push(cartItem);
+                alert(`${productName} added to cart!`);
             }
 
             // Save cart to localStorage
             localStorage.setItem('agribids_cart', JSON.stringify(cart));
 
-            // Show success message
-            showCartNotification(`${productName} added to cart!`);
-
             // Update cart count if cart icon exists
             updateCartCount();
+            
+            // Redirect to cart page
+            window.location.href = '/cart/';
+        }
+        
+        // Update cart count function
+        function updateCartCount() {
+            const cart = JSON.parse(localStorage.getItem('agribids_cart') || '[]');
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            const cartCountElement = document.querySelector('.cart-count');
+            if (cartCountElement) {
+                cartCountElement.textContent = totalItems;
+            }
         }
 
         // Order now functionality
-        function orderNow(productId) {
-            // Get product details
-            const productCard = event.target.closest('.product-card');
-            const productName = productCard.querySelector('.product-title').textContent;
-            const productPrice = productCard.querySelector('.product-price').textContent;
-            const sellerName = productCard.querySelector('.seller-info strong').textContent;
-            const sellerCity = productCard.querySelector('.seller-info small:last-child strong').textContent;
-
-            // Create order object
-            const order = {
-                id: Date.now(),
-                productId: productId,
-                productName: productName,
-                productPrice: productPrice,
-                sellerName: sellerName,
-                sellerCity: sellerCity,
-                orderDate: new Date().toISOString(),
-                status: 'pending'
+        function orderNow(productId, productName, productPrice, productImage) {
+            // Create order item
+            const orderItem = {
+                id: productId,
+                name: productName,
+                price: productPrice,
+                image: productImage,
+                quantity: 1
             };
 
-            // Get existing orders from localStorage
-            let orders = JSON.parse(localStorage.getItem('agribids_orders') || '[]');
-
-            // Add new order
-            orders.push(order);
-
-            // Save orders to localStorage
-            localStorage.setItem('agribids_orders', JSON.stringify(orders));
-
-            // Show success message
-            showOrderNotification(`Order placed for ${productName}!`);
+            // Store current order data for the checkout page
+            localStorage.setItem('currentOrder', JSON.stringify(orderItem));
 
             // Redirect to checkout page
-            setTimeout(() => {
-                window.location.href = 'agribid-checkout.html';
-            }, 1500);
+            window.location.href = '/agribid-checkout.html';
         }
+
 
         // Show cart notification
         function showCartNotification(message) {
