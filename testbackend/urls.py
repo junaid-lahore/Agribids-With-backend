@@ -13,7 +13,6 @@ urlpatterns = [
     path('pages/login.html', views.login_page, name='login_page'),
     path('pages/register.html', views.register_page, name='register_page'),
     path('agribid-product.html', views.product_page, name='product_page'),
-    path('agribid-shop.html', views.shop_page, name='shop_page'),
     path('agribid-checkout.html', views.checkout_page, name='checkout_page'),
     path('agribid-checkout/', views.checkout_page, name='checkout_page_url'),  # Add checkout/ URL pattern
     path('cart.html', views.cart_page, name='cart_page'),
