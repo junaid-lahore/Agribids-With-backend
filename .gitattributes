@@ -1,5 +1,9 @@
+# Handle all text files automatically
 * text=auto
+
+# Explicitly set line endings for certain files
 *.py text eol=lf
-*.js text eol=lf
-*.css text eol=lf
 *.html text eol=lf
+*.css text eol=lf
+*.js text eol=lf
+*.md text eol=lf
