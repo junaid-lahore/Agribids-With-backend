@@ -5,3 +5,4 @@ echo "ismaeel/" >> .gitignore
 __pycache__/
 *.pyc
 ismaeel/
+.config/
